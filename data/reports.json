@@ -1,6 +1,6 @@
 {
  "schema": "us-market-archive/v1",
- "updatedAt": "2026-11-26T05:59:43.917Z",
+ "updatedAt": "2026-11-30T00:17:29.960Z",
  "reports": [
   {
    "schema": "us-market-daily/v1",
@@ -1124,6 +1124,251 @@
     "Investopedia, Markets News Nov. 25, 2026 (https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-11252026-12279355)",
     "eOption/Hammerstone Markets, Market Review: November 25, 2026 (https://www.eoption.com/market-review-november-25-2026/)",
     "Perplexity 검색 결과 (지수 종가)"
+   ]
+  },
+  {
+   "schema": "us-market-daily/v1",
+   "date": "2026-11-27",
+   "krDate": "2026-11-30",
+   "headline": "추수감사절 직후 조기 폐장(13시 ET)한 블랙프라이데이 장에서 **메모리·AI 기술주에 저가 매수세**가 유입되며 3대 지수가 일제히 상승 마감했습니다(나스닥 +2.31%, S&P 500 +1.60%, 다우 +1.18%). S&P 500은 주간 +5.60%로 2025년 4월 이후 최고 주간 상승률을 기록했으나, **엔비디아 블랙웰 칩의 중국 상하이 데이터센터 유입 보도**와 10년물 국채금리 상승(4.94%)은 부담 요인으로 남았습니다.",
+   "indices": [
+    {
+     "name": "다우존스",
+     "close": "50,774.94",
+     "change": "+591.99 (+1.18%)",
+     "note": "주간 +5.46%로 2022년 10월 이후 최대 주간 상승폭"
+    },
+    {
+     "name": "S&P 500",
+     "close": "7,297.49",
+     "change": "+114.71 (+1.60%)",
+     "note": "11개 전 업종 상승(419개 상승 / 80개 하락), 주간 +5.60%(2025년 4월 이후 최고)"
+    },
+    {
+     "name": "나스닥 종합",
+     "close": "24,129.50",
+     "change": "+543.70 (+2.31%)",
+     "note": "나스닥100 +2.61%(26,726.39), 주간 +6.68%"
+    },
+    {
+     "name": "VIX",
+     "close": "23.81",
+     "change": "-3.00 (-11.16%)",
+     "note": "전주 40 터치 이후 큰 폭 진정"
+    },
+    {
+     "name": "미국 10년물 국채금리",
+     "close": "4.94%",
+     "change": "+8.8bp",
+     "note": "3분기 GDP 상향(4.3%)과 12월 FOMC 25bp 인상 반영으로 금리 반등"
+    },
+    {
+     "name": "WTI 원유",
+     "close": "$83.08",
+     "change": "-$0.60 (-0.72%)",
+     "note": "브렌트유는 $90.84, 11월 월간 기준 유가는 약 20% 하락세"
+    },
+    {
+     "name": "필라델피아 반도체지수(SOX)",
+     "close": "미확인",
+     "change": "+4.69%",
+     "note": "샌디스크 +15.96%, 마이크론 +7.60%, 웨스턴디지털 +7.22%, AMD +4.56%"
+    },
+    {
+     "name": "러셀 2000",
+     "close": "2,750.30",
+     "change": "+46.24 (+1.71%)",
+     "note": "주간 +6.5%"
+    },
+    {
+     "name": "금 / 달러인덱스",
+     "close": "금 $3,668.50 / DXY 104.01",
+     "change": "금 +3.75% / DXY +0.33%",
+     "note": "은 +7.81%($43.70), 구리 +5.03%($5.60) 동반 강세"
+    }
+   ],
+   "indexNotes": [
+    "추수감사절 다음 날인 블랙프라이데이로 주식시장은 미 동부시간 오후 1시, 채권시장은 오후 2시에 **조기 폐장**했습니다.",
+    "최근 3주간 조정장에서 낙폭이 가장 컸던 **메모리·스토리지·광학 네트워크 및 대형 기술주**가 지수 반등을 주도했습니다. S&P 500 11개 섹터가 모두 상승했으며 기술(+2.80%), 임의소비재(+2.11%), 커뮤니케이션(+1.99%) 순으로 강했습니다.",
+    "주간 급반등(S&P 500 +5.60%)에도 불구하고 11월 한 달 기준으로는 S&P 500이 여전히 -3.7% 수준에 머물러 마지막 거래일(11/30) 결과에 따라 2008년 이후 가장 부진한 11월이 될 가능성이 남아 있습니다."
+   ],
+   "earnings": [
+    {
+     "level": "상",
+     "company": "메모리·스토리지·AI 하드웨어 (SNDK·MU·WDC·STX·COHR·AMD)",
+     "detail": "최근 조정장에서 가장 크게 밀렸던 메모리·스토리지 종목에 강한 저가 매수세가 유입됐습니다. **샌디스크(SNDK) +15.96%**가 S&P 500 상승률 1위를 기록했고, **마이크론(MU) +7.60%**, 시게이트(STX) 약 +8%, 웨스턴디지털(WDC) +7.22%, 코히런트(COHR) +14.07%, 루멘텀(LITE) +7.98%, AMD +4.56%, 브로드컴(AVGO) +3.82%가 동반 급등했습니다."
+    },
+    {
+     "level": "상",
+     "company": "엔비디아 (NVDA)",
+     "detail": "**+0.80%($150.49)**로 마감해 필라델피아 반도체지수(+4.69%) 대비 상승폭이 크게 뒤처졌습니다. 블룸버그가 중국 대출 담보 문서를 인용해 **수출 통제 대상인 최신 블랙웰(GB300 NVL72) 랙이 상하이 데이터센터에 설치·담보 제공**된 정황을 보도하면서 장중 한때 하락 전환하는 등 규제 우려가 재부각됐습니다."
+    },
+    {
+     "level": "중",
+     "company": "아마존 (AMZN) / 테슬라 (TSLA) / 메타 (META)",
+     "detail": "블랙프라이데이 초기 쇼핑 호조와 어도비(Adobe)의 연말 미국 온라인 쇼핑 지출 전망(2,751억 달러, 사이버위크 5일간 약 500억 달러)에 힘입어 **아마존이 +3.96%($254.12)** 올랐습니다. 테슬라는 +5.22%($400.00), 메타는 +3.13%($628.96) 상승하며 지수를 견인했습니다."
+    },
+    {
+     "level": "중",
+     "company": "앤트로픽 (ANT)",
+     "detail": "**+10.98%($91.88)** 급등하며 11월 19일 상장 이후 최고 종가를 기록했고, 이틀간 밑돌았던 공모가($83)를 다시 회복했습니다."
+    },
+    {
+     "level": "하",
+     "company": "버텍스 파마슈티컬스 (VRTX) / 키네틱 홀딩스 (KNTK)",
+     "detail": "버텍스는 FDA가 신장 질환 치료제 생물의약품 허가신청(BLA) 심사 기한을 2027년 2월 28일로 연장하면서 **-5.24%** 하락(S&P 500 내 최대 낙폭)했습니다. 키네틱 홀딩스는 타가 리소시스(TRGP)의 인수 협상 보도에 **+9.25%** 급등했습니다."
+    },
+    {
+     "level": "하",
+     "company": "블록 (XYZ) / 스페이스X (SPCX)",
+     "detail": "블록은 장 마감 후 2020~2024년 주주 집단소송을 약 4억 4,250만 달러에 합의하기로 했다고 공시했습니다. 스페이스X(+4.83%, $133.59)는 일론 머스크의 미국 아동 대상 주식 증여 발언 속에 상승했습니다. 이날 조기 폐장으로 S&P 500 기업의 정규 실적 발표는 없었습니다."
+    }
+   ],
+   "indicators": [
+    {
+     "level": "상",
+     "name": "10월 상품 무역수지 속보치 (Advance International Trade in Goods)",
+     "actual": "-1,495억 달러",
+     "forecast": "-1,360억 달러",
+     "previous": "-1,351억 달러",
+     "assessment": "**예상보다 적자폭이 크게 확대**되며 19개월 만에 최대 적자를 기록했습니다(전월비 +10.7%). 자본재 수입 급증 등으로 상품 수입이 전월비 6.1% 늘어난 3,653억 달러, 수출은 3.2% 늘어난 2,158억 달러를 기록했습니다."
+    },
+    {
+     "level": "중",
+     "name": "10월 도매재고 속보치 (전월비)",
+     "actual": "+0.9%",
+     "forecast": "미확인",
+     "previous": "+0.8% (수정치)",
+     "assessment": "1조 234억 달러로 전월비 0.9%, 전년비 8.5% 증가했습니다."
+    },
+    {
+     "level": "하",
+     "name": "10월 소매재고 속보치 (전월비)",
+     "actual": "+0.8%",
+     "forecast": "미확인",
+     "previous": "+0.7% (수정치)",
+     "assessment": "8,932억 달러로 전월비 0.8%, 전년비 5.1% 증가했습니다."
+    }
+   ],
+   "indicatorNotes": [
+    "**해석 및 금리 반영:** 추수감사절 전날 발표된 3분기 GDP 잠정치 상향(연율 4.3%)과 견조한 소비 흐름을 반영해 선물시장은 **12월 8~9일 FOMC에서의 25bp 금리 인상을 사실상 100% 반영**하고 있으며, 이에 따라 미국 10년물 국채금리는 +8.8bp 오른 4.94%(5년물 4.75%, 30년물 5.33%)로 마감했습니다.",
+    "**무역적자 확대의 함의:** 10월 상품 무역적자가 1,495억 달러로 예상(-1,360억 달러)을 크게 웃돌면서 트럼프 행정부의 신규 관세 압박 명분을 자극할 수 있는 점은 대미 수출국에 부담 요인입니다.",
+    "**다음 주 주요 일정(현지시간):** 11/30(월) 사이버 먼데이 및 마벨 테크놀로지 실적, 12/1(화)~12/2(수) 젠슨 황 엔비디아 CEO·팀 티터 법무총괄 미 하원 비공개 청문회 및 스노우플레이크 실적(12/2), 12/4(금) **11월 비농업 고용보고서(BLS)**가 예정돼 있습니다."
+   ],
+   "politics": [
+    {
+     "level": "상",
+     "issue": "엔비디아 최신 블랙웰(GB300 NVL72) 서버, 중국 상하이 데이터센터 유입 보도",
+     "impact": "블룸버그가 중국 규제당국에 제출된 대출 담보 문서를 추적해, 싱가포르 클라우드 업체 메가스피드(Megaspeed) 전 대표 앨리스 황과 연관된 상하이 데이터센터에서 **엔비디아 최신 블랙웰 울트라(GB300 NVL72) 랙이 1,400만 달러 대출 담보로 등록**된 사실을 보도했습니다. 12월 1~2일 미 하원 3개 위원회의 엔비디아 비공개 조사를 앞두고 **미 정부의 대중국 반도체 수출 통제 및 우회 수출 조사가 한층 강화될 가능성**을 높였습니다."
+    },
+    {
+     "level": "중",
+     "issue": "미국 10월 상품 무역적자 19개월래 최대(-1,495억 달러) 및 관세 논쟁",
+     "impact": "수입 급증으로 상품 무역적자가 예상치를 크게 웃돌면서 행정부의 관세 부과 기조를 뒷받침할 수 있으나, 미 의회 내 일부 공화당 의원들이 관세 정책을 재검토하는 움직임도 함께 보도되고 있습니다."
+    },
+    {
+     "level": "중",
+     "issue": "브라질 차기 재무장관에 브라데스코 은행 회장 루이스 카를로스 트라부쿠 지명",
+     "impact": "시장 친화적 인사 지명 소식에 XP(+18.07%), 방코 브라데스코(BBD +15.23%), 이타우 우니방코(ITUB +11.34%) 등 미국 상장 브라질 금융주가 급등하며 신흥국 투자심리를 지지했습니다."
+    },
+    {
+     "level": "하",
+     "issue": "후티 반군의 사우디 자잔(Jazan) 정유시설 공격 여파",
+     "impact": "추수감사절 당일 공격 소식에도 불구하고 금요일 WTI 원유는 -0.72%($83.08)로 숨고르기를 보였습니다."
+    }
+   ],
+   "korea": [
+    {
+     "level": "상",
+     "factor": "미국 메모리·반도체주 급반등 (필라델피아 반도체지수 +4.69%, 마이크론 +7.60%, 샌디스크 +15.96%)",
+     "impact": "금요일 국내 증시가 이미 마감한 뒤 열린 미국 블랙프라이데이 조기 폐장장에서 메모리·스토리지 업종이 급등했기 때문에, 월요일 국내 메모리 대형주와 소부장에 **강한 갭상승 동력**으로 작용할 전망입니다.",
+     "sectors": "삼성전자, SK하이닉스, 한미반도체 등 HBM·메모리·반도체 소부장"
+    },
+    {
+     "level": "상",
+     "factor": "VIX 23.81(-11.16%) 급락 및 S&P 500 전 업종 상승에 따른 위험선호 회복",
+     "impact": "변동성 지수가 큰 폭으로 낮아지고 나스닥이 +2.31% 상승해 외국인 현·선물 수급 개선과 지수 전반의 투자심리 회복이 기대됩니다.",
+     "sectors": "코스피 대형주 전반, 코스닥 IT·성장주"
+    },
+    {
+     "level": "중",
+     "factor": "엔비디아 블랙웰 상하이 유입 보도 및 12/1~2 미 하원 비공개 청문회",
+     "impact": "메모리 급등은 호재이나, 미 의회 청문회를 앞두고 대중국 반도체 수출 통제 및 우회 경로 단속 우려가 커질 경우 장중 반도체 상승폭을 일부 제약할 수 있습니다.",
+     "sectors": "AI 반도체 밸류체인, 중국 내 생산기지 보유 반도체주"
+    },
+    {
+     "level": "중",
+     "factor": "미국 10년물 국채금리 반등(4.94%, +8.8bp) 및 달러인덱스 상승(104.01, +0.33%)",
+     "impact": "12월 연준 25bp 금리 인상이 기정사실화되고 달러가 강세를 보여 원/달러 환율 하방 경직성과 고밸류 성장주의 할인율 부담이 남습니다.",
+     "sectors": "환율 민감주, 고밸류 성장주·바이오"
+    },
+    {
+     "level": "하",
+     "factor": "블랙프라이데이 소비 호조(아마존 +3.96%, 테슬라 +5.22%) 및 금·구리 강세",
+     "impact": "연말 미국 소비 기대감과 산업용 금속(구리 +5.03%, 은 +7.81%) 급등이 관련 국내 업종에 긍정적입니다.",
+     "sectors": "2차전지·전기차, 비철금속·소재, 소비재 수출주"
+    }
+   ],
+   "koreaOutlook": "강세 출발 예상 (반도체·메모리 주도 상승)",
+   "koreaNote": "11월 30일(월)은 11월 마지막 거래일이자 정상 영업일입니다. 지난 금요일(11/27) 국내 증시는 미국 추수감사절 휴장 직후라 미국장 신호 없이 마감했으므로, 금요일 밤 미국 블랙프라이데이 반등분(나스닥 +2.31%, SOX +4.69%, 마이크론 +7.60%)이 오늘 시초가에 반영될 차례입니다. 다만 블랙프라이데이 반장 거래 특성상 거래량이 평소보다 적었고, 월요일 개장 전 원/달러 환율 및 미국 선물 수치는 확인하지 못한 한계가 있습니다.",
+   "koreaSummary": "미국 메모리·반도체 급등과 VIX 하락에 힘입어 **오늘 국내 증시는 반도체를 중심으로 강세 출발할 가능성이 높습니다.** 다만 미 10년물 금리 반등(4.94%)과 이번 주 엔비디아 의회 청문회·미국 10월 무역적자 확대에 따른 통상 우려가 장중 상승폭 유지 여부를 결정할 변수입니다.",
+   "koreaWatch": [
+    "**삼성전자·SK하이닉스 외국인 수급:** 마이크론(+7.60%)·샌디스크(+15.96%) 급등을 반영한 외국인 순매수 유입 강도",
+    "**엔비디아 상하이 블랙웰 보도 후속 파장:** 12월 1~2일 미 하원 비공개 조사를 앞둔 대중 반도체 수출 통제 관련 추가 뉴스 및 아시아 장중 미국 나스닥 선물 흐름",
+    "**금리·환율 및 월말 수급:** 미 10년물 금리 4.94% 반등과 달러 강세(DXY 104.01)에 따른 원/달러 환율 움직임, 11월 마지막 거래일 기관·외국인 리밸런싱 수급"
+   ],
+   "news": [
+    {
+     "title": "S&P 500 rises 1.60% in Black Friday half-session as AI and chip stocks rebound",
+     "url": "https://swingfolio.com/daily/us/2026-11-27/afternoon",
+     "source": "Swingfolio Research",
+     "summary": "블랙프라이데이 조기 폐장장에서 샌디스크(+15.96%)와 마이크론(+7.60%) 등 메모리·반도체가 급반등하며 S&P 500이 1.60%, 나스닥이 2.31% 상승 마감했습니다."
+    },
+    {
+     "title": "Markets on November 27, 2026: Stocks rise, 10-year yield up 9 bp; S&P 500 up 5.6% for the week",
+     "url": "https://globicus.com/daily-markets-2026-11-27/",
+     "source": "Globicus",
+     "summary": "주간 기준 S&P 500이 5.6%, 나스닥이 6.7% 상승한 가운데 미 10년물 국채금리는 9bp 오른 4.94%, 금(+3.75%)과 구리(+5.03%)도 동반 강세를 보였습니다."
+    },
+    {
+     "title": "Stock Market Today, Nov. 27: S&P 500 Posts Best Week in 19 Months as AI Stocks Rebound",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/11/27/stock-market-today-nov-27-s-and-p-500-posts-best-week-in-19-months-as-ai-stocks-rebound/",
+     "source": "The Motley Fool",
+     "summary": "블랙프라이데이 소비 기대감에 따른 아마존(+3.96%) 강세와 마이크론(+7.60%) 등 AI·반도체 저가 매수로 S&P 500이 19개월 만에 최고 주간 성과를 기록했습니다."
+    },
+    {
+     "title": "Fri, Nov 27, 2026: The Market Today — Battered technology leads a half-session rebound",
+     "url": "https://rockandturner.substack.com/p/fri-nov-27-2026-the-market-today",
+     "source": "Rock & Turner Investment Analysis",
+     "summary": "최근 조정장에서 낙폭이 가장 컸던 스토리지·메모리 종목과 앤트로픽(+11.0%, $91.88)이 반등을 주도했으며, 버텍스(-5.24%)는 FDA 심사 연기로 하락했습니다."
+    },
+    {
+     "title": "Advance Economic Indicators Report: U.S. International Trade in Goods (October 2026)",
+     "url": "https://www.census.gov/econ/indicators/current/index.html",
+     "source": "U.S. Census Bureau",
+     "summary": "미국 10월 상품 무역수지 적자가 1,495억 달러로 전월(1,351억 달러) 및 예상치(1,360억 달러)를 크게 웃돌았고, 도매재고(+0.9%)와 소매재고(+0.8%)도 증가했습니다."
+    },
+    {
+     "title": "Nvidia Blackwell chips found at Shanghai site tied to Alice Huang",
+     "url": "https://qz.com/nvidia-blackwell-chips-shanghai-data-center-alice-huang-112726",
+     "source": "Quartz (Bloomberg 인용)",
+     "summary": "수출 통제 대상인 엔비디아 최신 블랙웰(GB300 NVL72) 랙이 중국 상하이 데이터센터의 대출 담보 문서에서 확인돼 12월 초 미 하원 청문회를 앞두고 규제 우려가 부각됐습니다."
+    },
+    {
+     "title": "Nvidia GB300 Rack Found in Shanghai: Claimed vs Verified",
+     "url": "https://explainx.ai/blog/nvidia-gb300-nvl72-rack-shanghai-yangtze-river-delta-alice-huang-bloomberg-claimed-vs-verified-2026",
+     "source": "ExplainX",
+     "summary": "중국 규제당국 담보 문서에 등장한 기가바이트 제조 GB300 NVL72 시리얼 번호 확인 내용과 향후 미국의 수출 통제 집행에 미칠 파장을 정리했습니다."
+    }
+   ],
+   "sources": [
+    "Swingfolio Research: https://swingfolio.com/daily/us/2026-11-27/afternoon",
+    "Globicus: https://globicus.com/daily-markets-2026-11-27/",
+    "The Motley Fool: https://www.fool.com/coverage/stock-market-today/2026/11/27/stock-market-today-nov-27-s-and-p-500-posts-best-week-in-19-months-as-ai-stocks-rebound/",
+    "Rock & Turner Investment Analysis: https://rockandturner.substack.com/p/fri-nov-27-2026-the-market-today",
+    "U.S. Census Bureau: https://www.census.gov/econ/indicators/current/index.html",
+    "Quartz: https://qz.com/nvidia-blackwell-chips-shanghai-data-center-alice-huang-112726",
+    "ExplainX: https://explainx.ai/blog/nvidia-gb300-nvl72-rack-shanghai-yangtze-river-delta-alice-huang-bloomberg-claimed-vs-verified-2026"
    ]
   }
  ]
