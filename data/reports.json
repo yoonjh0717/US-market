@@ -1,6 +1,6 @@
 {
  "schema": "us-market-archive/v1",
- "updatedAt": "2026-11-30T00:17:29.960Z",
+ "updatedAt": "2026-11-30T23:15:44.854Z",
  "reports": [
   {
    "schema": "us-market-daily/v1",
@@ -1369,6 +1369,249 @@
     "U.S. Census Bureau: https://www.census.gov/econ/indicators/current/index.html",
     "Quartz: https://qz.com/nvidia-blackwell-chips-shanghai-data-center-alice-huang-112726",
     "ExplainX: https://explainx.ai/blog/nvidia-gb300-nvl72-rack-shanghai-yangtze-river-delta-alice-huang-bloomberg-claimed-vs-verified-2026"
+   ]
+  },
+  {
+   "schema": "us-market-daily/v1",
+   "date": "2026-11-30",
+   "krDate": "2026-12-01",
+   "headline": "11월 마지막 거래일에도 **메모리·AI 인프라·알파벳(+7.35%)이 강세**를 이어가며 3대 지수가 이틀 연속 상승 마감했습니다(나스닥 +1.45%, S&P 500 +0.65%, 다우 +0.10%). 다만 월간 기준으로는 **S&P 500(-3.10%)과 나스닥이 2008년 금융위기 이후 최악의 11월**을 기록했고, 미국 행정부의 대중국 사업 위험 경고와 젠슨 황 의회 청문회 경계감이 이어졌습니다.",
+   "indices": [
+    {
+     "name": "다우존스",
+     "close": "50,823.73",
+     "change": "+48.79 (+0.10%)",
+     "note": "연초 대비 +5.7% (+2,760.44pt)"
+    },
+    {
+     "name": "S&P 500",
+     "close": "7,344.73",
+     "change": "+47.24 (+0.65%)",
+     "note": "3주 만에 첫 2거래일 연속 상승, 11월 월간 -3.10%(3개월 연속 하락)"
+    },
+    {
+     "name": "나스닥 종합",
+     "close": "24,479.21",
+     "change": "+349.71 (+1.45%)",
+     "note": "AI·메모리·대형 기술주 강세에도 2008년 이후 최악의 11월 기록"
+    },
+    {
+     "name": "VIX",
+     "close": "23.95",
+     "change": "+0.14 (+0.59%)",
+     "note": "Cboe 현물 기준 23~24선에서 횡보"
+    },
+    {
+     "name": "미국 10년물 국채금리",
+     "close": "4.94%",
+     "change": "보합권 (장중 최대 4.98%)",
+     "note": "시카고 PMI 호조와 12월 FOMC 25bp 인상 반영으로 고점권 유지"
+    },
+    {
+     "name": "WTI 원유",
+     "close": "$82.71",
+     "change": "-$0.37 (-0.45%)",
+     "note": "OPEC+ 2027년 생산량 결정 보류 속 11월 월간 약 19~20% 하락(6월 이후 첫 월간 하락)"
+    },
+    {
+     "name": "러셀 2000",
+     "close": "2,751.26",
+     "change": "+0.96 (+0.03%)",
+     "note": "연초 대비 +10.9%"
+    },
+    {
+     "name": "달러인덱스(DXY) / 금",
+     "close": "DXY 104.53 / 금 $3,651",
+     "change": "DXY 20개월 최고 / 금 -0.48%",
+     "note": "DXY는 2025년 3월 이후 최고치, 비트코인은 $58,679(-2.0%)"
+    }
+   ],
+   "indexNotes": [
+    "S&P 500은 이틀 연속 반등해 11월 16일 이후 최고 종가(7,344.73)를 회복했으나, 11월 한 달 동안 235.34포인트(-3.10%) 내려 **2026년 3월 이후 최대 월간 낙폭이자 3개월 연속 하락**으로 마감했습니다.",
+    "업종별로는 커뮤니케이션 서비스와 산업재·기술주가 지수를 끌어올렸고 필수소비재는 약세를 보였습니다. 브로드컴·마이크론·시게이트·웨스턴디지털 등 메모리·스토리지 및 AI 인프라 종목이 상승을 주도했습니다.",
+    "OPEC+가 주말 회의에서 2027년 생산 쿼터 합의를 연기하고 중동 원유 수출이 이어지면서 WTI와 브렌트유는 11월 한 달간 약 19~20% 하락해 여름 이후 첫 월간 하락을 기록했습니다."
+   ],
+   "earnings": [
+    {
+     "level": "상",
+     "company": "알파벳 (GOOGL / GOOG)",
+     "detail": "AI 기반 검색 고도화 계획과 일론 머스크가 공개한 **구글의 스페이스X 추가 컴퓨팅 용량 임대 관심** 소식에 힘입어 **GOOGL +7.35%, GOOG +7.10%($291.78)** 급등하며 빅테크 랠리를 이끌었습니다."
+    },
+    {
+     "level": "상",
+     "company": "메모리·스토리지·AI 반도체 (MU·AVGO·STX·WDC·MRVL)",
+     "detail": "블랙프라이데이에 이어 메모리와 AI 하드웨어 강세가 이어졌습니다. **마이크론(MU)이 +7~8%대**, 시게이트(STX)와 웨스턴디지털(WDC)이 장중 +9%대, 브로드컴(AVGO)이 +3~5%대 상승했고, 금주 실적 발표를 앞둔 **마벨 테크놀로지(MRVL)도 +4.21%** 올랐습니다."
+    },
+    {
+     "level": "상",
+     "company": "엔비디아 (NVDA)",
+     "detail": "젠슨 황 CEO의 12월 1일 미 하원 3개 위원회 비공개 출석을 앞두고 장중 -1.6%~-2.5%까지 밀렸으나 장 막판 낙폭을 만회해 **+1.4%($152.55)**로 마감했습니다. 대중국 수출 통제 및 메가스피드 관련 의회 조사 경계감이 지속되고 있습니다."
+    },
+    {
+     "level": "중",
+     "company": "서밋 테라퓨틱스 (SMMT) / 솔-젤 테크놀로지스 (SLGL)",
+     "detail": "서밋 테라퓨틱스는 폐암 환자를 대상으로 한 이중항체 신약 후보물질(이보네시맙) 글로벌 임상 3상(HARMONi-3) 톱라인 결과가 경쟁 치료제를 웃돌았다는 발표에 **+92.00%** 폭등했습니다. 솔-젤 테크놀로지스도 고를린 증후군 임상 3상 1차 평가지표 달성 소식에 +180% 급등했습니다."
+    },
+    {
+     "level": "중",
+     "company": "앤트로픽 (ANT) / 팔로알토 네트웍스 (PANW)",
+     "detail": "앤트로픽은 **+15.9%($106.45)** 급등하며 상장 이후 처음으로 100달러선을 돌파했습니다. 팔로알토 네트웍스는 AI·보안 인프라 반등 흐름 속에 **+10.14%** 상승했습니다."
+    },
+    {
+     "level": "중",
+     "company": "테슬라 (TSLA) / 스페이스X (SPCX)",
+     "detail": "일론 머스크가 이끄는 두 기업의 합병 추진 가능성이 거론되며 **테슬라가 +3.4%($413.73)**, **스페이스X가 +3.2%($137.92)** 동반 상승했습니다."
+    },
+    {
+     "level": "하",
+     "company": "사이버 먼데이 유통·소비재 (AMZN·NKE·WMT)",
+     "detail": "사이버 먼데이 당일 **아마존(AMZN)은 +1.8%($258.74)** 올랐으나, 매장 방문객 둔화 보도가 나온 **나이키(NKE)는 -2.81%** 하락했고 월마트(WMT)도 약세를 보이는 등 유통주 내 차별화가 나타났습니다."
+    }
+   ],
+   "indicators": [
+    {
+     "level": "상",
+     "name": "11월 시카고 PMI (Chicago Business Barometer)",
+     "actual": "57.4",
+     "forecast": "55.0",
+     "previous": "55.3",
+     "assessment": "**예상치(55.0)와 전월치(55.3)를 모두 상회**하며 시카고 지역 경기 확장세가 가속화됐음을 시사했고, 미 국채금리 상승 압력으로 작용했습니다."
+    },
+    {
+     "level": "중",
+     "name": "11월 댈러스 연은 제조업지수",
+     "actual": "6.8",
+     "forecast": "10.2",
+     "previous": "13.4",
+     "assessment": "**예상치(10.2)를 밑돌며 7월 이후 4개월 최저치**로 둔화됐습니다. 생산지수(15.8→4.4)와 신규주문(9.3→-1.0)이 급감하고 불확실성 지수가 7.9에서 17.4로 뛰었습니다."
+    }
+   ],
+   "indicatorNotes": [
+    "**해석 및 금리·환율:** 시카고 PMI 호조(57.4)로 미국 경기의 견조함이 재확인되면서 12월 8~9일 FOMC의 25bp 추가 금리 인상이 기정사실화(92~97% 반영)됐습니다. 미 10년물 국채금리는 장중 4.98%까지 오르며 4.94%에 마감했고, **달러인덱스(DXY)는 104.53으로 2025년 3월 이후 20개월 만에 최고치**를 기록했습니다.",
+    "**연준 블랙아웃 진입:** 연준은 12월 8~9일 FOMC 회의를 앞두고 통화정책 발언을 삼가는 블랙아웃(침묵) 기간에 돌입했습니다.",
+    "**이번 주 주요 일정(현지시간):** 12/1(화) **11월 ISM 제조업 PMI·10월 JOLTS 구인·이직 보고서**, 젠슨 황 엔비디아 CEO 미 하원 3개 위원회 비공개 출석, 마벨·세일즈포스 실적 발표가 예정돼 있으며, 12/2(수) **11월 ADP 민간고용** 및 팀 티터 엔비디아 법무총괄 하원 출석, 12/4(금) **11월 비농업 고용보고서(컨센서스 +8.5만~9.0만 명, 실업률 4.1%)**가 대기하고 있습니다."
+   ],
+   "politics": [
+    {
+     "level": "상",
+     "issue": "트럼프 행정부, 중국 내 미국 기업에 사업·지식재산권·출입국 위험 공동 경고 발령",
+     "impact": "미 국무부·국토안보부·무역대표부(USTR)가 공동 공지를 통해 중국의 최근 6개 법령이 **미국 수출통제 준수 기업에 대한 자산 압류, 공급망 이전 제한, 임직원 출입국 금지, 반도체 설계 지식재산권(IP) 보호 무력화** 위험을 초래한다고 경고했습니다. 미·중 기술·공급망 갈등 경계감을 높이는 요인입니다."
+    },
+    {
+     "level": "상",
+     "issue": "젠슨 황 엔비디아 CEO, 12월 1일 미 하원 3개 위원회 비공개 조사 출석",
+     "impact": "싱가포르 메가스피드(Megaspeed) 임원 스캔들 및 중국 상하이 데이터센터의 블랙웰 칩 유입 보도 이후 미 의회가 미국의 대중 반도체 수출통제 허점을 집중 추궁할 예정이어서 AI·반도체 규제 리스크가 이어지고 있습니다."
+    },
+    {
+     "level": "중",
+     "issue": "OPEC+ 2027년 생산 쿼터 결정 연기 및 이라크의 탈퇴 위협 보도",
+     "impact": "일요일(11/29) 열린 제42차 OPEC+ 장관급 회의에서 이라크 쿼터 증량 합의에 실패하고 2027년 생산 정책 결정을 내년으로 미루면서 원유 시장의 공급 과잉 우려가 지속됐습니다."
+    },
+    {
+     "level": "하",
+     "issue": "트럼프 일가 연관 가상자산 월드 리버티 파이낸셜(WLFI) 토큰 50% 이상 급락",
+     "impact": "주말 사이 담보 대출 방어를 위한 이더리움 매각 이후 WLFI 토큰이 50% 이상 폭락하고 비트코인도 $58,679(-2.0%)로 밀리는 등 가상자산 시장의 변동성이 확대됐습니다."
+    }
+   ],
+   "korea": [
+    {
+     "level": "상",
+     "factor": "미국 메모리·AI 인프라 이틀 연속 강세 (마이크론 +7~8%대, 브로드컴·마벨·스토리지 동반 상승)",
+     "impact": "블랙프라이데이에 이어 월요일에도 마이크론·시게이트·브로드컴·마벨이 강세를 이어갔고 알파벳(+7.35%)이 AI 인프라 투자를 재확인해 국내 반도체·HBM 밸류체인에 우호적입니다. 다만 **전일(11/30) 코스피가 증시안정펀드 자금 확충 보도와 함께 +6.2% 급등**하며 선반영한 폭이 커 시초가 갭상승 이후 차익실현 매물 소화 과정이 예상됩니다.",
+     "sectors": "삼성전자, SK하이닉스, 한미반도체 등 HBM·메모리·AI 서버 소부장"
+    },
+    {
+     "level": "상",
+     "factor": "달러인덱스 20개월 최고치(104.53) 및 미 10년물 국채금리 고점권(4.94~4.98%)",
+     "impact": "12월 연준 금리 인상이 기정사실화되며 달러 강세가 심화돼 원/달러 환율 상승 압력과 외국인 현·선물 차익실현 욕구를 자극할 수 있습니다.",
+     "sectors": "환율 민감 대형주, 고밸류 성장주"
+    },
+    {
+     "level": "상",
+     "factor": "미국 정부의 중국 내 사업·반도체 IP 위험 공식 경고 및 엔비디아 의회 청문회",
+     "impact": "중국의 반도체 설계 IP 무력화 및 공급망 이전 제한 법령에 대한 미국 정부의 경고가 나오면서 중국 내 생산·판매 비중이 있는 국내 IT·수출주에 단기 심리적 부담이 될 수 있습니다.",
+     "sectors": "중국 공장 보유 반도체·IT 하드웨어, 대중 수출 비중 상위 종목"
+    },
+    {
+     "level": "중",
+     "factor": "미국 항암 신약 임상 호조(서밋 테라퓨틱스 +92%, 솔-젤 +180%)",
+     "impact": "글로벌 이중항체·항암 신약 임상 3상 성공 모멘텀이 부각되며 국내 바이오·신약 개발주에 개별 모멘텀으로 작용할 가능성이 있습니다.",
+     "sectors": "바이오·이중항체·항암 신약 개발주"
+    },
+    {
+     "level": "하",
+     "factor": "국제유가 월간 약 20% 하락 마감(WTI $82.71) 및 테슬라(+3.4%) 강세",
+     "impact": "유가 안정은 항공·해운·전력 업종의 비용 부담을 낮추는 요인이며, 테슬라 반등은 2차전지 업종 하단을 지지합니다.",
+     "sectors": "항공·운송(+), 정유(-), 2차전지·전기차"
+    }
+   ],
+   "koreaOutlook": "보합~강보합 출발 후 숨고르기 예상",
+   "koreaNote": "12월 1일(화)은 12월 첫 거래일이자 정상 영업일입니다. 미국 나스닥(+1.45%)과 마이크론(+7~8%대)이 이틀 연속 강세를 보인 점은 긍정적이나, 전일(11/30) 코스피가 이미 +6.2% 급등(SK하이닉스 약 +6%)하며 미국발 반도체 반등과 증시안정펀드 기대를 크게 반영했다는 점을 감안해 추정했습니다. 야간선물과 원/달러 역외환율, 오늘 오전 발표될 한국 11월 수출입 동향 실제치는 확인하지 못한 한계가 있습니다.",
+   "koreaSummary": "미국 AI·메모리 추가 반등은 긍정적이나 **전일 코스피 +6.2% 급등에 따른 단기 차익실현 압력과 달러인덱스 20개월 최고치(104.53)**가 맞물려, 오늘 국내 증시는 **보합~강보합권 출발 후 장중 매물 소화(숨고르기) 흐름**을 보일 가능성이 높습니다.",
+   "koreaWatch": [
+    "**전일(+6.2%) 급등 이후 외국인 수급 지속성:** 삼성전자·SK하이닉스에 대한 외국인 순매수 유지 여부와 기관 차익실현 규모",
+    "**원/달러 환율 및 한국 11월 수출입 지표:** 달러인덱스 104.53 상승에 따른 환율 흐름과 12/1 오전 발표되는 한국 11월 수출(특히 반도체 수출) 실적",
+    "**오늘 밤 미국 빅이벤트 경계감:** 젠슨 황 엔비디아 CEO의 미 하원 비공개 청문회, 미국 11월 ISM 제조업 PMI·10월 JOLTS 구인건수, 마벨 테크놀로지 실적 발표"
+   ],
+   "news": [
+    {
+     "title": "Stock Market Today, Nov. 30: AI Stocks Rebound, but S&P 500 and Nasdaq Post Worst November Since 2008",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/11/30/stock-market-today-nov-30-ai-stocks-rebound-but-s-and-p-500-and-nasdaq-post-worst-november-since-2008/",
+     "source": "The Motley Fool",
+     "summary": "알파벳(+7.35%), 팔로알토(+10.14%), 앤트로픽(+15.9%), 서밋 테라퓨틱스(+92%) 강세로 나스닥이 1.45% 올랐으나 월간 기준 S&P 500과 나스닥은 2008년 이후 최악의 11월을 기록했습니다."
+    },
+    {
+     "title": "S&P 500 Falls 3.10% This Month to 7344.73 — Data Talk",
+     "url": "https://www.morningstar.com/news/dow-jones/202611307994/sp-500-falls-310-this-month-to-734473-data-talk",
+     "source": "Morningstar / Dow Jones",
+     "summary": "S&P 500이 11월 마지막 날 0.65% 상승해 7,344.73으로 마감했으나 11월 한 달간 3.10%(-235.34pt) 하락하며 3개월 연속 월간 하락을 기록했습니다."
+    },
+    {
+     "title": "How major US stock indexes fared Monday 11/30/2026",
+     "url": "https://krmg.com/2026/11/30/how-major-us-stock-indexes-fared-monday-11-30-2026/",
+     "source": "Associated Press (via KRMG)",
+     "summary": "브로드컴과 마이크론 등 반도체 강세로 S&P 500이 3주 만에 처음으로 이틀 연속 상승 마감했으며 연초 대비 수익률은 S&P 500 +7.3%, 나스닥 +5.3%를 기록했습니다."
+    },
+    {
+     "title": "US issues new warning to American companies about risks in China",
+     "url": "https://apnews.com/article/us-china-nvidia-huang-15c8a251dd64e1de31eb6e3f72e9b8a0",
+     "source": "AP News",
+     "summary": "미 국무부·국토안보부·USTR이 중국의 6개 법령을 지목하며 미국 수출통제 준수 기업의 중국 내 자산 압류, 반도체 설계 IP 무력화, 임직원 출입국 제한 위험을 공식 경고했습니다."
+    },
+    {
+     "title": "Rising tech stocks help Wall Street trim its big loss for November",
+     "url": "https://www.bnnbloomberg.ca/markets/dow-jones/2026/11/30/world-stocks-advance-following-last-weeks-recovery-on-wall-street/",
+     "source": "BNN Bloomberg / AP",
+     "summary": "시게이트·웨스턴디지털·마이크론 등 메모리·스토리지 급등과 한국 코스피의 증시안정펀드 보도 속 +6.2% 급등, 젠슨 황 의회 출석 앞둔 엔비디아 경계감을 종합 보도했습니다."
+    },
+    {
+     "title": "Chicago Business Activity Gains Steam in November (Chicago PMI 57.4)",
+     "url": "https://tradingeconomics.com/united-states/chicago-pmi",
+     "source": "Trading Economics",
+     "summary": "미국 11월 시카고 PMI가 57.4로 전월(55.3)과 시장 예상치(55.0)를 모두 웃돌며 시카고 지역 경기 확장세가 강해졌음을 나타냈습니다."
+    },
+    {
+     "title": "US Dallas Fed Manufacturing Activity Slows to 4-Month Low (6.8)",
+     "url": "https://tradingeconomics.com/united-states/dallas-fed-manufacturing-index",
+     "source": "Trading Economics",
+     "summary": "11월 댈러스 연은 제조업지수가 6.8로 전월(13.4) 및 예상치(10.2)를 밑돌며 4개월 최저치를 기록했고 신규주문(-1.0) 둔화와 불확실성 상승이 확인됐습니다."
+    },
+    {
+     "title": "Crude Oil Moves Higher; US Dallas Fed Manufacturing Activity Declines in November",
+     "url": "https://www.benzinga.com/markets/market-summary/26/11/63713289/crude-oil-moves-higher-us-dallas-fed-manufacturing-activity-declines-in-november",
+     "source": "Benzinga",
+     "summary": "시카고 PMI와 댈러스 연은 지수의 엇갈린 결과와 함께 임상 3상 호조로 급등한 서밋 테라퓨틱스(+91~92%)·솔-젤 테크놀로지스(+180%) 등 주요 특징주를 정리했습니다."
+    }
+   ],
+   "sources": [
+    "The Motley Fool: https://www.fool.com/coverage/stock-market-today/2026/11/30/stock-market-today-nov-30-ai-stocks-rebound-but-s-and-p-500-and-nasdaq-post-worst-november-since-2008/",
+    "Morningstar / Dow Jones: https://www.morningstar.com/news/dow-jones/202611307994/sp-500-falls-310-this-month-to-734473-data-talk",
+    "AP via KRMG: https://krmg.com/2026/11/30/how-major-us-stock-indexes-fared-monday-11-30-2026/",
+    "AP News (China Warning): https://apnews.com/article/us-china-nvidia-huang-15c8a251dd64e1de31eb6e3f72e9b8a0",
+    "BNN Bloomberg / AP: https://www.bnnbloomberg.ca/markets/dow-jones/2026/11/30/world-stocks-advance-following-last-weeks-recovery-on-wall-street/",
+    "Trading Economics (US Stocks / Chicago PMI / Dallas Fed / DXY / 10Y / WTI): https://tradingeconomics.com/united-states/stock-market/news/605646",
+    "Benzinga: https://www.benzinga.com/markets/market-summary/26/11/63713289/crude-oil-moves-higher-us-dallas-fed-manufacturing-activity-declines-in-november",
+    "Cboe VIX: https://www.cboe.com/tradable-products/vix/"
    ]
   }
  ]
