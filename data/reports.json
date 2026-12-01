@@ -1,6 +1,6 @@
 {
  "schema": "us-market-archive/v1",
- "updatedAt": "2026-11-30T23:15:44.854Z",
+ "updatedAt": "2026-12-01T23:15:45.083Z",
  "reports": [
   {
    "schema": "us-market-daily/v1",
@@ -1612,6 +1612,249 @@
     "Trading Economics (US Stocks / Chicago PMI / Dallas Fed / DXY / 10Y / WTI): https://tradingeconomics.com/united-states/stock-market/news/605646",
     "Benzinga: https://www.benzinga.com/markets/market-summary/26/11/63713289/crude-oil-moves-higher-us-dallas-fed-manufacturing-activity-declines-in-november",
     "Cboe VIX: https://www.cboe.com/tradable-products/vix/"
+   ]
+  },
+  {
+   "schema": "us-market-daily/v1",
+   "date": "2026-12-01",
+   "krDate": "2026-12-02",
+   "headline": "미 10년물 국채금리가 5%를 돌파(5.04%)하고 국제유가가 4% 넘게 급등했음에도, **미 정부의 엔비디아 지분 취득 검토 보도와 젠슨 황 CEO의 의회 증언, 마벨·메모리·AI 인프라 강세**에 힘입어 3대 지수가 3거래일 연속 상승 마감했습니다(나스닥 +1.31%, S&P 500 +0.81%, 다우 +0.22%, 필라델피아 반도체지수 +4.71%).",
+   "indices": [
+    {
+     "name": "다우존스",
+     "close": "50,935.33",
+     "change": "+111.60 (+0.22%)",
+     "note": "6거래일 연속 상승세 유지"
+    },
+    {
+     "name": "S&P 500",
+     "close": "7,404.63",
+     "change": "+59.47 (+0.81%)",
+     "note": "3거래일 연속 상승, 7,400선 및 200일 이동평균선 돌파"
+    },
+    {
+     "name": "나스닥 종합",
+     "close": "24,800.05",
+     "change": "+320.84 (+1.31%)",
+     "note": "AI·반도체 랠리 주도, 3거래일 연속 상승"
+    },
+    {
+     "name": "VIX",
+     "close": "21.96",
+     "change": "-1.85 (-7.77%)",
+     "note": "변동성 지수 21선으로 추가 하락하며 위험선호 회복"
+    },
+    {
+     "name": "미국 10년물 국채금리",
+     "close": "5.04%",
+     "change": "+8~10bp (장중 5.06%)",
+     "note": "JOLTS 구인·ISM 제조업 호조 및 유가 급등으로 5% 재돌파"
+    },
+    {
+     "name": "WTI 원유",
+     "close": "$86.19",
+     "change": "+$3.79 (+4.60%)",
+     "note": "미·이란 긴장 고조에 급반등(장중 $87 돌파), 브렌트유 $94.46(+4.44%)"
+    },
+    {
+     "name": "필라델피아 반도체지수(SOX)",
+     "close": "미확인",
+     "change": "+4.71%",
+     "note": "3거래일 연속 급등(AMD +8.40%, 마벨 +6.03%, 마이크론 +5.96%, 브로드컴 +5.41%, TSMC +3.54%, 엔비디아 +2.70%)"
+    },
+    {
+     "name": "러셀 2000",
+     "close": "2,770.33",
+     "change": "+19.07 (+0.69%)",
+     "note": "중소형주 동반 상승"
+    },
+    {
+     "name": "달러인덱스(DXY) / 금 / 원·달러(뉴욕)",
+     "close": "DXY 104.70 / 금 $3,635.60 / USDKRW 1,326.63",
+     "change": "DXY +0.30% / 금 -0.82% / USDKRW +0.15%",
+     "note": "뉴욕장 달러-원 1,320원 후반대 거래, 비트코인 $60,278(+2.5%)"
+    }
+   ],
+   "indexNotes": [
+    "S&P 500 11개 업종 중 **산업재(+1.76%), 기술(+1.66%), 커뮤니케이션 서비스** 등 6개 업종이 상승했고, 금리 급등 여파로 헬스케어(-1.46%)와 필수소비재(-1.04%) 등 5개 방어 업종은 하락했습니다.",
+    "**필라델피아 반도체지수가 +4.71% 급등**하며 3거래일 연속 랠리를 이어갔습니다. 블랙록 투자연구소는 최근 기술주 조정이 매수 기회를 제공했다며 내년 미국 주식 투자의견을 '중립'에서 **'비중 확대'**로 상향했습니다.",
+    "10월 JOLTS 구인 건수와 11월 ISM 제조업 PMI가 모두 예상을 웃돌고 국제유가가 4% 넘게 급등하면서 **미 국채 전 구간 금리가 약 10bp 뛰어 10년물 금리가 5%를 다시 돌파**했으나, AI·반도체 매수세를 꺾지는 못했습니다."
+   ],
+   "earnings": [
+    {
+     "level": "상",
+     "company": "마벨 테크놀로지 (MRVL, 장 마감 후 실적 발표)",
+     "detail": "정규장에서 실적 기대감으로 **+6.03%($153.67)** 급등한 뒤 장 마감 후 발표한 FY27 3분기 매출은 **사상 최대인 31억 5,520만 달러(전년비 +52%, 데이터센터 매출 +75%)**, 비GAAP 희석 EPS는 **$1.11(예상 $1.10)**로 컨센서스를 상회했습니다. 4분기 매출 가이던스도 **39억 달러(±5%, 데이터센터 전년비 2배 이상 성장)**로 강하게 제시하고 루멘텀(Lumentum) 인수 합병 시 2031년 비GAAP EPS 35달러 이상 목표를 공개했으나, 주식 교환 인수에 따른 희석 우려와 단기 차익실현으로 시간외 초반 약 **-2.6%** 조정을 받았습니다."
+    },
+    {
+     "level": "상",
+     "company": "엔비디아 (NVDA)",
+     "detail": "트럼프 행정부의 **엔비디아 지분 취득 검토 보도(Semafor)**와 젠슨 황 CEO의 미 하원 비공개 청문회 해명, 콜레트 크레스 CFO의 **'빅테크 AI 지출 정점론을 뒷받침하는 데이터는 전혀 없다'**는 발언에 힘입어 **+2.70%($156.67)** 상승 마감했습니다."
+    },
+    {
+     "level": "상",
+     "company": "AI·메모리 반도체 동반 랠리 (AMD·MU·AVGO·TSMC·DELL)",
+     "detail": "오픈AI가 올해 450억 달러·내년 400억 달러의 현금을 AI 투자에 투입할 것이라는 보도(The Information)까지 더해지며 **AMD +8.40%($463.70)**, **마이크론(MU) +5.96%**, **브로드컴(AVGO) +5.41%($341.86)**, **TSMC ADR +3.54%**, **델 테크놀로지스(DELL) +7.49%**가 일제히 급등했습니다."
+    },
+    {
+     "level": "중",
+     "company": "블룸 에너지 (BE)",
+     "detail": "스페이스X(SpaceX)의 대규모 데이터센터 프로젝트에 연료전지 전력을 공급한다는 보도에 **+18.09%** 폭등하며 S&P 500 상승률 1위를 기록했습니다."
+    },
+    {
+     "level": "중",
+     "company": "앤트로픽 (ANT) / 메타 (META) / 테슬라 (TSLA)",
+     "detail": "앤트로픽은 **+4.05%($110.76)** 오르며 상승세를 이어갔고, 메타(+2.3%, $647.97), 테슬라(+2.6%, $424.46), 알파벳(+1.7%, $296.60), 아마존(+1.4%, $262.48)도 상승한 반면 마이크로소프트(-2.4%, $475.46)와 애플(-0.8%, $351.19)은 하락했습니다."
+    },
+    {
+     "level": "하",
+     "company": "로빈후드 (HOOD) / 카디널 헬스 (CAH)",
+     "detail": "로빈후드는 내년 1월 주말 거래 도입 계획 발표에 **+6.52%** 상승했고, 카디널 헬스는 헬스케어 업종 약세 속에 **-5.53%** 하락했습니다."
+    }
+   ],
+   "indicators": [
+    {
+     "level": "상",
+     "name": "11월 ISM 제조업 PMI",
+     "actual": "55.4",
+     "forecast": "55.0",
+     "previous": "55.5",
+     "assessment": "**예상치(55.0)를 상회하며 11개월 연속 확장세(50 이상)**를 이어갔습니다. 신규주문(55.5→56.9)과 고용(52.4→54.2), 신규수출주문(51.2→52.5)이 모두 개선됐고 물가지수는 70.2(전월 75.2)로 여전히 높은 수준을 유지했습니다. 조사에서는 **메모리(11개월 연속)·반도체·전장부품이 공급 부족 품목**으로 지목됐습니다."
+    },
+    {
+     "level": "상",
+     "name": "10월 JOLTS 구인 건수 (미 노동부)",
+     "actual": "773.9만 건",
+     "forecast": "743.2만~746.0만 건",
+     "previous": "752.5만 건 (수정치)",
+     "assessment": "**예상을 크게 웃돌며 2024년 5월 이후 2년 5개월 만에 최고치**를 기록했고 해고는 2년 4개월 만에 최소 수준으로 줄어 노동시장의 강한 수요를 재확인했습니다."
+    },
+    {
+     "level": "중",
+     "name": "10월 건설지출 (전월비)",
+     "actual": "+1.7%",
+     "forecast": "+0.7%",
+     "previous": "-1.2% (수정치)",
+     "assessment": "연율 2조 2,157억 달러로 **2022년 4월 이후 최대 상승폭**을 기록하며 예상치를 크게 상회했습니다(민간 건설지출 +2.1%)."
+    },
+    {
+     "level": "하",
+     "name": "12월 RCM/TIPP 경기낙관지수 / 10월 건축허가(확정)",
+     "actual": "낙관지수 45.4 / 건축허가 129.7만 건",
+     "forecast": "미확인 / 잠정치 129.5만 건",
+     "previous": "48.5 / 139.8만 건",
+     "assessment": "경기낙관지수는 고소득층·투자자 심리 둔화로 45.4로 하락했고, 10월 건축허가는 전월비 -7.2%로 2020년 5월 이후 최저 수준을 기록했습니다."
+    }
+   ],
+   "indicatorNotes": [
+    "**해석 및 금리·연준:** 제조업 신규주문·고용(ISM 55.4)과 구인 건수(773.9만 건), 건설지출(+1.7%)이 일제히 예상치를 웃돌고 유가까지 급등하면서 **미 국채 10년물 금리가 5.04%(장중 5.06%)로 다시 5%를 넘어섰습니다.** CME FedWatch 기준 12월 8~9일 FOMC의 25bp 금리 인상 확률은 약 94% 수준이며, 시장은 2027년 추가 인상 경로를 가늠하고 있습니다.",
+    "**메모리·전자부품 공급 부족 확인:** ISM 제조업 보고서에서 **메모리(11개월 연속), 전자부품(21개월 연속), 전기부품(17개월 연속), 인쇄회로기판(PCB, 5개월 연속), 반도체**가 공급 부족(Short Supply) 품목으로 공식 집계돼 국내 IT·메모리 수출 여건에 긍정적 신호를 주었습니다.",
+    "**다음 주요 일정(현지시간):** 12/2(수) **11월 ADP 민간고용 보고서**, 팀 티터 엔비디아 법무총괄 미 하원 비공개 출석, 세일즈포스·스노우플레이크 실적 발표가 예정돼 있으며, 12/3(목) **젠슨 황 CEO의 미 상원 은행위원회 공개 청문회**, 12/4(금) **11월 비농업 고용보고서(BLS)**가 이어집니다."
+   ],
+   "politics": [
+    {
+     "level": "상",
+     "issue": "트럼프 행정부, 엔비디아 정부 지분 취득 검토 보도 및 젠슨 황 미 하원 비공개 청문회",
+     "impact": "미 매체 세마포(Semafor)는 고위 당국자를 인용해 트럼프 행정부가 **엔비디아 지분 취득을 진지하게 검토 중**이라고 보도했으며, 시장에서는 성사 시 반독점·수출통제 조사 리스크가 완화될 수 있다는 기대가 부각됐습니다. 같은 날 미 하원 외교위·중국특위 비공개 청문회에 3시간 이상 출석한 젠슨 황 CEO는 서면 진술에서 **'앨리스 황에게 민감하거나 기밀인 정보를 제공한 적이 없으며 중국 우회 수출을 인지한 상태로 판매한 적도 없다'**고 해명했습니다. 다만 12월 3일 상원 은행위 공개 청문회가 남아 있고 의회가 국방수권법(NDAA)에 대중 첨단 AI 칩 수출 금지 18개월 연장 법안 탑재를 추진 중이어서 입법 변수는 계속 확인할 필요가 있습니다."
+    },
+    {
+     "level": "상",
+     "issue": "미국·이란 군사적 긴장 재고조 및 국제유가 4.6% 급등",
+     "impact": "트럼프 대통령이 '이란과의 합의가 더는 필요하다고 생각하지 않으며 장기적 종결을 원한다'고 발언하고, 이란 측이 '미국의 대이란 해상봉쇄에 대한 대응 계획을 곧 실행하겠다'고 맞서면서 **WTI가 +4.60%($86.19, 장중 $87 돌파), 브렌트유가 +4.44%($94.46)** 급등해 인플레이션과 국채금리 상승을 자극했습니다."
+    }
+   ],
+   "korea": [
+    {
+     "level": "상",
+     "factor": "필라델피아 반도체지수 3일 연속 급등(+4.71%) 및 마이크론(+5.96%)·마벨 호실적",
+     "impact": "마이크론(+5.96%), AMD(+8.40%), 브로드컴(+5.41%), 엔비디아(+2.70%)가 동반 강세를 보이고 마벨이 데이터센터 매출 +75% 성장과 강한 4분기 가이던스를 제시해 **국내 메모리·HBM·AI 서버 밸류체인에 강한 상승 동력**을 제공합니다. ISM 보고서에서 메모리(11개월 연속)·PCB 공급 부족이 확인된 점도 실적 기대를 뒷받침합니다.",
+     "sectors": "삼성전자, SK하이닉스, 한미반도체, 이수페타시스 등 HBM·메모리·기판·소부장"
+    },
+    {
+     "level": "상",
+     "factor": "블룸 에너지(+18.09%)·델(+7.49%) 급등 및 오픈AI 대규모 투자 지속 보도",
+     "impact": "스페이스X 데이터센터 전력 공급 이슈로 블룸 에너지가 18% 폭등하고 엔비디아 CFO와 오픈AI가 AI 인프라 투자 지속을 재확인하면서 국내 전력기기·연료전지·데이터센터 인프라 관련주의 투자심리가 개선될 전망입니다.",
+     "sectors": "두산퓨얼셀 등 연료전지, HD현대일렉트릭·효성중공업·LS일렉트릭 등 전력기기"
+    },
+    {
+     "level": "상",
+     "factor": "미 10년물 국채금리 5% 재돌파(5.04%) 및 국제유가 급등(WTI +4.60%)",
+     "impact": "미국 고용·제조업 호조와 미·이란 갈등에 따른 유가 급등으로 미 국채금리가 전 구간 약 10bp 뛰면서, 지수 상단을 일부 제한하고 금리 민감 성장주와 유가 피해주의 차별화를 유발할 수 있습니다.",
+     "sectors": "정유·방산(+), 항공·해운·화학 원가 부담(-), 고밸류 바이오·성장주 부담"
+    },
+    {
+     "level": "중",
+     "factor": "VIX 21.96(-7.77%) 안정 및 뉴욕장 원/달러 환율 1,320원 후반대(1,326.6원)",
+     "impact": "변동성 지수가 21선까지 내려오고 블랙록이 미국 주식 투자의견을 '비중 확대'로 상향하는 등 글로벌 위험선호가 살아나 외국인 현·선물 수급에 우호적입니다.",
+     "sectors": "코스피 대형 수출주 전반"
+    }
+   ],
+   "koreaOutlook": "강세 출발 예상 (반도체·AI 전력 인프라 주도)",
+   "koreaNote": "12월 2일(수)은 정상 영업일입니다. 미국 3대 지수와 필라델피아 반도체지수(+4.71%)가 3거래일 연속 상승하고 마이크론(+5.96%)·AMD(+8.40%)·블룸 에너지(+18.09%)가 급등한 점을 근거로 추정했습니다. 다만 미 10년물 국채금리가 5.04%로 재차 5%를 넘어섰고, 마벨 테크놀로지가 호실적 발표 후 시간외 거래에서 루멘텀 주식교환 인수 희석 우려로 소폭(-2.6%) 조정을 받은 점은 장중 변동성 요인입니다.",
+   "koreaSummary": "미국 반도체(+4.71%) 3일 연속 랠리와 AI 인프라 투자 정점론 일축에 힘입어 **오늘 국내 증시는 반도체·HBM·전력기기를 중심으로 강세 출발할 가능성이 높습니다.** 다만 미 10년물 금리 5% 돌파와 유가 급등(+4.6%)이 겹쳐 업종별 차별화가 예상됩니다.",
+   "koreaWatch": [
+    "**반도체·전력기기 외국인 순매수 강도:** 마이크론(+5.96%)·블룸 에너지(+18.09%) 급등과 마벨의 데이터센터 매출 급증(+75%)을 반영한 삼성전자·SK하이닉스·전력기기 수급",
+    "**미 10년물 금리 5.04% 및 유가 급등 영향:** 금리 5% 돌파에 따른 국내 국고채 금리·원/달러 환율(뉴욕장 1,326원대) 흐름과 정유·방산 대 항공·성장주 간 업종 회전",
+    "**주중 미국 후속 이벤트:** 오늘 밤 미국 11월 ADP 민간고용·엔비디아 법무총괄 하원 비공개 증언과 12/3(목) 젠슨 황 CEO 상원 은행위 공개 청문회"
+   ],
+   "news": [
+    {
+     "title": "[뉴욕증시] 5% 국채 금리도 못 꺾은 AI 랠리…3대 지수 사흘째↑",
+     "url": "https://news.einfomax.co.kr/news/articleViewAmp.html?idxno=4447526",
+     "source": "연합인포맥스",
+     "summary": "미 10년물 금리 5% 돌파와 유가 급등에도 미 정부의 엔비디아 지분 취득 가능성, 젠슨 황 의회 증언, 오픈AI 투자 지속 보도로 필라델피아 반도체지수가 4.71% 오르며 3대 지수가 사흘 연속 상승했습니다."
+    },
+    {
+     "title": "Stock Market Today, Dec. 1: Stocks Roar Back After a Brutal November. Is Wall Street Setting Up for a December Rally?",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/",
+     "source": "The Motley Fool",
+     "summary": "스페이스X 데이터센터 프로젝트와 연결된 블룸 에너지(+18.09%)와 델(+7.49%), 로빈후드(+6.52%) 등이 급등하며 S&P 500(+0.81%)과 나스닥(+1.31%)의 12월 첫 거래일 상승을 이끌었습니다."
+    },
+    {
+     "title": "Marvell Technology, Inc. Reports Third Quarter of Fiscal Year 2027 Financial Results and Provides Update on Lumentum Transaction",
+     "url": "https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction",
+     "source": "Marvell Technology IR",
+     "summary": "마벨이 데이터센터 매출 전년비 +75% 성장에 힘입어 사상 최대 3분기 매출(31.55억 달러)과 비GAAP EPS $1.11을 달성하고 4분기 매출 가이던스 39억 달러 및 FY28 전망 상향을 발표했습니다."
+    },
+    {
+     "title": "Stock Market Today, Dec. 1: Marvell Technology Surges 6% Ahead of Earnings on AI Infrastructure Demand",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-marvell-technology-surges-6-ahead-of-earnings-on-ai-infrastructure-demand/",
+     "source": "The Motley Fool",
+     "summary": "마벨(+6.03%), AMD(+8.40%), 브로드컴(+5.41%)이 정규장 랠리를 펼쳤으며, 장 마감 후 마벨은 컨센서스에 부합·상회하는 실적과 루멘텀 인수 시너지를 발표했으나 시간외에서는 희석 우려 등으로 소폭 차익실현이 나왔습니다."
+    },
+    {
+     "title": "Jensen Huang Defends His Behavior in Hearing That Stretches Past 3 Hours",
+     "url": "https://time.com/article/2026/12/01/jensen-huang-spy-chinese-testimony-congress/",
+     "source": "TIME",
+     "summary": "젠슨 황 엔비디아 CEO가 미 하원 외교위·중국특위 비공개 청문회에 출석해 앨리스 황에게 기밀을 제공하거나 중국 우회 수출을 인지한 채 판매한 적이 없다고 증언했습니다."
+    },
+    {
+     "title": "Manufacturing PMI® at 55.4%; November 2026 ISM® Manufacturing PMI® Report",
+     "url": "https://www.morningstar.com/news/pr-newswire/20261201la06575/manufacturing-pmi-at-554-november-2026-ism-manufacturing-pmi-report",
+     "source": "ISM / PR Newswire (via Morningstar)",
+     "summary": "11월 미국 ISM 제조업 PMI가 55.4로 예상(55.0)을 웃돌며 11개월 연속 확장세를 유지했고, 신규주문(56.9)·고용(54.2) 개선과 함께 메모리(11개월 연속)·반도체의 공급 부족이 보고됐습니다."
+    },
+    {
+     "title": "US 10-Year Treasury Yield Rises Above 5% Amid Stronger Economic Data and Oil Surge",
+     "url": "https://tradingeconomics.com/united-states/government-bond-yield/news/605997",
+     "source": "Trading Economics",
+     "summary": "10월 JOLTS 구인 건수가 773.9만 건으로 2024년 이후 최고치를 기록하고 유가가 4.6% 급등하면서 미 10년물 국채금리가 8bp 오른 5.04%로 마감했습니다."
+    },
+    {
+     "title": "US Construction Spending Rebounds Sharply (+1.7% in October 2026)",
+     "url": "https://tradingeconomics.com/united-states/construction-spending/news/606024",
+     "source": "Trading Economics",
+     "summary": "미국 10월 건설지출이 전월비 1.7% 증가한 연율 2조 2,157억 달러로 예상(+0.7%)을 크게 웃돌며 2022년 4월 이후 가장 큰 폭의 반등을 기록했습니다."
+    }
+   ],
+   "sources": [
+    "연합인포맥스: https://news.einfomax.co.kr/news/articleViewAmp.html?idxno=4447526",
+    "The Motley Fool (Market Close): https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/",
+    "Marvell Technology IR: https://investor.marvell.com/news-events/press-releases/detail/1045/marvell-technology-inc-reports-third-quarter-of-fiscal-year-2027-financial-results-and-provides-update-on-lumentum-transaction",
+    "The Motley Fool (Marvell): https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-marvell-technology-surges-6-ahead-of-earnings-on-ai-infrastructure-demand/",
+    "TIME (Jensen Huang Testimony): https://time.com/article/2026/12/01/jensen-huang-spy-chinese-testimony-congress/",
+    "ISM / Morningstar: https://www.morningstar.com/news/pr-newswire/20261201la06575/manufacturing-pmi-at-554-november-2026-ism-manufacturing-pmi-report",
+    "Trading Economics (10Y Yield / JOLTS / Construction): https://tradingeconomics.com/united-states/government-bond-yield/news/605997"
    ]
   }
  ]
