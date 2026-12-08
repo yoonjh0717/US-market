@@ -1,6 +1,6 @@
 {
  "schema": "us-market-archive/v1",
- "updatedAt": "2026-12-07T23:15:45.798Z",
+ "updatedAt": "2026-12-08T23:15:45.007Z",
  "reports": [
   {
    "schema": "us-market-daily/v1",
@@ -2949,6 +2949,275 @@
     "Federal Reserve Bank of New York (SCE): https://www.newyorkfed.org/newsevents/news/research/2026/20261207",
     "GlobeNewswire / Morningstar (Toll Brothers): https://www.morningstar.com/news/globe-newswire/9891331/toll-brothers-reports-fy-2026-fourth-quarter-results",
     "Investing.com (Dec 8 Calendar): https://www.investing.com/news/stock-market-news/trade-balance-productivity-data-and-adp-employment-among-key-events-tuesday-93CH-5071627"
+   ]
+  },
+  {
+   "schema": "us-market-daily/v1",
+   "date": "2026-12-08",
+   "krDate": "2026-12-09",
+   "headline": "12월 FOMC 결정을 하루 앞두고 **마이크로소프트(+3.99%)·사이버 보안·통신주에 저가 매수세**가 유입되며 뉴욕증시 3대 지수가 3거래일 만에 일제히 반등했습니다(나스닥 +0.84%, S&P 500 +0.48%, 다우 +0.63%). 반면 **엔비디아(-0.72%, 5거래일 연속 하락)와 마이크론(-1.93%) 등 반도체주(-0.65%)**는 미 법무부의 메가스피드 연계 CEO 추가 기소 속에 약세를 이어갔고, **미국 10월 무역적자는 1,203억 달러(한국 대상 사상 최대 적자 포함)**로 확대됐습니다.",
+   "indices": [
+    {
+     "name": "다우존스",
+     "close": "50,738.80",
+     "change": "+318.19 (+0.63%)",
+     "note": "IBM(+6.76%)·MS(+3.99%) 강세에 3거래일 만에 반등"
+    },
+    {
+     "name": "S&P 500",
+     "close": "7,257.08",
+     "change": "+34.54 (+0.48%)",
+     "note": "3거래일 만에 반등, 산업재·기술·통신 강세"
+    },
+    {
+     "name": "나스닥 종합",
+     "close": "24,026.11",
+     "change": "+200.07 (+0.84%)",
+     "note": "소프트웨어·보안주 반등에 힘입어 하루 만에 24,000선 회복"
+    },
+    {
+     "name": "VIX",
+     "close": "21.83",
+     "change": "-1.43 (-6.15%)",
+     "note": "FOMC 앞두고 21선으로 소폭 진정"
+    },
+    {
+     "name": "미국 10년물 국채금리",
+     "close": "5.025%",
+     "change": "+3.1bp (오후 3시 5.005%, 2년물 4.832% +4.0bp)",
+     "note": "10년물 국채 입찰 낙찰금리는 양호한 수요 속 3개월 만에 5% 하회"
+    },
+    {
+     "name": "WTI 원유",
+     "close": "$82.29",
+     "change": "+$0.69 (+0.86%)",
+     "note": "중국 11월 원유 수입 급증(일평균 1,224만 배럴)에 4거래일 만에 반등(브렌트유 $90.75, +0.96%)"
+    },
+    {
+     "name": "필라델피아 반도체지수(SOX)",
+     "close": "미확인",
+     "change": "-0.65%",
+     "note": "기술주 반등 속에서도 반도체는 약세 지속(AMD -2.27%, 마이크론 -1.93%, 엔비디아 -0.72%)"
+    },
+    {
+     "name": "금 / 달러-엔",
+     "close": "금 $3,783.80 / USDJPY 160.70엔",
+     "change": "금 -0.03% / USDJPY +0.34엔",
+     "note": "FOMC 대기 관망세 속 엔/달러 160엔 후반대 유지"
+    }
+   ],
+   "indexNotes": [
+    "전반적인 반등장 속에서도 **소프트웨어·사이버 보안·통신주(강세)와 AI 반도체·테슬라(약세) 간의 뚜렷한 차별화**가 나타났습니다.",
+    "시카고상품거래소(CME) 페드워치 기준 12월 9일 FOMC에서의 **25bp 금리 인상 확률은 94.9%(50bp 인상 5.1%)**로 반영돼 있으며, 시장은 케빈 워시 연준 의장의 기자회견과 2027년 점도표에 주목하고 있습니다.",
+    "중국 해관총서가 발표한 11월 원유 수입량이 5,031만 톤(일평균 1,224만 배럴, 2월 이후 최고치)으로 급증하면서 WTI 원유는 4거래일 만에 반등했습니다."
+   ],
+   "earnings": [
+    {
+     "level": "상",
+     "company": "마이크로소프트 (MSFT) · 사이버 보안·소프트웨어 (SAIL·CRWD·PLTR·PANW·IBM)",
+     "detail": "브래드 스미스 MS 사장이 미 의회에 **AI 안전 규제 프레임워크를 제안**하며 사이버 보안·책임 체계 강화를 강조한 가운데 **MS가 +3.99%** 급등했습니다. 이에 힘입어 **세일포인트(SAIL +11.12%)**, **IBM(+6.76%)**, **크라우드스트라이크(CRWD +4.79%)**, **팔란티어(PLTR +3.86%)**, **팔로알토 네트웍스(PANW +3.51%)** 등 소프트웨어·보안주가 지수 반등을 이끌었습니다."
+    },
+    {
+     "level": "상",
+     "company": "엔비디아 (NVDA) 및 반도체 (AMD·MU)",
+     "detail": "미 법무부(DOJ)가 엔비디아 AI 칩을 중국으로 빼돌린 **메가스피드(Megaspeed) 연계 CEO를 추가 기소**했다는 소식과 대중국 수출 통제 강화 우려가 이어지며 **엔비디아는 -0.72% 하락해 5거래일 연속 내림세**를 기록했습니다. **AMD(-2.27%)**와 **마이크론(-1.93%)**도 약세를 보이며 필라델피아 반도체지수는 -0.65% 마감했습니다."
+    },
+    {
+     "level": "중",
+     "company": "차터 커뮤니케이션즈 (CHTR) / 컴캐스트 (CMCSA)",
+     "detail": "통신·케이블 업종에 강한 매수세가 유입되며 **차터 커뮤니케이션즈가 +11.48%**, **컴캐스트가 +8.55%** 급등했습니다."
+    },
+    {
+     "level": "중",
+     "company": "테슬라 (TSLA) / 스페이스X (SPCX)",
+     "detail": "전날 스페이스X와의 합병 논의 결렬로 10.36% 폭락했던 **테슬라는 -0.93% 추가 하락**했습니다. 스페이스X는 12월 8일 장 마감 후 **180일 IPO 보호예수(락업) 해제(최대 7억 9,760만 주, 전체의 약 6%)**를 맞았습니다."
+    },
+    {
+     "level": "하",
+     "company": "오토존 (AZO)",
+     "detail": "분기 실적이 시장 예상치를 웃돌았음에도 향후 성장 전망에 대한 경계감이 부각되며 **-6.74%** 하락했습니다."
+    }
+   ],
+   "indicators": [
+    {
+     "level": "상",
+     "name": "10월 미국 무역수지 (상품·서비스, BEA)",
+     "actual": "-1,203억 달러",
+     "forecast": "-1,194억 달러",
+     "previous": "-1,045억~-1,050억 달러",
+     "assessment": "**예상치(-1,194억 달러)를 웃돌며 전월 대비 적자폭이 15.0% 확대**(2025년 3월 이후 최대)됐습니다. AI·테크 투자에 따른 자본재(+145억 달러, 반도체·컴퓨터 등) 수입 급증으로 총수입이 사상 최대인 4,516억 달러(+5.8%)를 기록했고, **한국·베트남 등 4개국을 상대로 사상 최대 상품 무역적자**를 냈습니다."
+    },
+    {
+     "level": "중",
+     "name": "3분기 비농업 생산성 & 단위노동비용 (수정치, BLS)",
+     "actual": "생산성 +4.3% / 단위노동비용 -1.4%",
+     "forecast": "생산성 +3.6% / 단위노동비용 -0.7%",
+     "previous": "생산성 +3.6% / 단위노동비용 -0.7%",
+     "assessment": "생산성이 예상(+3.6%)보다 큰 폭(+4.3%)으로 상향되고 단위노동비용(-1.4%)은 더욱 낮아져 **노동비용발 인플레이션 압력이 완화**되고 있음을 시사했습니다."
+    },
+    {
+     "level": "중",
+     "name": "미국 10년물 국채 입찰 & 11월 NFIB 소기업 낙관지수",
+     "actual": "10년물 낙찰금리 5% 하회 / NFIB 98.3",
+     "forecast": "– / 98.3",
+     "previous": "– / 97.8",
+     "assessment": "10년물 국채 입찰에 양호한 수요가 몰리며 **낙찰 수익률이 3개월 만에 5% 아래로 내려왔고**, 소기업 낙관지수는 98.3으로 전월(97.8) 대비 소폭 개선됐습니다."
+    }
+   ],
+   "indicatorNotes": [
+    "**전날 체크리스트 점검:** ① 12월 FOMC 1일차 개막(25bp 인상 확률 94.9%), ② 스페이스X 180일 락업 해제(12/8 장 마감 후 최대 7.98억 주 해제) 및 테슬라 추가 약세(-0.93%), ③ 미국 10월 무역수지(**-1,203억 달러로 예상 -1,194억 달러 상회, 대한국 사상 최대 적자**), 3분기 생산성(+4.3%)·단위노동비용(-1.4%) 개선, ④ 10년물 국채 입찰(**양호한 수요, 3개월 만에 5% 하회**)이 확인됐습니다.",
+    "**해석 및 12월 FOMC 전망:** 3분기 단위노동비용 하락(-1.4%)과 10년물 국채 입찰 호조는 채권시장에 안도감을 주었으나, 통화정책에 민감한 2년물 국채금리는 FOMC를 앞두고 +4.0bp 오른 4.832%로 마감했습니다.",
+    "**다음 주요 일정(현지시간):** 오늘 밤(12/9 수) **올해 마지막 FOMC 금리 결정·경제전망(SEP) 및 케빈 워시 연준 의장 기자회견(한국시간 12/10 새벽 04:00~04:30)**, 미국 10월 도매재고·기존주택판매, 그리고 **브로드컴(AVGO)·어도비(ADBE) 등 주요 실적 발표**와 **미 하원의 연방정부 셧다운 방지 임시예산안 표결**이 예정돼 있습니다."
+   ],
+   "politics": [
+    {
+     "level": "상",
+     "issue": "미 법무부, 엔비디아 칩 중국 밀반출(메가스피드 연계) 관련 CEO 추가 기소",
+     "impact": "엔비디아 10-Q 지연과 젠슨 황 의회 출석에 이어 미 법무부의 사법 조치가 이어지면서 엔비디아(-0.72%, 5거래일 연속 하락)와 반도체 업종의 규제 불확실성이 지속되고 있습니다."
+    },
+    {
+     "level": "상",
+     "issue": "미국 10월 무역적자 1,203억 달러 급증 및 한국 대상 사상 최대 상품 무역적자 기록",
+     "impact": "관세 정책에도 불구하고 AI·반도체 자본재 수입 급증으로 미국 무역적자가 15% 급증하고 **한국·베트남 등 4개국 대상 상품 무역적자가 사상 최대**를 기록해, 트럼프 행정부의 추가 통상·관세 압박 명분으로 작용할 리스크가 있습니다."
+    },
+    {
+     "level": "중",
+     "issue": "미 의회, 12월 11일 연방정부 셧다운 시한 앞두고 임시예산안(Stopgap) 12/9 표결 추진",
+     "impact": "미 하원이 금요일(12/11) 셧다운 시한을 피하기 위한 임시예산안을 공개하고 수요일(12/9) 표결에 부칠 예정이나, 상·하원 공화당 내 이견이 남아 있어 단기 재정 불확실성 요인입니다."
+    }
+   ],
+   "korea": [
+    {
+     "level": "상",
+     "factor": "전일 코스피 급반등(+2.0%, 5,328.41) 이후 미국 반도체 약세 지속(SOX -0.65%, 마이크론 -1.93%, 엔비디아 5일째 하락)",
+     "impact": "전일(12/8) 코스피가 5,328.41(+104.47p)로 강하게 반등하며 저가 매수세가 유입됐으나, 간밤 미국장에서는 소프트웨어·보안주만 반등하고 **반도체 업종은 약세(-0.65%)가 이어져** 국내 반도체 대형주는 숨고르기·혼조 흐름이 예상됩니다.",
+     "sectors": "삼성전자, SK하이닉스, 반도체 소부장"
+    },
+    {
+     "level": "상",
+     "factor": "한국시간 내일 새벽(12/10 04:00) 12월 FOMC 금리 결정 및 케빈 워시 의장 기자회견 대기",
+     "impact": "올해 마지막 FOMC(25bp 인상 94.9% 반영)와 2027년 점도표 발표를 하루 앞둔 만큼 기관·외국인의 공격적 베팅이 제한되며 **장중 관망 장세**가 짙어질 가능성이 높습니다.",
+     "sectors": "코스피·코스닥 지수 전반"
+    },
+    {
+     "level": "중",
+     "factor": "미국 소프트웨어·사이버 보안주 급등(MS +3.99%, 세일포인트 +11.12%, 크라우드스트라이크 +4.79%, IBM +6.76%) 및 통신주 강세",
+     "impact": "하드웨어(반도체)가 쉬어가는 사이 글로벌 자금이 **AI 소프트웨어·클라우드·사이버 보안 및 통신주**로 이동하고 있어 국내 관련 업종으로 순환매가 기대됩니다.",
+     "sectors": "사이버 보안, AI 소프트웨어·클라우드, 통신주"
+    },
+    {
+     "level": "중",
+     "factor": "미국 10월 대한국 상품 무역적자 사상 최대 기록",
+     "impact": "반도체 등 대미 수출 호조의 반증이기도 하나, 트럼프 행정부의 관세 압박 명분을 자극할 수 있어 자동차·철강 등 대미 수출주에 심리적 경계 요인으로 작용할 수 있습니다.",
+     "sectors": "자동차, 철강, 대미 수출 대형주"
+    }
+   ],
+   "koreaOutlook": "보합권 혼조 출발 후 FOMC 관망 장세 예상",
+   "koreaNote": "12월 9일(수)은 정상 영업일입니다. 전일(12/8) 코스피가 +104.47p(+2.0%, 5,328.41), 코스닥이 +22.26p(+3.1%, 729.53) 급반등한 직후이며, 간밤 미국 3대 지수는 반등(+0.48~+0.84%)했으나 국내 증시 비중이 큰 반도체(SOX -0.65%, 마이크론 -1.93%)는 약세를 보인 점을 종합해 추정했습니다. 오늘 오전 8시 발표되는 한국은행 3분기 국민소득(잠정)과 FOMC 직전 원/달러 환율(전일 1,319.0원) 변동은 장중 변수입니다.",
+   "koreaSummary": "미국 3대 지수 반등과 VIX 하락(21.83)은 우호적이나 **반도체 약세 지속(SOX -0.65%)과 내일 새벽 12월 FOMC 경계감**이 맞물려, 오늘 국내 증시는 **보합권 혼조 출발 후 FOMC 대기 관망세**를 보일 가능성이 높습니다. 반도체 숨고르기 속에 **AI 소프트웨어·사이버 보안·통신주 중심의 업종 순환매**가 예상됩니다.",
+   "koreaWatch": [
+    "**FOMC(내일 새벽 04:00 KST) 앞둔 외국인 수급 및 환율:** 전일 1,319원대로 소폭 오른 원/달러 환율 흐름과 외국인 선물 포지션 변화",
+    "**반도체 vs 소프트웨어·보안 업종 차별화:** 마이크론(-1.93%)·엔비디아(-0.72%) 약세 속 삼성전자·SK하이닉스 지지력 및 MS·보안주 급등에 따른 국내 소프트웨어·보안주 강세 여부",
+    "**한국은행 3분기 국민소득(잠정, 08:00 발표) 및 대외경제·비상경제장관회의(08:00~09:00):** 기업투자·혁신 지원방안(3차) 발표 내용과 내수·경기 판단 확인"
+   ],
+   "checklist": [
+    {
+     "level": "상",
+     "time": "12/10 04:00~04:30 KST (12/09 14:00~14:30 EST)",
+     "event": "미국 12월 FOMC 기준금리 결정 · 경제전망(SEP·점도표) & 케빈 워시 연준 의장 기자회견",
+     "point": "25bp 금리 인상(94.9% 반영) 여부와 함께 **2027년 점도표(추가 인상 횟수 전망: 2회 vs 3회)** 및 인플레이션·고용 둔화에 대한 워시 의장의 발언 톤이 연말 증시 방향을 좌우"
+    },
+    {
+     "level": "상",
+     "time": "12/09~10 미국 장 마감 후",
+     "event": "브로드컴(AVGO) · 어도비(ADBE) · 코스트코(COST) 등 핵심 실적 발표 대기",
+     "point": "엔비디아 5일 연속 하락과 오픈AI 매출 우려로 흔들린 AI 반도체 심리를 되돌릴 **브로드컴의 AI 칩 실적·가이던스**와 어도비·소매 업종 실적 확인"
+    },
+    {
+     "level": "상",
+     "time": "12/09 미국 의회 (현지시간)",
+     "event": "미 하원, 12월 11일 연방정부 셧다운 방지 임시예산안(Stopgap) 표결",
+     "point": "금요일(12/11) 연방정부 셧다운 시한을 이틀 앞두고 하원 통과 여부 및 상원 공화당과의 조율 진행 상황 점검"
+    },
+    {
+     "level": "중",
+     "time": "12/09 미국 정규장",
+     "event": "스페이스X(SPCX) 180일 락업 해제(최대 7.98억 주) 첫 정규장 수급 소화",
+     "point": "전날 장 마감 후 락업이 풀린 전체 주식의 약 6% 물량의 실제 매도 출회 강도와 테슬라(-0.93%)·우주항공주 연동 흐름 확인"
+    },
+    {
+     "level": "중",
+     "time": "12/10 00:00 KST (12/09 10:00 EST)",
+     "event": "미국 10월 도매재고(확정) · 기존주택판매 & EIA 주간 원유재고(12/10 00:30 KST)",
+     "point": "고금리(10년물 5%) 속 미국 주택거래 위축 정도와 4일 만에 반등한 국제유가(WTI $82.29)의 재고 지표 반응 점검"
+    },
+    {
+     "level": "하",
+     "time": "12/09 08:00 KST (한국)",
+     "event": "한국은행 2026년 3/4분기 국민소득(잠정) & 정부 비상경제장관회의",
+     "point": "3분기 한국 GDP 잠정치 수정 여부와 정부의 현장중심 기업투자·혁신 지원방안(3차) 확인"
+    }
+   ],
+   "news": [
+    {
+     "title": "뉴욕증시, 보안·기술주 강세에 나스닥 0.8%↑…FOMC 대기(종합)",
+     "url": "https://www.yna.co.kr/view/AKR20261209010151072",
+     "source": "연합뉴스",
+     "summary": "MS(+3.99%)·크라우드스트라이크(+4.79%)·세일포인트(+11.12%) 등 소프트웨어·보안주 강세로 3대 지수가 3거래일 만에 반등했으나 엔비디아(-0.72%, 5일째 하락) 등 반도체는 약세를 보였습니다."
+    },
+    {
+     "title": "Stock Market Today, Dec. 8: Nasdaq Rebounds as Microsoft Surges 4% and AI Stocks Find Their Footing",
+     "url": "https://www.nasdaq.com/articles/stock-market-today-dec-8-nasdaq-rebounds-microsoft-surges-4-and-ai-stocks-find-their",
+     "source": "The Motley Fool (via Nasdaq)",
+     "summary": "미 의회에 AI 안전 프레임워크를 제안한 MS(+4%)와 차터(+11.48%)·컴캐스트(+8.55%)·IBM(+6.76%)이 강세를 보인 반면 오토존(-6.74%)은 성장 우려로 하락했습니다."
+    },
+    {
+     "title": "[뉴욕마켓워치] 올해 마지막 FOMC 앞두고 탐색전…주식·달러↑채권 혼조",
+     "url": "https://kbthink.com/news-list/view.html?newsId=20261209063925326",
+     "source": "연합인포맥스 (via KB의 생각)",
+     "summary": "VIX가 21.83(-6.15%)으로 내려오고 중국 11월 원유 수입이 일평균 1,224만 배럴로 급증하며 유가가 반등한 가운데 미 2년물 국채금리는 FOMC 경계감에 4.82~4.83%대로 올랐습니다."
+    },
+    {
+     "title": "[뉴욕증시] 반도체 비껴간 기술주 매수세…3대 지수 동반 강세 마감",
+     "url": "https://news.einfomax.co.kr/news/articleView.html?idxno=4448638",
+     "source": "연합인포맥스",
+     "summary": "미 10년물 국채 입찰에 양호한 수요가 몰려 낙찰 수익률이 3개월 만에 5%를 하회한 반면, 미 법무부의 메가스피드 연계 CEO 추가 기소 소식에 반도체주는 반등에서 소외됐습니다."
+    },
+    {
+     "title": "US trade deficit widens 15% in October as imports hit record $451.6 billion",
+     "url": "https://ceoeconomy.com/article/us-trade-deficit-widens-15-in-october-as-imports-hit-record-451-6-bill",
+     "source": "CEO Economy (Reuters / BEA 인용)",
+     "summary": "미국 10월 무역적자가 1,203억 달러로 예상(1,194억 달러)을 웃돌며 전월 대비 15% 확대됐고, 미 하원은 12월 11일 셧다운을 막기 위한 임시예산안 표결을 12월 9일로 잡았습니다."
+    },
+    {
+     "title": "US trade deficit jumps 15% in October to $120.3 billion (Record deficits with South Korea & Vietnam)",
+     "url": "https://english.ajel.sa/business/jz9euu24k",
+     "source": "Ajel News",
+     "summary": "AI·반도체·컴퓨터 자본재 수입이 145억 달러 급증하면서 미국 10월 총수입이 사상 최대(4,516억 달러)를 기록했고 한국·베트남 등 4개국 대상 상품 무역적자가 역대 최대치에 달했습니다."
+    },
+    {
+     "title": "SpaceX's Last Standard Lockup Ends Dec. 8 (Up to 797.6M Shares Eligible)",
+     "url": "https://www.nasdaq.com/articles/spacexs-last-standard-lockup-ends-tomorrow-heres-what-history-says",
+     "source": "The Motley Fool (via Nasdaq)",
+     "summary": "스페이스X의 180일 IPO 보호예수가 12월 8일 장 마감 후 해제되면서 임직원 및 초기 투자자 보유분 최대 7억 9,760만 주(전체의 약 6%)가 매도 가능 물량으로 전환됩니다."
+    },
+    {
+     "title": "Technology stocks rebound, pushing the S&P 500, Dow and Nasdaq higher",
+     "url": "https://www.toledoblade.com/business/stock-market/2026/12/08/technology-stocks-rebound-pushing-sp-500-dow-nasdaq-higher/stories/20261208123",
+     "source": "Associated Press (via Toledo Blade)",
+     "summary": "MS와 애플 등 대형 기술주 반등이 이틀간의 매도세를 진정시키며 뉴욕증시 3대 지수를 끌어올렸으나 연준 결정을 앞둔 변동성 장세가 이어졌다고 전했습니다."
+    }
+   ],
+   "sources": [
+    "연합뉴스: https://www.yna.co.kr/view/AKR20261209010151072",
+    "연합인포맥스: https://news.einfomax.co.kr/news/articleView.html?idxno=4448638",
+    "연합인포맥스 (via KB의 생각): https://kbthink.com/news-list/view.html?newsId=20261209072319952",
+    "The Motley Fool (via Nasdaq): https://www.nasdaq.com/articles/stock-market-today-dec-8-nasdaq-rebounds-microsoft-surges-4-and-ai-stocks-find-their",
+    "CEO Economy (BEA / Reuters): https://ceoeconomy.com/article/us-trade-deficit-widens-15-in-october-as-imports-hit-record-451-6-bill",
+    "Ajel News (US Trade Balance): https://english.ajel.sa/business/jz9euu24k",
+    "The Motley Fool (SpaceX Lockup): https://www.nasdaq.com/articles/spacexs-last-standard-lockup-ends-tomorrow-heres-what-history-says",
+    "AP (via Toledo Blade): https://www.toledoblade.com/business/stock-market/2026/12/08/technology-stocks-rebound-pushing-sp-500-dow-nasdaq-higher/stories/20261208123",
+    "TheTradingPit Economic Calendar: https://www.thetradingpit.com/economic-calendar"
    ]
   }
  ]
