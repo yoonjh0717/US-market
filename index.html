@@ -1,820 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
-        window.__firebase_config = firebaseConfig;
-        window.__initial_auth_token = initialAuthToken;
-        window.__app_id = appId;
-            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMDk3MTAwNDkwMTY4NTYzNTE2NSIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzJjZjFiYjg3OWY1NmExYTBfY2UwZGM4YWRfaW5kZXguaHRtbC04MDAifSwiZXhwIjoxNzk2NzgzMjY5LCJpYXQiOjE3OTY3Nzk2NjksImFsZyI6IlJTMjU2In0.hjQn-FpjyMaP-QN2Qs1_uIdaF7e0oZaaeqzlAw1JUVXW_utGL0fJUNcxrq2khtTVU6GBl-ruoWY-tA5XNYK6LdRSHmIKyseQIdyZQY0PjC0ocB8Q5V1UUMlDt0Qrs2Cq3ZWHU4A-YUOV9VVUbc8DZWUqdTsnl9Y_1HYy93cIWXtzX5aWQFMpi3y_AwmE50o7OD-inTbbv4vsZ1P4ddTcBvxZeiCTL14mn2zfEF-qPDAvWRnR3sIUkxqQeyDK-9ISUAxlcCLfqf1d0tzxZucGI4BvTdxQVtVmWf72gMUQKaHXOkDeTC-9W1s-BwlwSA9VqJCxlW6YS46YlBOGN4qEkQ","c_2cf1bb879f56a1a0_ce0dc8ad_index.html-800")</script><script data-bard-client-injected="true">
-  document.addEventListener('input', (event) => {
-    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
-      const clonedDoc = document.cloneNode(true);
-      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
-      injectedScripts.forEach(el => el.remove());
-      window.parent.postMessage({
-        type: 'inlineEdit',
-        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
-      }, '*');
-    }
-  });
-</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const SCROLL_KEYS = new Set([
-    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
-  ]);
-  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
-
-  function isTextEntryTarget(target) {
-    if (!target) return false;
-    const tagName = target.tagName;
-    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
-        tagName === 'SELECT' || target.isContentEditable === true;
-  }
-
-  // An element absorbs the key only if it both overflows on the axis being
-  // scrolled and is configured to scroll on that axis. The cheap dimension
-  // test runs first because getComputedStyle forces a style recalc, and this
-  // runs on every keypress. Each axis is read from its own longhand: the
-  // 'overflow' shorthand serializes as two values when the axes differ, which
-  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
-  function canScroll(node, horizontal) {
-    const overflows = horizontal ? node.scrollWidth > node.clientWidth
-                                 : node.scrollHeight > node.clientHeight;
-    if (!overflows) return false;
-    const style = window.getComputedStyle(node);
-    const overflow = horizontal ? style.overflowX : style.overflowY;
-    return overflow === 'auto' || overflow === 'scroll';
-  }
-
-  // Walks up from the event target so nested scrollers keep their behavior.
-  // <body> is included because pages that pin the root height make it the
-  // scroll container.
-  function hasScrollableAncestor(target, horizontal) {
-    let node = target;
-    while (node && node !== document.documentElement) {
-      if (canScroll(node, horizontal)) return true;
-      node = node.parentElement;
-    }
-    return false;
-  }
-
-  function rootCanScroll(horizontal) {
-    const scroller = document.scrollingElement || document.documentElement;
-    if (!scroller) return false;
-    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
-    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
-                      : scroller.scrollHeight > window.innerHeight + 1;
-  }
-
-  window.addEventListener('keydown', function(event) {
-    if (!SCROLL_KEYS.has(event.key)) return;
-    if (event.defaultPrevented) return;
-    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
-    // reserved for shortcuts, so none of them are scroll intent.
-    if (event.altKey || event.metaKey || event.ctrlKey) return;
-
-    const target = event.target;
-    if (isTextEntryTarget(target)) return;
-
-    // Anything that can still absorb the scroll gets to keep it.
-    const horizontal = HORIZONTAL_KEYS.has(event.key);
-    if (rootCanScroll(horizontal)) return;
-    if (hasScrollableAncestor(target, horizontal)) return;
-
-    event.preventDefault();
-  }, {capture: true, passive: false});
-})();</script><script data-bard-client-injected="true">(function() {
-  // Ensure this script is executed only once
-  if (window.firebaseAuthBridgeScriptLoaded) {
-    return;
-  }
-  window.firebaseAuthBridgeScriptLoaded = true;
-
-  let nextTokenPromiseId = 0;
-
-  // Stores { resolve, reject } for ongoing token requests
-  const pendingTokenPromises = {};
-
-  // Listen for messages from the Host Application
-  window.addEventListener('message', function(event) {
-
-    const messageData = event.data;
-
-  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
-      const { success, token, error, promiseId } = messageData ?? {};
-      if (pendingTokenPromises[promiseId]) {
-        if (success) {
-          pendingTokenPromises[promiseId].resolve(token);
-        } else {
-          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
-        }
-        delete pendingTokenPromises[promiseId];
-      }
-    }
-  });
-
-  // Expose a function for the Generated App to request a new Firebase token
-  window.requestNewFirebaseToken = function() {
-    const currentPromiseId = nextTokenPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingTokenPromises[currentPromiseId] = { resolve, reject };
-    });
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({
-        type: 'REQUEST_NEW_FIREBASE_TOKEN',
-        promiseId: currentPromiseId
-      }, '*');
-    } else {
-      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
-      delete pendingTokenPromises[currentPromiseId];
-    }
-    return promise;
-  };
-})();</script><script data-bard-client-injected="true">
-let realOriginalGetUserMedia = null;
-if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-}
-
-(function() {
-  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
-    try {
-      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
-        get: function() {
-          return undefined; // Or throw an error
-        },
-        configurable: false
-      });
-    } catch (error) {
-      console.error("Error defining prototype getter:", error);
-    }
-  }
-})();
-
-(function() {
-  const pendingMediaResolvers = {};
-  let nextMediaPromiseId = 0;
-
-  function requestMediaPermissions(constraints) {
-    const mediaPromiseId = nextMediaPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingMediaResolvers[mediaPromiseId] = (granted) => {
-        delete pendingMediaResolvers[mediaPromiseId];
-        resolve(granted);
-      };
-    });
-
-    window.parent.postMessage({
-      type: 'requestMediaPermission',
-      constraints: constraints,
-      promiseId: mediaPromiseId,
-    }, '*');
-
-    return promise;
-  }
-
-  let originalGetUserMedia = realOriginalGetUserMedia;
-
-  function interceptGetUserMedia() {
-    if (navigator.mediaDevices) {
-      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
-        value: function(constraints) {
-          return requestMediaPermissions(constraints).then((granted) => {
-            if (granted) {
-              if (originalGetUserMedia) {
-                return originalGetUserMedia(constraints);
-              } else {
-                throw new Error("Original getUserMedia not available.");
-              }
-            } else {
-              throw new DOMException('Permission denied', 'NotAllowedError');
-            }
-          });
-        },
-        writable: false,
-        configurable: false
-      });
-    }
-  }
-
-  interceptGetUserMedia();
-
-  const observer = new MutationObserver(function(mutationsList, observer) {
-    for (const mutation of mutationsList) {
-      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'childList' && mutation.addedNodes) {
-        mutation.addedNodes.forEach(node => {
-          if (node === navigator.mediaDevices) {
-            interceptGetUserMedia();
-          }
-        });
-      }
-    }
-  });
-
-  function interceptSpeechRecognition() {
-    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
-      return;
-    }
-
-    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    const SpeechRecognitionWrapper = function(...args) {
-      const recognizer = new OriginalSpeechRecognition(...args);
-      const originalStart = recognizer.start.bind(recognizer);
-
-      recognizer.start = function() {
-        requestMediaPermissions({ audio: true }).then(granted => {
-          if (granted) {
-            originalStart();
-          } else {
-            const errorEvent = new SpeechRecognitionErrorEvent('error');
-            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
-            recognizer.dispatchEvent(errorEvent);
-          }
-        });
-      };
-
-      return recognizer;
-    };
-
-    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
-    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
-
-    if (window.SpeechRecognition) {
-      window.SpeechRecognition = SpeechRecognitionWrapper;
-    }
-    if (window.webkitSpeechRecognition) {
-      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
-    }
-  }
-
-  interceptSpeechRecognition();
-
-  window.addEventListener('message', function(event) {
-    if (event.data) {
-      if (event.data.type === 'resolveMediaPermission') {
-        const { promiseId, granted } = event.data;
-        if (pendingMediaResolvers[promiseId]) {
-          pendingMediaResolvers[promiseId](granted);
-        }
-      }
-    }
-  });
-
-})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
-function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
-
- Copyright The Closure Library Authors.
- SPDX-License-Identifier: Apache-2.0
-*/
-function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
-let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
-null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
-G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
-16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
-(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
-(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
-url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
-</script><script data-bard-client-injected="true">((function(modelInformation) {
-  const originalFetch = window.fetch;
-  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
-  let googleLlmBaseApiUrls = [
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
-  ];
-  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-    );
-  });
-  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-
-  const pendingFetchResolvers = {};
-  let nextPromiseId = 0;
-
-  function handleStringInput(input, optionsArgument) {
-    const actualUrl = input;
-    const fetchCallArgs = [actualUrl, optionsArgument];
-    const effectiveOptions = optionsArgument || {};
-    const bodyForApiKeyCheck = effectiveOptions.body;
-    const bodyForPostMessage = effectiveOptions.body;
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  function handleRequestInput(input, optionsArgument) {
-    const actualUrl = input.url;
-    const fetchCallArgs = [input, optionsArgument];
-    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (optionsArgument) {
-      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
-      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
-      if ('body' in optionsArgument) {
-        bodyForApiKeyCheck = optionsArgument.body;
-        bodyForPostMessage = optionsArgument.body;
-      } else {
-        bodyForApiKeyCheck = undefined;
-        bodyForPostMessage = input.body;
-      }
-    } else {
-      bodyForApiKeyCheck = undefined;
-      bodyForPostMessage = input.body;
-    }
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  window.fetch = function(input, optionsArgument) {
-    let actualUrl;
-    let fetchCallArgs;
-    let effectiveOptions = {};
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (typeof input === 'string') {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
-    } else if (input instanceof Request) {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
-    } else {
-      return originalFetch.apply(window, [input, optionsArgument]);
-    }
-
-    effectiveOptions.method = effectiveOptions.method || 'GET';
-    if (!effectiveOptions.headers) {
-      effectiveOptions.headers = new Headers();
-    }
-
-
-    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
-      let apiKeyIsNull = true;
-
-      const regex = new RegExp("models/([^:]+)");
-      const modelNameMatch = actualUrl.match(regex);
-      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
-
-
-      try {
-        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
-        const apiKeyParam = urlObject.searchParams.get('key');
-        if (apiKeyParam) {
-          apiKeyIsNull = false;
-        }
-      } catch (e) {
-        // Continue checks even if URL parsing fails
-      }
-
-      if (apiKeyIsNull && effectiveOptions.headers) {
-        const h = new Headers(effectiveOptions.headers);
-        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
-        if (apiKeyHeaderValue) {
-          apiKeyIsNull = false;
-          return originalFetch.apply(window, fetchCallArgs);
-        }
-      }
-
-      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
-        try {
-          const bodyData = JSON.parse(bodyForApiKeyCheck);
-          if (bodyData && bodyData.apiKey) {
-            apiKeyIsNull = false;
-            return originalFetch.apply(window, fetchCallArgs);
-          }
-        } catch (e) {
-          // Ignore JSON parsing errors
-        }
-      }
-
-      if(apiKeyIsNull) {
-        const promiseId = nextPromiseId++;
-        const promise = new Promise((resolve) => {
-          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
-            delete pendingFetchResolvers[promiseId];
-            resolve(resolvedResponse);
-          };
-        });
-
-        let serializedBodyForPostMessage;
-        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
-            serializedBodyForPostMessage = bodyForPostMessage;
-        } else if (bodyForPostMessage instanceof ReadableStream) {
-            serializedBodyForPostMessage = null;
-        } else {
-            try {
-                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
-            } catch (e) {
-                serializedBodyForPostMessage = null;
-            }
-        }
-
-        const messageOptions = {
-            method: effectiveOptions.method,
-            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
-            body: serializedBodyForPostMessage
-        };
-
-        window.parent.postMessage({
-          type: 'requestFetch',
-          url: actualUrl,
-          modelName: modelName,
-          options: messageOptions,
-          promiseId: promiseId,
-        }, '*');
-
-        return promise;
-      }
-      return originalFetch.apply(window, fetchCallArgs);
-    }
-    return originalFetch.apply(window, fetchCallArgs);
-  };
-
-  window.addEventListener('message', function(event) {
-    if (event.data && event.data.type === 'resolveFetch') {
-      const { promiseId, response } = event.data;
-      if (pendingFetchResolvers[promiseId]) {
-        try {
-          const reconstructedResponse = new Response(response.body, {
-            status: response.status,
-            statusText: response.statusText,
-            headers: new Headers(response.headers),
-          });
-          pendingFetchResolvers[promiseId](reconstructedResponse);
-        } catch (error) {
-          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
-        }
-      }
-    }
-  });
-
-}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
-  const OVERLAY_SELECTOR =
-    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
-
-  function isVisibleOverlay(element) {
-    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
-      return false;
-    }
-    if (window.getComputedStyle(element).visibility === 'hidden') {
-      return false;
-    }
-    for (let cur = element; cur; cur = cur.parentElement) {
-      if (window.getComputedStyle(cur).display === 'none') {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function hasOpenOverlay() {
-    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
-    for (let i = 0; i < candidates.length; i++) {
-      if (isVisibleOverlay(candidates[i])) {
-        return true;
-      }
-    }
-    try {
-      if (document.querySelector('[popover]:popover-open')) {
-        return true;
-      }
-    } catch (e) {
-      // Ignore engines that do not support :popover-open.
-    }
-    return false;
-  }
-
-  function isNonEmptySearchInput(target) {
-    return (
-      Boolean(target) &&
-      target.tagName === 'INPUT' &&
-      typeof target.type === 'string' &&
-      target.type.toLowerCase() === 'search' &&
-      typeof target.value === 'string' &&
-      target.value.length > 0
-    );
-  }
-
-  function shouldIgnoreEscape(event) {
-    return (
-      event.key !== 'Escape' ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.isComposing ||
-      event.repeat ||
-      event.keyCode === 229 ||
-      isNonEmptySearchInput(event.target)
-    );
-  }
-
-  let shouldIgnoreCaptureState = false;
-
-  window.addEventListener(
-    'keydown',
-    function(event) {
-      if (event.key === 'Escape') {
-        shouldIgnoreCaptureState =
-          hasOpenOverlay() || isNonEmptySearchInput(event.target);
-      }
-    },
-    {capture: true},
-  );
-
-  window.addEventListener('keydown', function(event) {
-    if (
-      shouldIgnoreEscape(event) ||
-      event.defaultPrevented ||
-      shouldIgnoreCaptureState
-    ) {
-      return;
-    }
-    const wasBlockedOnCapture = shouldIgnoreCaptureState;
-    queueMicrotask(function() {
-      if (event.defaultPrevented || wasBlockedOnCapture) {
-        return;
-      }
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({'type': 'escapeKey'}, '*');
-      }
-    });
-  });
-})();</script><script data-bard-client-injected="true">(function() {
-  function normalizeSlug(str) {
-    try {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^p{L}p{N}s_-]/gu, '')
-        .replace(/s+/g, '-');
-    } catch (e) {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9s_-]/g, '')
-        .replace(/s+/g, '-');
-    }
-  }
-
-  function findTargetElement(hash) {
-    if (!hash || hash === '#') {
-      return null;
-    }
-    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
-    let decodedId = rawId;
-    try {
-      decodedId = decodeURIComponent(rawId);
-    } catch (e) {
-      // Ignore URI malformed errors.
-    }
-
-    // 1. Direct ID match (raw and decoded).
-    let target = document.getElementById(rawId) || document.getElementById(decodedId);
-    if (target) {
-      return target;
-    }
-
-    // 2. Name attribute match (<a name="...">).
-    try {
-      if (typeof CSS !== 'undefined' && CSS.escape) {
-        target =
-          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
-          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
-      } else {
-        const namedElements = document.getElementsByName(rawId);
-        if (namedElements && namedElements.length > 0) {
-          return namedElements[0];
-        }
-      }
-    } catch (e) {
-      // Ignore querySelector syntax errors.
-    }
-    if (target) {
-      return target;
-    }
-
-    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
-    const targetSlug = normalizeSlug(decodedId);
-    if (targetSlug) {
-      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-        if (normalizeSlug(heading.textContent || '') === targetSlug) {
-          return heading;
-        }
-      }
-    }
-
-    return null;
-  }
-
-  document.addEventListener('click', function(event) {
-    const target = event.target;
-    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
-    if (!anchor) {
-      return;
-    }
-
-    const href = anchor.getAttribute('href');
-    if (
-      !href ||
-      href.trim().toLowerCase().startsWith('javascript:') ||
-      anchor.hasAttribute('download')
-    ) {
-      return;
-    }
-
-    // Check if the link is an in-page hash / anchor link.
-    if (href.startsWith('#')) {
-      event.preventDefault();
-      const targetElement = findTargetElement(href);
-      if (targetElement) {
-        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-      }
-      return;
-    }
-
-    // Check if the URL has the same origin/pathname but with a hash.
-    try {
-      const url = new URL(anchor.href, window.location.href);
-      if (
-        url.hash &&
-        url.origin === window.location.origin &&
-        url.pathname === window.location.pathname
-      ) {
-        event.preventDefault();
-        const targetElement = findTargetElement(url.hash);
-        if (targetElement) {
-          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-        }
-        return;
-      }
-    } catch (e) {
-      // Fall through if URL parsing fails.
-    }
-
-    // For all external or full navigation links, prevent iframe-level navigation
-    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
-    // safely in a new tab/window.
-    if (anchor.target !== '_blank') {
-      event.preventDefault();
-      window.open(anchor.href, '_blank', 'noopener,noreferrer');
-    }
-  }, {capture: true});
-})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const originalConsoleLog = console.log;
-  const originalConsoleError = console.error;
-
-    /**
-   * Normalizes an error event or a promise rejection reason into a structured error object.
-   * @param {*} errorEventOrReason The error object or reason.
-   * @return {object} Structured error data { message, name, stack }.
-   */
-  function getErrorObject(errorEventOrReason) {
-    if (errorEventOrReason instanceof Error) {
-      return {
-        message: errorEventOrReason.message,
-        name: errorEventOrReason.name,
-        stack: errorEventOrReason.stack,
-      };
-    }
-    // Fallback for non-Error objects.
-    try {
-      return {
-        message: JSON.stringify(errorEventOrReason),
-        name: 'UnknownErrorType',
-        stack: null,
-      };
-    } catch (e) {
-      return {
-        message: String(errorEventOrReason),
-        name: 'UnknownErrorTypeNonStringifiable',
-        stack: null,
-      };
-    }
-  }
-
-  /**
-   * Converts an array of arguments (from log/error) into a single string.
-   * Handles Error objects specially to include their message and stack.
-   * @param {Array<*>} args - Arguments passed to console methods.
-   * @return {string} A string representation of the arguments.
-   */
-  function stringifyArgs(args) {
-    return args
-      .map((arg) => {
-        if (arg instanceof Error) {
-          const {message, stack} = arg;
-          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
-        }
-        if (typeof arg === 'object' && arg !== null) {
-          try {
-            return JSON.stringify(arg);
-          } catch (error) {
-            return '[Circular Object]';
-          }
-        } else {
-          return String(arg);
-        }
-      })
-      .join(' ');
-  }
-
-  console.log = function(...args) {
-    const logString = stringifyArgs(args);
-    window.parent.postMessage({ type: 'log', message: logString }, '*');
-    originalConsoleLog.apply(console, args);
-  };
-
-  console.error = function(...args) {
-    let errorData;
-    if (args.length > 0 && args[0] instanceof Error) {
-      const err = args[0];
-      // If the first arg is an Error, capture its details.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        ...getErrorObject(err),
-        rawArgsString: stringifyArgs(args.slice(1)),
-        timestamp: new Date().toISOString(),
-      };
-    } else {
-      // If not an Error object, treat all args as a general error message.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        message: stringifyArgs(args),
-        name: 'ConsoleLoggedError',
-        stack: null,
-        timestamp: new Date().toISOString(),
-      };
-    }
-    window.parent.postMessage(errorData, '*');
-    originalConsoleError.apply(console, args);
-  };
-
-  // Listen for global unhandled synchronous errors.
-  window.addEventListener('error', function(event) {
-    const errorDetails = event.error ? getErrorObject(event.error) : {
-      message: event.message,
-      name: 'GlobalError',
-      stack: null,
-      filename: event.filename,
-      lineno: event.lineno,
-      colno: event.colno,
-    };
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'global',
-      ...errorDetails,
-      message: errorDetails.message || event.message,
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-  // Listen for unhandled promise rejections (asynchronous errors).
-  window.addEventListener('unhandledrejection', function(event) {
-    const errorDetails = getErrorObject(event.reason);
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'unhandledrejection',
-      ...errorDetails,
-      message: errorDetails.message || 'Unhandled Promise Rejection',
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-})();</script>
+<html lang="ko">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -837,6 +23,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   --primary: #2563eb;
   --on-primary: #ffffff;
   --primary-weak: #eef4ff;
+  --overlay: #d97706;
   --up: #d1242f;
   --down: #1f5fd6;
   --hi-bg: #fde8e8;
@@ -845,6 +32,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   --mid-fg: #8a4b00;
   --lo-bg: #eef1f4;
   --lo-fg: #52606d;
+  --ok-bg: #e6f4ea;
+  --ok-fg: #137333;
   --mark: #fff1a8;
   --font: Pretendard, "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -860,6 +49,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     --primary: #6ea8ff;
     --on-primary: #0b1220;
     --primary-weak: #142238;
+    --overlay: #fbbf24;
     --up: #ff6b6b;
     --down: #6ea8ff;
     --hi-bg: #3b1818;
@@ -868,13 +58,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     --mid-fg: #f3c36b;
     --lo-bg: #222932;
     --lo-fg: #aeb8c4;
+    --ok-bg: #122d1c;
+    --ok-fg: #6dd58c;
     --mark: #5c4d00;
   }
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
 .topbar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--border); }
 .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .brand h1 { margin: 0; font-size: 16px; font-weight: 700; }
@@ -908,7 +100,7 @@ button, input { font: inherit; color: inherit; }
 .help li { margin: 4px 0; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
 .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-.tab { padding: 8px 14px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); font-weight: 600; cursor: pointer; }
+.tab { padding: 8px 14px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); font-weight: 600; cursor: pointer; white-space: nowrap; }
 .tab.active { color: var(--fg); border-bottom-color: var(--primary); }
 .report-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .eyebrow { font-size: 12px; color: var(--muted); }
@@ -928,19 +120,20 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
 .lvcell { width: 56px; text-align: center; }
 .key { width: 22%; min-width: 120px; }
 .side { width: 24%; min-width: 140px; }
-  #sec-indicators table { table-layout: fixed; min-width: 700px; }
-  #sec-indicators th:nth-child(1), #sec-indicators td:nth-child(1) { width: 58px; }
-  #sec-indicators th:nth-child(2), #sec-indicators td:nth-child(2) { width: 17%; min-width: 0; word-break: keep-all; overflow-wrap: break-word; }
-  #sec-indicators th:nth-child(3), #sec-indicators td:nth-child(3),
-  #sec-indicators th:nth-child(4), #sec-indicators td:nth-child(4),
-  #sec-indicators th:nth-child(5), #sec-indicators td:nth-child(5) { width: 12%; }
-  #sec-indicators td.num { white-space: normal; word-break: keep-all; overflow-wrap: break-word; line-height: 1.45; }
-  #sec-indicators th:nth-child(6), #sec-indicators td:nth-child(6) { width: auto; word-break: keep-all; overflow-wrap: break-word; line-height: 1.55; }
+#sec-indicators table { table-layout: fixed; min-width: 700px; }
+#sec-indicators th:nth-child(1), #sec-indicators td:nth-child(1) { width: 58px; }
+#sec-indicators th:nth-child(2), #sec-indicators td:nth-child(2) { width: 17%; min-width: 0; word-break: keep-all; overflow-wrap: break-word; }
+#sec-indicators th:nth-child(3), #sec-indicators td:nth-child(3),
+#sec-indicators th:nth-child(4), #sec-indicators td:nth-child(4),
+#sec-indicators th:nth-child(5), #sec-indicators td:nth-child(5) { width: 12%; }
+#sec-indicators td.num { white-space: normal; word-break: keep-all; overflow-wrap: break-word; line-height: 1.45; }
+#sec-indicators th:nth-child(6), #sec-indicators td:nth-child(6) { width: auto; word-break: keep-all; overflow-wrap: break-word; line-height: 1.55; }
 .muted-cell { color: var(--muted); }
-.lv { display: inline-block; min-width: 26px; padding: 1px 6px; border-radius: 4px; font-size: 12px; font-weight: 700; line-height: 18px; text-align: center; }
+.lv { display: inline-block; min-width: 26px; padding: 1px 6px; border-radius: 4px; font-size: 12px; font-weight: 700; line-height: 18px; text-align: center; white-space: nowrap; }
 .lv-hi { background: var(--hi-bg); color: var(--hi-fg); }
 .lv-mid { background: var(--mid-bg); color: var(--mid-fg); }
 .lv-lo, .lv-none { background: var(--lo-bg); color: var(--lo-fg); }
+.lv-ok { background: var(--ok-bg); color: var(--ok-fg); }
 .notes { margin: 10px 0 0; padding-left: 18px; }
 .notes li { margin: 3px 0; }
 .note { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
@@ -972,6 +165,40 @@ tr.chk-done td:not(.chkcell) { opacity: .52; text-decoration: line-through; }
 .linkbtn { margin-top: 10px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer; }
 .linkbtn:hover { color: var(--up); }
 mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2px; }
+
+/* Signal KPI Bar & Dual-Axis Chart (Trend Tab) */
+.sig-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.sig-card { padding: 11px 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); display: flex; flex-direction: column; gap: 4px; }
+.sig-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.sig-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+.sig-val { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.sig-sub { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.dual-box { padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); margin-bottom: 16px; }
+.dual-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.dual-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.legend { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.leg-item { display: inline-flex; align-items: center; gap: 5px; }
+.leg-line { display: inline-block; width: 16px; height: 0; border-top: 2px solid var(--primary); }
+.leg-line.ov { border-top: 2px dashed var(--overlay); }
+.seg-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 6px; overflow: hidden; background: var(--panel); }
+.seg-btn { border: 0; border-right: 1px solid var(--border-strong); background: transparent; padding: 4px 10px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.seg-btn:last-child { border-right: 0; }
+.seg-btn:hover { background: var(--hover); color: var(--fg); }
+.seg-btn.active { background: var(--primary); color: var(--on-primary); }
+.seg-btn.active-ov { background: var(--overlay); color: #ffffff; }
+.dual-svg { display: block; width: 100%; height: auto; }
+.dual-svg .grid { stroke: var(--border); stroke-dasharray: 3 3; }
+.dual-svg .axis-l { fill: var(--primary); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.dual-svg .axis-r { fill: var(--overlay); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.dual-svg .axis-x { fill: var(--muted); font-size: 10.5px; }
+.dual-svg .path-base { fill: none; stroke: var(--primary); stroke-width: 2.2; }
+.dual-svg .path-ov { fill: none; stroke: var(--overlay); stroke-width: 2; stroke-dasharray: 5 3; }
+.dual-svg .dot-base { fill: var(--primary); }
+.dual-svg .dot-ov { fill: var(--overlay); }
+.dual-foot { margin-top: 8px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+/* Sparklines */
 .charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
 .chart { padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; }
 .chart .ct { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -983,6 +210,28 @@ mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2
 tr.clickable { cursor: pointer; }
 tr.clickable:hover td { background: var(--hover); }
 tr.sel td { background: var(--primary-weak); }
+
+/* Sector Signal Tab */
+.sector-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.date-select { height: 30px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg); font-size: 13px; font-weight: 600; cursor: pointer; }
+.bar-box { padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); margin-bottom: 18px; }
+.bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.bar-list { display: flex; flex-direction: column; gap: 9px; }
+.bar-row { display: grid; grid-template-columns: minmax(130px, 210px) 1fr 124px; align-items: center; gap: 12px; }
+.bar-name { font-size: 13px; font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-name small { display: block; font-size: 11px; font-weight: 400; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.bar-track { position: relative; height: 22px; background: var(--panel); border-radius: 4px; overflow: hidden; }
+.bar-zero { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border-strong); z-index: 2; }
+.bar-fill { position: absolute; top: 3px; bottom: 3px; border-radius: 3px; transition: width 0.2s ease; }
+.bar-fill.up { left: 50%; background: var(--up); }
+.bar-fill.down { right: 50%; background: var(--down); }
+.bar-val { text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 700; line-height: 1.25; }
+.bar-rs { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+.sig-pill { display: inline-block; padding: 1px 7px; border-radius: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.sig-pill.up { background: var(--hi-bg); color: var(--hi-fg); }
+.sig-pill.down { background: var(--primary-weak); color: var(--down); }
+.sig-pill.flat { background: var(--lo-bg); color: var(--lo-fg); }
+
 #dropHint { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; border: 2px dashed var(--primary); background: rgba(37, 99, 235, 0.06); color: var(--primary); font-size: 16px; font-weight: 700; pointer-events: none; }
 body.dragging #dropHint { display: flex; }
 .toast { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: none; max-width: 420px; padding: 10px 14px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg); font-size: 13px; }
@@ -1015,7 +264,8 @@ body.dragging #dropHint { display: flex; }
   .sidebar-head strong { font-size: 14px; }
   .sidebar-count { font-size: 12px; color: var(--muted); }
   .main { overflow: visible; padding: 10px 14px 40px; }
-  .tabs { margin-bottom: 10px; }
+  .tabs { margin-bottom: 10px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: 1 1 0; text-align: center; padding: 9px 8px; }
   .mobile-jump { display: flex; align-items: center; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; position: sticky; top: 50px; z-index: 20; margin: 0 -14px 12px; padding: 7px 14px; background: var(--bg); border-bottom: 1px solid var(--border); scrollbar-width: none; }
   .mobile-jump::-webkit-scrollbar { display: none; }
@@ -1038,7 +288,7 @@ body.dragging #dropHint { display: flex; }
   .m-cards { display: flex; flex-direction: column; gap: 9px; }
   .m-card { padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
   .m-card-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
-  .m-card-head .lv { flex: 0 0 auto; margin-top: 1px; }
+  .m-card-head .lv, .m-card-head .sig-pill { flex: 0 0 auto; margin-top: 1px; }
   .m-card-title { font-weight: 700; font-size: 14px; line-height: 1.45; }
   .m-card-body { font-size: 13.8px; line-height: 1.62; color: var(--fg); }
   .m-card-meta { margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--border); font-size: 12.5px; color: var(--muted); line-height: 1.5; }
@@ -1052,6 +302,13 @@ body.dragging #dropHint { display: flex; }
   .news-summary { font-size: 13px; line-height: 1.55; }
   .notes { padding-left: 16px; font-size: 13.8px; }
   .callout { padding: 11px 12px; font-size: 13.8px; }
+  .sig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .sig-val { font-size: 17px; }
+  .dual-box { padding: 12px; }
+  .bar-box { padding: 12px; }
+  .bar-row { grid-template-columns: minmax(96px, 126px) 1fr 84px; gap: 8px; }
+  .bar-name { font-size: 12.5px; }
+  .bar-val { font-size: 12.5px; }
   .charts { grid-template-columns: 1fr; }
 }
 @media print {
@@ -1116,12 +373,26 @@ body.dragging #dropHint { display: flex; }
   var SECTION_KEYS = ['earnings', 'indicators', 'politics', 'korea'];
   var LEVEL_RANK = { '상': 0, '중': 1, '하': 2, '': 3 };
   var SERIES = [
-    { label: 'S&P 500', re: /S&P/i },
-    { label: '나스닥 종합', re: /나스닥|nasdaq/i },
-    { label: '다우존스', re: /다우|dow/i },
-    { label: 'VIX', re: /VIX/i },
-    { label: '미국 10년물 금리', re: /10년/ },
-    { label: 'WTI 원유', re: /WTI/i }
+    { key: 'sp500', label: 'S&P 500', re: /S&P/i, unit: '' },
+    { key: 'nasdaq', label: '나스닥 종합', re: /나스닥|nasdaq/i, unit: '' },
+    { key: 'dow', label: '다우존스', re: /다우|dow/i, unit: '' },
+    { key: 'vix', label: 'VIX', re: /VIX/i, unit: '' },
+    { key: 'us10y', label: '미국 10년물 금리', re: /10년/, unit: '%' },
+    { key: 'wti', label: 'WTI 원유', re: /WTI/i, unit: '$' },
+    { key: 'dxy', label: '달러인덱스', re: /달러\s*인덱스|DXY/i, unit: '' },
+    { key: 'sox', label: '필라델피아 반도체', re: /필라델피아|SOX/i, unit: '' },
+    { key: 'usdkrw', label: '원/달러 NDF', re: /원\/?달러|NDF|USD\/?KRW/i, unit: '' }
+  ];
+  var BASE_OPTIONS = [
+    { key: 'sp500', label: 'S&P 500' },
+    { key: 'nasdaq', label: '나스닥' }
+  ];
+  var OVERLAY_OPTIONS = [
+    { key: 'vix', label: 'VIX' },
+    { key: 'us10y', label: '10년물 금리' },
+    { key: 'wti', label: 'WTI 유가' },
+    { key: 'dxy', label: '달러인덱스' },
+    { key: 'none', label: '없음' }
   ];
   var MOBILE_MQ = '(max-width: 860px)';
 
@@ -1131,7 +402,10 @@ body.dragging #dropHint { display: flex; }
     selected: null,
     query: '',
     onlyHigh: false,
-    view: 'report'
+    view: 'report',
+    dualBase: 'sp500',
+    dualOverlay: 'vix',
+    sectorMode: '1d'
   };
   var embedded = [];
   var remote = [];
@@ -1258,6 +532,7 @@ body.dragging #dropHint { display: flex; }
       headline: str(r.headline),
       indices: arr(r.indices),
       indexNotes: arr(r.indexNotes),
+      sectors: arr(r.sectors),
       earnings: arr(r.earnings),
       indicators: arr(r.indicators),
       indicatorNotes: arr(r.indicatorNotes),
@@ -1367,8 +642,11 @@ body.dragging #dropHint { display: flex; }
     return (v > 0 ? '+' : '') + v.toFixed(digits);
   }
 
-  function fmtNum(v) {
-    return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function fmtNum(v, unit) {
+    var s = v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (unit === '$') return '$' + s;
+    if (unit === '%') return s + '%';
+    return s;
   }
 
   function normLevel(v) {
@@ -1419,7 +697,15 @@ body.dragging #dropHint { display: flex; }
     return '';
   }
 
+  function findSeries(key) {
+    for (var i = 0; i < SERIES.length; i++) {
+      if (SERIES[i].key === key) return SERIES[i];
+    }
+    return SERIES[0];
+  }
+
   function findRow(r, re) {
+    if (!r) return null;
     for (var i = 0; i < r.indices.length; i++) {
       var x = r.indices[i];
       if (x && typeof x === 'object' && re.test(str(x.name))) {
@@ -1478,7 +764,7 @@ body.dragging #dropHint { display: flex; }
       var ol = r.koreaOutlook;
       h += '<button type="button" class="item' + (r.date === state.selected ? ' active' : '') + '" data-date="' + esc(r.date) + '">'
         + '<span class="row1"><span>' + esc(shortDate(r.date)) + '</span>' + pctSpan(findRow(r, SERIES[0].re), 'S&P ') + '</span>'
-        + '<span class="row2"><span class="' + outlookDir(ol) + '">' + (ol ? esc('국내 ' + ol) : '') + '</span><span>상 ' + highCount(r) + '건</span></span>'
+        + '<span class="row2"><span class="' + outlookDir(ol) + '">' + (ol ? esc('국내 ' + ol.replace(/\*\*/g, '')) : '') + '</span><span>상 ' + highCount(r) + '건</span></span>'
         + '</button>';
     });
     nav.innerHTML = h;
@@ -1748,7 +1034,7 @@ body.dragging #dropHint { display: flex; }
       ])
       + '</section>';
     h += '<section id="sec-korea"><h3>⑤ 국내 증시 영향 ' + countsHtml(r.korea)
-      + (ol ? '<span class="chip ' + outlookDir(ol) + '">' + esc(ol) + '</span>' : '')
+      + (ol ? '<span class="chip ' + outlookDir(ol) + '">' + esc(ol.replace(/\*\*/g, '')) + '</span>' : '')
       + '</h3>'
       + (r.koreaNote ? '<p class="note">' + fmt(r.koreaNote) + '</p>' : '')
       + lvTable(r.korea, [
@@ -1777,7 +1063,221 @@ body.dragging #dropHint { display: flex; }
     return h;
   }
 
-  function sparkChart(label, pts) {
+  function signalCard(label, valText, chgText, chgCls, statusText, statusCls, subRight) {
+    return '<div class="sig-card">'
+      + '<div class="sig-top"><span class="sig-label">' + esc(label) + '</span>'
+      + '<span class="lv ' + statusCls + '">' + esc(statusText) + '</span></div>'
+      + '<div class="sig-val">' + esc(valText) + '</div>'
+      + '<div class="sig-sub"><span class="' + (chgCls || '') + '">' + esc(chgText || '-') + '</span>'
+      + (subRight ? '<span>' + esc(subRight) + '</span>' : '')
+      + '</div></div>';
+  }
+
+  function renderSignalBar(latest) {
+    if (!latest) return '';
+    var cards = [];
+
+    // 1. VIX
+    var vixRow = findRow(latest, findSeries('vix').re);
+    var vixNum = vixRow ? toNum(vixRow.close) : NaN;
+    var vixSt = isNaN(vixNum) ? ['미확인', 'lv-none']
+      : (vixNum >= 25 ? ['경계·위험', 'lv-hi'] : (vixNum >= 18 ? ['변동성 주의', 'lv-mid'] : ['안정', 'lv-ok']));
+    cards.push(signalCard(
+      'VIX (공포지수)',
+      isNaN(vixNum) ? (vixRow ? str(vixRow.close) : '-') : fmtNum(vixNum),
+      vixRow ? str(vixRow.change) : '-',
+      vixRow ? dirOf(vixRow.change) : '',
+      vixSt[0], vixSt[1], '기준 18 / 25'
+    ));
+
+    // 2. US 10Y
+    var y10Row = findRow(latest, findSeries('us10y').re);
+    var y10Num = y10Row ? toNum(y10Row.close) : NaN;
+    var y10St = isNaN(y10Num) ? ['미확인', 'lv-none']
+      : (y10Num >= 4.8 ? ['고금리 부담', 'lv-hi'] : (y10Num >= 4.3 ? ['주의', 'lv-mid'] : ['안정', 'lv-ok']));
+    cards.push(signalCard(
+      '미국 10년물 금리',
+      isNaN(y10Num) ? (y10Row ? str(y10Row.close) : '-') : fmtNum(y10Num, '%'),
+      y10Row ? str(y10Row.change) : '-',
+      y10Row ? dirOf(y10Row.change) : '',
+      y10St[0], y10St[1], '기준 4.3 / 4.8%'
+    ));
+
+    // 3. Dollar Index or USD/KRW NDF or WTI fallback
+    var fxRow = findRow(latest, findSeries('usdkrw').re);
+    var fxNum = fxRow ? toNum(fxRow.close) : NaN;
+    var dxyRow = findRow(latest, findSeries('dxy').re);
+    var dxyNum = dxyRow ? toNum(dxyRow.close) : NaN;
+    if (!isNaN(fxNum)) {
+      var fxSt = fxNum >= 1430 ? ['원화 약세', 'lv-hi'] : (fxNum >= 1380 ? ['주의', 'lv-mid'] : ['안정', 'lv-ok']);
+      cards.push(signalCard('원/달러 NDF', fmtNum(fxNum) + '원', str(fxRow.change), dirOf(fxRow.change), fxSt[0], fxSt[1], '환율 압력'));
+    } else if (!isNaN(dxyNum)) {
+      var dxySt = dxyNum >= 105 ? ['강달러 부담', 'lv-hi'] : (dxyNum >= 102 ? ['주의', 'lv-mid'] : ['안정', 'lv-ok']);
+      cards.push(signalCard('달러인덱스 (DXY)', fmtNum(dxyNum), str(dxyRow.change), dirOf(dxyRow.change), dxySt[0], dxySt[1], '기준 102 / 105'));
+    } else {
+      var wtiRow = findRow(latest, findSeries('wti').re);
+      var wtiNum = wtiRow ? toNum(wtiRow.close) : NaN;
+      var wtiSt = isNaN(wtiNum) ? ['미확인', 'lv-none']
+        : (wtiNum >= 85 ? ['물가 부담', 'lv-hi'] : (wtiNum >= 75 ? ['중립', 'lv-mid'] : ['안정', 'lv-ok']));
+      cards.push(signalCard(
+        'WTI 원유',
+        isNaN(wtiNum) ? (wtiRow ? str(wtiRow.close) : '-') : fmtNum(wtiNum, '$'),
+        wtiRow ? str(wtiRow.change) : '-',
+        wtiRow ? dirOf(wtiRow.change) : '',
+        wtiSt[0], wtiSt[1], '기준 $75 / $85'
+      ));
+    }
+
+    // 4. Risk-On/Off & Korea Spillover
+    var spRow = findRow(latest, findSeries('sp500').re);
+    var spPct = spRow ? pctOf(spRow.change) : null;
+    var ol = str(latest.koreaOutlook).replace(/\*\*/g, '').trim();
+    var olDir = outlookDir(ol);
+    var olBadge = olDir === 'up' ? ['위험선호', 'lv-ok'] : (olDir === 'down' ? ['위험회피', 'lv-hi'] : ['중립·혼조', 'lv-mid']);
+    cards.push(signalCard(
+      '국내 개장 시그널',
+      ol || (spPct != null ? ('S&P ' + signed(spPct, 2) + '%') : '-'),
+      spRow ? ('S&P ' + (spPct != null ? signed(spPct, 2) + '%' : str(spRow.change))) : '-',
+      spPct != null ? (spPct > 0 ? 'up' : (spPct < 0 ? 'down' : '')) : '',
+      olBadge[0], olBadge[1], shortDate(latest.date)
+    ));
+
+    return '<div class="sig-grid">' + cards.join('') + '</div>';
+  }
+
+  function renderDualChart(asc) {
+    if (asc.length < 2) {
+      return '';
+    }
+    var baseDef = findSeries(state.dualBase);
+    var ovDef = state.dualOverlay !== 'none' ? findSeries(state.dualOverlay) : null;
+
+    var basePts = [];
+    asc.forEach(function (r, idx) {
+      var row = findRow(r, baseDef.re);
+      var v = row ? toNum(row.close) : NaN;
+      if (!isNaN(v)) {
+        var ovVal = NaN;
+        if (ovDef) {
+          var ovRow = findRow(r, ovDef.re);
+          ovVal = ovRow ? toNum(ovRow.close) : NaN;
+        }
+        basePts.push({ date: r.date, v: v, ov: ovVal });
+      }
+    });
+
+    if (basePts.length < 2) {
+      return '';
+    }
+
+    var ovPts = basePts.map(function (p, i) { return { i: i, date: p.date, v: p.ov }; }).filter(function (p) { return !isNaN(p.v); });
+    var hasOv = ovDef && ovPts.length >= 2;
+
+    var W = 760;
+    var H = 228;
+    var L = 58;
+    var R = hasOv ? 54 : 18;
+    var T = 16;
+    var B = 28;
+    var n = basePts.length;
+
+    var bVals = basePts.map(function (p) { return p.v; });
+    var bMin = Math.min.apply(null, bVals);
+    var bMax = Math.max.apply(null, bVals);
+    var bPad = (bMax - bMin) * 0.12 || Math.abs(bMax) * 0.01 || 1;
+    var bLo = bMin - bPad;
+    var bHi = bMax + bPad;
+
+    var xOf = function (i) { return L + i * (W - L - R) / (n - 1); };
+    var yB = function (v) { return T + (bHi - v) * (H - T - B) / (bHi - bLo); };
+
+    var bPath = basePts.map(function (p, i) {
+      return (i ? 'L' : 'M') + xOf(i).toFixed(1) + ',' + yB(p.v).toFixed(1);
+    }).join(' ');
+    var bDots = basePts.map(function (p, i) {
+      return '<circle class="dot-base" cx="' + xOf(i).toFixed(1) + '" cy="' + yB(p.v).toFixed(1) + '" r="3.2"><title>'
+        + esc(p.date + '  ' + baseDef.label + ': ' + fmtNum(p.v, baseDef.unit)) + '</title></circle>';
+    }).join('');
+
+    var oPath = '';
+    var oDots = '';
+    var rTicks = '';
+    if (hasOv) {
+      var oVals = ovPts.map(function (p) { return p.v; });
+      var oMin = Math.min.apply(null, oVals);
+      var oMax = Math.max.apply(null, oVals);
+      var oPad = (oMax - oMin) * 0.12 || Math.abs(oMax) * 0.02 || 1;
+      var oLo = oMin - oPad;
+      var oHi = oMax + oPad;
+      var yO = function (v) { return T + (oHi - v) * (H - T - B) / (oHi - oLo); };
+
+      oPath = ovPts.map(function (p, k) {
+        return (k ? 'L' : 'M') + xOf(p.i).toFixed(1) + ',' + yO(p.v).toFixed(1);
+      }).join(' ');
+      oDots = ovPts.map(function (p) {
+        return '<circle class="dot-ov" cx="' + xOf(p.i).toFixed(1) + '" cy="' + yO(p.v).toFixed(1) + '" r="3"><title>'
+          + esc(p.date + '  ' + ovDef.label + ': ' + fmtNum(p.v, ovDef.unit)) + '</title></circle>';
+      }).join('');
+
+      [oHi, (oHi + oLo) / 2, oLo].forEach(function (val, idx) {
+        var yy = T + idx * (H - T - B) / 2;
+        rTicks += '<text class="axis-r" x="' + (W - R + 6) + '" y="' + (yy + 3.5).toFixed(1) + '">' + esc(fmtNum(val, ovDef.unit)) + '</text>';
+      });
+    }
+
+    var gridAndLeft = '';
+    [bHi, (bHi + bLo) / 2, bLo].forEach(function (val, idx) {
+      var yy = T + idx * (H - T - B) / 2;
+      gridAndLeft += '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '"></line>';
+      gridAndLeft += '<text class="axis-l" x="' + (L - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end">' + esc(fmtNum(val, baseDef.unit)) + '</text>';
+    });
+
+    var xLabels = '<text class="axis-x" x="' + L + '" y="' + (H - 6) + '">' + esc(shortDate(basePts[0].date)) + '</text>';
+    if (n >= 3) {
+      var midIdx = Math.floor((n - 1) / 2);
+      xLabels += '<text class="axis-x" x="' + xOf(midIdx).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(shortDate(basePts[midIdx].date)) + '</text>';
+    }
+    xLabels += '<text class="axis-x" x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + esc(shortDate(basePts[n - 1].date)) + '</text>';
+
+    var baseBtns = BASE_OPTIONS.map(function (o) {
+      return '<button type="button" class="seg-btn' + (state.dualBase === o.key ? ' active' : '') + '" data-dual-base="' + o.key + '">' + esc(o.label) + '</button>';
+    }).join('');
+    var ovBtns = OVERLAY_OPTIONS.map(function (o) {
+      return '<button type="button" class="seg-btn' + (state.dualOverlay === o.key ? ' active-ov' : '') + '" data-dual-ov="' + o.key + '">' + esc(o.label) + '</button>';
+    }).join('');
+
+    var footRight = '';
+    if (ovDef && !hasOv) {
+      footRight = ovDef.label + ' 데이터는 2거래일 이상 쌓이면 겹쳐 표시됩니다.';
+    } else if (hasOv) {
+      var bChg = ((basePts[n - 1].v - basePts[0].v) / basePts[0].v) * 100;
+      var oFirst = ovPts[0].v;
+      var oLast = ovPts[ovPts.length - 1].v;
+      var oDiff = oLast - oFirst;
+      footRight = baseDef.label + ' ' + signed(bChg, 2) + '% vs ' + ovDef.label + ' ' + signed(oDiff, 2) + (ovDef.unit === '%' ? '%p' : '');
+    }
+
+    return '<div class="dual-box">'
+      + '<div class="dual-head">'
+      + '<div class="dual-title"><span>선행지표 오버레이 비교</span>'
+      + '<span class="legend">'
+      + '<span class="leg-item"><span class="leg-line"></span>' + esc(baseDef.label) + ' (좌축)</span>'
+      + (hasOv ? '<span class="leg-item"><span class="leg-line ov"></span>' + esc(ovDef.label) + ' (우축)</span>' : '')
+      + '</span></div>'
+      + '<div class="seg-wrap">'
+      + '<div class="seg-group" aria-label="기준 지수">' + baseBtns + '</div>'
+      + '<div class="seg-group" aria-label="오버레이 지표">' + ovBtns + '</div>'
+      + '</div></div>'
+      + '<svg class="dual-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="지수 및 선행지표 비교 차트">'
+      + gridAndLeft + rTicks + xLabels
+      + (hasOv ? '<path class="path-ov" d="' + oPath + '"></path>' + oDots : '')
+      + '<path class="path-base" d="' + bPath + '"></path>' + bDots
+      + '</svg>'
+      + '<div class="dual-foot"><span>각 점에 마우스를 올리면 날짜별 정확한 수치가 표시됩니다.</span><span>' + esc(footRight) + '</span></div>'
+      + '</div>';
+  }
+
+  function sparkChart(label, pts, unit) {
     var W = 300;
     var H = 112;
     var L = 8;
@@ -1803,7 +1303,7 @@ body.dragging #dropHint { display: flex; }
       return (i ? 'L' : 'M') + xOf(i).toFixed(1) + ',' + yOf(p.v).toFixed(1);
     }).join(' ');
     var dots = pts.map(function (p, i) {
-      return '<circle cx="' + xOf(i).toFixed(1) + '" cy="' + yOf(p.v).toFixed(1) + '" r="2.4"><title>' + esc(p.date + '  ' + fmtNum(p.v)) + '</title></circle>';
+      return '<circle cx="' + xOf(i).toFixed(1) + '" cy="' + yOf(p.v).toFixed(1) + '" r="2.4"><title>' + esc(p.date + '  ' + fmtNum(p.v, unit)) + '</title></circle>';
     }).join('');
     var first = pts[0];
     var last = pts[n - 1];
@@ -1813,7 +1313,7 @@ body.dragging #dropHint { display: flex; }
     var yHi = yOf(vmax).toFixed(1);
     var yLo = yOf(vmin).toFixed(1);
     return '<div class="chart">'
-      + '<div class="ct"><span>' + esc(label) + '</span><span>' + esc(fmtNum(last.v)) + '</span></div>'
+      + '<div class="ct"><span>' + esc(label) + '</span><span>' + esc(fmtNum(last.v, unit)) + '</span></div>'
       + '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(label + ' 종가 추이') + '">'
       + '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + yHi + '" y2="' + yHi + '"></line>'
       + '<line class="grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + yLo + '" y2="' + yLo + '"></line>'
@@ -1822,13 +1322,16 @@ body.dragging #dropHint { display: flex; }
       + '<text x="' + L + '" y="' + (H - 6) + '">' + esc(shortDate(first.date)) + '</text>'
       + '<text x="' + (W - R) + '" y="' + (H - 6) + '" text-anchor="end">' + esc(shortDate(last.date)) + '</text>'
       + '</svg>'
-      + '<div class="muted">기간 변화 <span class="' + cls + '">' + esc(signed(chg, 2) + ' (' + signed(pct, 2) + '%)') + '</span> · 최고 ' + esc(fmtNum(vmax)) + ' · 최저 ' + esc(fmtNum(vmin)) + '</div>'
+      + '<div class="muted">기간 변화 <span class="' + cls + '">' + esc(signed(chg, 2) + ' (' + signed(pct, 2) + '%)') + '</span> · 최고 ' + esc(fmtNum(vmax, unit)) + ' · 최저 ' + esc(fmtNum(vmin, unit)) + '</div>'
       + '</div>';
   }
 
   function renderTrend() {
     var asc = state.reports.slice().reverse();
-    var h = '<div class="report-head"><div><div class="eyebrow">아카이브 전체 · ' + asc.length + '개 거래일</div><h2>지수 추이</h2></div></div>';
+    var latest = state.reports[0] || null;
+    var h = '<div class="report-head"><div><div class="eyebrow">아카이브 전체 · ' + asc.length + '개 거래일</div><h2>지수 추이 &amp; 선행 시그널</h2></div></div>';
+    h += renderSignalBar(latest);
+    h += renderDualChart(asc);
     var charts = '';
     if (asc.length >= 2) {
       SERIES.forEach(function (s) {
@@ -1841,7 +1344,7 @@ body.dragging #dropHint { display: flex; }
           }
         });
         if (pts.length >= 2) {
-          charts += sparkChart(s.label, pts);
+          charts += sparkChart(s.label, pts, s.unit);
         }
       });
     }
@@ -1849,22 +1352,197 @@ body.dragging #dropHint { display: flex; }
       ? '<div class="charts">' + charts + '</div>'
       : '<div class="callout">리포트가 2개 이상 쌓이면 지수별 종가 추이 그래프가 여기에 표시됩니다.</div>';
     h += '<section class="mt"><h3>일별 요약</h3><div class="table-wrap"><table><thead><tr>'
-      + '<th>미국 거래일</th><th class="num">S&amp;P 500</th><th class="num">나스닥</th><th class="num">다우</th><th class="num">VIX</th><th>국내 전망</th><th class="num">중요도 상</th>'
+      + '<th>미국 거래일</th><th class="num">S&amp;P 500</th><th class="num">나스닥</th><th class="num">다우</th><th class="num">VIX</th><th class="num">10년물</th><th>국내 전망</th><th class="num">중요도 상</th>'
       + '</tr></thead><tbody>';
     state.reports.forEach(function (r) {
-      var vix = findRow(r, SERIES[3].re);
-      var ol = r.koreaOutlook;
+      var vix = findRow(r, findSeries('vix').re);
+      var y10 = findRow(r, findSeries('us10y').re);
+      var ol = str(r.koreaOutlook).replace(/\*\*/g, '');
       h += '<tr class="clickable' + (r.date === state.selected ? ' sel' : '') + '" data-date="' + esc(r.date) + '">'
         + '<td>' + esc(shortDate(r.date)) + ' <span class="muted">' + esc(r.date.slice(0, 4)) + '</span></td>'
         + '<td class="num">' + pctSpan(findRow(r, SERIES[0].re)) + '</td>'
         + '<td class="num">' + pctSpan(findRow(r, SERIES[1].re)) + '</td>'
         + '<td class="num">' + pctSpan(findRow(r, SERIES[2].re)) + '</td>'
         + '<td class="num">' + (vix ? fmt(vix.close) : '-') + '</td>'
+        + '<td class="num">' + (y10 ? fmt(y10.close) : '-') + '</td>'
         + '<td>' + (ol ? '<span class="' + outlookDir(ol) + '">' + esc(ol) + '</span>' : '-') + '</td>'
         + '<td class="num">' + highCount(r) + '</td>'
         + '</tr>';
     });
     h += '</tbody></table></div></section>';
+    return h;
+  }
+
+  function normSectorRow(x) {
+    if (!x || typeof x !== 'object') return null;
+    var name = str(x.name || x.sector).trim();
+    if (!name) return null;
+    var pct = typeof x.changePct === 'number' ? x.changePct : toNum(x.changePct != null ? x.changePct : x.change);
+    var sig = str(x.signal).trim();
+    if (!sig && !isNaN(pct)) {
+      sig = pct >= 1.0 ? '강세' : (pct <= -1.0 ? '약세' : '중립');
+    }
+    return {
+      name: name,
+      ticker: str(x.ticker).trim(),
+      changePct: isNaN(pct) ? null : pct,
+      krSector: str(x.krSector || x.korea || '').trim(),
+      signal: sig || '중립',
+      note: str(x.note || x.driver || '').trim()
+    };
+  }
+
+  function sigPill(sig, pct) {
+    var t = str(sig).trim();
+    var cls = 'flat';
+    if (/강세|상승|긍정/.test(t) || (!t && pct != null && pct > 0.5)) cls = 'up';
+    else if (/약세|하락|부정/.test(t) || (!t && pct != null && pct < -0.5)) cls = 'down';
+    return '<span class="sig-pill ' + cls + '">' + esc(t || '중립') + '</span>';
+  }
+
+  function renderSectorTab() {
+    var r = current() || state.reports[0] || null;
+    if (!r) {
+      return '<div class="empty">표시할 리포트가 없습니다.</div>';
+    }
+    var dateOpts = state.reports.map(function (rep) {
+      var hasSec = arr(rep.sectors).length > 0;
+      return '<option value="' + esc(rep.date) + '"' + (rep.date === r.date ? ' selected' : '') + '>'
+        + esc(rep.date + ' (' + shortDate(rep.date) + ')' + (hasSec ? ' · 섹터' : '')) + '</option>';
+    }).join('');
+
+    var h = '<div class="report-head"><div>'
+      + '<div class="eyebrow">미국 섹터 강약 · 국내 연동 매트릭스</div>'
+      + '<h2>섹터 시그널</h2>'
+      + '</div>'
+      + '<div class="seg-wrap">'
+      + '<select class="date-select" id="sectorDateSelect" aria-label="기준 거래일 선택">' + dateOpts + '</select>'
+      + '<div class="seg-group" aria-label="기간 모드">'
+      + '<button type="button" class="seg-btn' + (state.sectorMode === '1d' ? ' active' : '') + '" data-sector-mode="1d">당일 (1D)</button>'
+      + '<button type="button" class="seg-btn' + (state.sectorMode === '5d' ? ' active' : '') + '" data-sector-mode="5d">최근 5일 누적</button>'
+      + '</div></div></div>';
+
+    var secReports = state.reports.filter(function (rep) { return arr(rep.sectors).length > 0; });
+    var spRow = findRow(r, SERIES[0].re);
+    var spPct = spRow ? pctOf(spRow.change) : null;
+
+    var rows = [];
+    var modeSubtitle = longDate(r.date) + ' 기준';
+
+    if (state.sectorMode === '5d') {
+      var idxInAll = state.reports.indexOf(r);
+      var windowReps = state.reports.slice(idxInAll).filter(function (rep) { return arr(rep.sectors).length > 0; }).slice(0, 5);
+      if (windowReps.length >= 2) {
+        var agg = {};
+        var spCum = 1;
+        var spCount = 0;
+        windowReps.forEach(function (rep) {
+          var sr = findRow(rep, SERIES[0].re);
+          var sp = sr ? pctOf(sr.change) : null;
+          if (sp != null && !isNaN(sp)) { spCum *= (1 + sp / 100); spCount += 1; }
+          arr(rep.sectors).forEach(function (raw) {
+            var item = normSectorRow(raw);
+            if (!item || item.changePct == null) return;
+            var key = item.ticker || item.name;
+            if (!agg[key]) {
+              agg[key] = { name: item.name, ticker: item.ticker, mult: 1, days: 0, krSector: item.krSector, note: item.note };
+            }
+            agg[key].mult *= (1 + item.changePct / 100);
+            agg[key].days += 1;
+          });
+        });
+        spPct = spCount ? (spCum - 1) * 100 : null;
+        rows = Object.keys(agg).map(function (k) {
+          var a = agg[k];
+          var cp = (a.mult - 1) * 100;
+          return {
+            name: a.name,
+            ticker: a.ticker,
+            changePct: cp,
+            krSector: a.krSector,
+            signal: cp >= 1.5 ? '강세' : (cp <= -1.5 ? '약세' : '중립'),
+            note: a.days + '거래일 누적 수익률'
+          };
+        });
+        modeSubtitle = windowReps[windowReps.length - 1].date + ' ~ ' + windowReps[0].date + ' (' + windowReps.length + '거래일 누적)';
+      } else {
+        h += '<div class="callout"><strong>최근 5일 누적 보기 안내</strong><br>정량 섹터 데이터(<code>sectors</code>)가 포함된 리포트가 2거래일 이상 쌓이면 누적 상대강도 차트가 자동 계산됩니다. (현재 ' + secReports.length + '일 보유)</div>';
+      }
+    } else {
+      rows = arr(r.sectors).map(normSectorRow).filter(Boolean);
+    }
+
+    if (rows.length) {
+      rows.sort(function (a, b) {
+        var av = a.changePct == null ? -999 : a.changePct;
+        var bv = b.changePct == null ? -999 : b.changePct;
+        return bv - av;
+      });
+      var maxAbs = Math.max.apply(null, rows.map(function (x) { return x.changePct == null ? 0 : Math.abs(x.changePct); }).concat([2]));
+
+      h += '<div class="bar-box">'
+        + '<div class="bar-head"><strong>섹터별 등락률 &amp; S&amp;P 500 대비 상대강도(RS)</strong>'
+        + '<span class="muted">' + esc(modeSubtitle) + (spPct != null ? (' · 기준 S&P ' + signed(spPct, 2) + '%') : '') + '</span></div>'
+        + '<div class="bar-list">';
+
+      rows.forEach(function (x) {
+        var p = x.changePct;
+        var w = p == null ? 0 : Math.min(50, (Math.abs(p) / maxAbs) * 48);
+        var cls = p != null && p >= 0 ? 'up' : 'down';
+        var rs = (p != null && spPct != null) ? (p - spPct) : null;
+        h += '<div class="bar-row">'
+          + '<div class="bar-name" title="' + esc(x.name + (x.ticker ? ' (' + x.ticker + ')' : '')) + '">'
+          + esc(x.name) + (x.ticker ? '<small>' + esc(x.ticker) + '</small>' : '') + '</div>'
+          + '<div class="bar-track"><div class="bar-zero"></div>'
+          + (p != null ? '<div class="bar-fill ' + cls + '" style="width:' + w.toFixed(1) + '%"></div>' : '')
+          + '</div>'
+          + '<div class="bar-val ' + (p == null ? 'muted' : cls) + '">'
+          + (p != null ? esc(signed(p, 2) + '%') : '-')
+          + (rs != null ? '<span class="bar-rs">RS ' + esc(signed(rs, 2) + '%p') + '</span>' : '')
+          + '</div></div>';
+      });
+      h += '</div></div>';
+
+      h += '<section><h3>미국 선행 섹터 ↔ 국내 증시 전이 매트릭스</h3>';
+      h += '<div class="table-wrap desktop-table"><table><thead><tr>'
+        + '<th class="lvcell">시그널</th><th class="key">미국 섹터·대표주</th><th class="num">등락률</th><th class="side">국내 연동 섹터·종목</th><th>핵심 동인</th>'
+        + '</tr></thead><tbody>';
+      rows.forEach(function (x) {
+        var cls = x.changePct == null ? '' : (x.changePct > 0 ? 'up' : (x.changePct < 0 ? 'down' : ''));
+        h += '<tr>'
+          + '<td class="lvcell">' + sigPill(x.signal, x.changePct) + '</td>'
+          + '<td class="key"><strong>' + esc(x.name) + '</strong>' + (x.ticker ? ' <span class="muted">' + esc(x.ticker) + '</span>' : '') + '</td>'
+          + '<td class="num ' + cls + '">' + (x.changePct != null ? esc(signed(x.changePct, 2) + '%') : '-') + '</td>'
+          + '<td class="side">' + (fmt(x.krSector) || '<span class="muted">-</span>') + '</td>'
+          + '<td>' + (fmt(x.note) || '<span class="muted">-</span>') + '</td>'
+          + '</tr>';
+      });
+      h += '</tbody></table></div>';
+
+      h += '<div class="m-cards">';
+      rows.forEach(function (x) {
+        var cls = x.changePct == null ? '' : (x.changePct > 0 ? 'up' : (x.changePct < 0 ? 'down' : ''));
+        h += '<article class="m-card"><div class="m-card-head">' + sigPill(x.signal, x.changePct)
+          + '<div class="m-card-title">' + esc(x.name) + (x.ticker ? ' <span class="muted">(' + esc(x.ticker) + ')</span>' : '')
+          + ' <span class="' + cls + '">' + (x.changePct != null ? esc(signed(x.changePct, 2) + '%') : '') + '</span></div></div>'
+          + (x.note ? '<div class="m-card-body">' + fmt(x.note) + '</div>' : '')
+          + (x.krSector ? '<div class="m-card-meta"><strong>국내 연동:</strong> ' + fmt(x.krSector) + '</div>' : '')
+          + '</article>';
+      });
+      h += '</div></section>';
+    } else if (state.sectorMode === '1d') {
+      h += '<div class="callout"><strong>' + esc(longDate(r.date)) + ' 리포트에는 정량 섹터 데이터(<code>sectors</code>)가 없습니다.</strong><br>'
+        + '앞으로 생성되는 JSON에 <code>sectors</code> 배열이 포함되면 상단에 섹터별 상대강도 막대 차트가 자동 표시됩니다. 기존 리포트에서는 아래 국내 영향 매핑을 참고할 수 있습니다.</div>';
+      if (r.korea && r.korea.length) {
+        h += '<section class="mt"><h3>국내 업종 전이 요약 (기존 리포트 데이터)</h3>'
+          + lvTable(r.korea, [
+            { key: 'sectors', label: '관련 업종·종목', cls: 'side', strong: true },
+            { key: 'factor', label: '미국 촉발 요인', cls: 'key' },
+            { key: 'impact', label: '예상 영향' }
+          ]) + '</section>';
+      }
+    }
+
     return h;
   }
 
@@ -1874,9 +1552,12 @@ body.dragging #dropHint { display: flex; }
     var h = '<div class="tabs" role="tablist">'
       + '<button type="button" role="tab" class="tab' + (state.view === 'report' ? ' active' : '') + '" data-view="report">일일 리포트</button>'
       + '<button type="button" role="tab" class="tab' + (state.view === 'trend' ? ' active' : '') + '" data-view="trend">지수 추이</button>'
+      + '<button type="button" role="tab" class="tab' + (state.view === 'sector' ? ' active' : '') + '" data-view="sector">섹터 시그널</button>'
       + '</div>';
     if (state.view === 'trend') {
       h += renderTrend();
+    } else if (state.view === 'sector') {
+      h += renderSectorTab();
     } else {
       var r = current();
       h += r ? renderReport(r) : '<div class="empty">표시할 리포트가 없습니다. 상단의 리포트 추가로 JSON 파일을 넣어 주세요.</div>';
@@ -1901,9 +1582,11 @@ body.dragging #dropHint { display: flex; }
     }
   }
 
-  function select(d, fromUser) {
+  function select(d, fromUser, keepView) {
     state.selected = d;
-    state.view = 'report';
+    if (!keepView) {
+      state.view = 'report';
+    }
     setHash(d);
     renderList();
     renderMain(false);
@@ -2133,13 +1816,28 @@ body.dragging #dropHint { display: flex; }
 
   document.addEventListener('click', function (e) {
     var menu = byId('actionsMenu');
-    var t = e.target && e.target.closest ? e.target.closest('[data-view],[data-date],[data-action],[data-jump]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-view],[data-date],[data-action],[data-jump],[data-dual-base],[data-dual-ov],[data-sector-mode]') : null;
     if (menu && menu.classList.contains('open') && (!t || t.getAttribute('data-action') !== 'toggle-menu')) {
       if (!e.target.closest || !e.target.closest('#actionsMenu')) {
         menu.classList.remove('open');
       }
     }
     if (!t || t.disabled) {
+      return;
+    }
+    if (t.hasAttribute('data-dual-base')) {
+      state.dualBase = t.getAttribute('data-dual-base');
+      renderMain(true);
+      return;
+    }
+    if (t.hasAttribute('data-dual-ov')) {
+      state.dualOverlay = t.getAttribute('data-dual-ov');
+      renderMain(true);
+      return;
+    }
+    if (t.hasAttribute('data-sector-mode')) {
+      state.sectorMode = t.getAttribute('data-sector-mode');
+      renderMain(true);
       return;
     }
     if (t.hasAttribute('data-jump')) {
@@ -2156,7 +1854,8 @@ body.dragging #dropHint { display: flex; }
       return;
     }
     if (t.hasAttribute('data-date')) {
-      select(t.getAttribute('data-date'), true);
+      var keepView = (state.view === 'sector' && t.closest && !t.closest('.main'));
+      select(t.getAttribute('data-date'), true, keepView);
       return;
     }
     var a = t.getAttribute('data-action');
@@ -2201,7 +1900,12 @@ body.dragging #dropHint { display: flex; }
 
   document.addEventListener('change', function (e) {
     var t = e.target;
-    if (!t || !t.hasAttribute || !t.hasAttribute('data-check')) {
+    if (!t) return;
+    if (t.id === 'sectorDateSelect') {
+      select(t.value, false, true);
+      return;
+    }
+    if (!t.hasAttribute || !t.hasAttribute('data-check')) {
       return;
     }
     var k = t.getAttribute('data-check');
@@ -2216,7 +1920,7 @@ body.dragging #dropHint { display: flex; }
 
   document.addEventListener('keydown', function (e) {
     var tag = e.target && e.target.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || state.view !== 'report') {
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (state.view !== 'report' && state.view !== 'sector')) {
       return;
     }
     var i = -1;
@@ -2228,10 +1932,11 @@ body.dragging #dropHint { display: flex; }
     if (i === -1) {
       return;
     }
+    var keepView = state.view === 'sector';
     if (e.key === 'ArrowLeft' && i < state.reports.length - 1) {
-      select(state.reports[i + 1].date, false);
+      select(state.reports[i + 1].date, false, keepView);
     } else if (e.key === 'ArrowRight' && i > 0) {
-      select(state.reports[i - 1].date, false);
+      select(state.reports[i - 1].date, false, keepView);
     }
   });
 
@@ -2312,4 +2017,6 @@ body.dragging #dropHint { display: flex; }
       });
   }
 })();
-</script></body></html>
+</script>
+</body>
+</html>
