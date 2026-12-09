@@ -1,6 +1,6 @@
 {
  "schema": "us-market-archive/v1",
- "updatedAt": "2026-12-08T23:15:45.007Z",
+ "updatedAt": "2026-12-09T02:25:08.991Z",
  "reports": [
   {
    "schema": "us-market-daily/v1",
@@ -2994,15 +2994,27 @@
      "note": "중국 11월 원유 수입 급증(일평균 1,224만 배럴)에 4거래일 만에 반등(브렌트유 $90.75, +0.96%)"
     },
     {
+     "name": "달러인덱스(DXY)",
+     "close": "104.717",
+     "change": "+0.064 (+0.06%)",
+     "note": "FOMC 25bp 인상 경계감 속 21개월래 최고치 부근 강보합"
+    },
+    {
      "name": "필라델피아 반도체지수(SOX)",
-     "close": "미확인",
-     "change": "-0.65%",
-     "note": "기술주 반등 속에서도 반도체는 약세 지속(AMD -2.27%, 마이크론 -1.93%, 엔비디아 -0.72%)"
+     "close": "8,933.80",
+     "change": "-58.00 (-0.65%)",
+     "note": "기술주 반등 속에서도 3거래일 연속 약세(AMD -2.27%, 마이크론 -1.93%, 엔비디아 -0.77%)"
+    },
+    {
+     "name": "원/달러 NDF",
+     "close": "1,319.00원",
+     "change": "-1.20원 (-0.09%)",
+     "note": "뉴욕장 종가 기준, 전일 서울장 종가(1,320.20원) 대비 소폭 하락·FOMC 앞둔 역외 숏커버 경계"
     },
     {
      "name": "금 / 달러-엔",
-     "close": "금 $3,783.80 / USDJPY 160.70엔",
-     "change": "금 -0.03% / USDJPY +0.34엔",
+     "close": "금 $3,783.80 / USDJPY 160.78엔",
+     "change": "금 -0.03% / USDJPY +0.41엔",
      "note": "FOMC 대기 관망세 속 엔/달러 160엔 후반대 유지"
     }
    ],
@@ -3010,6 +3022,72 @@
     "전반적인 반등장 속에서도 **소프트웨어·사이버 보안·통신주(강세)와 AI 반도체·테슬라(약세) 간의 뚜렷한 차별화**가 나타났습니다.",
     "시카고상품거래소(CME) 페드워치 기준 12월 9일 FOMC에서의 **25bp 금리 인상 확률은 94.9%(50bp 인상 5.1%)**로 반영돼 있으며, 시장은 케빈 워시 연준 의장의 기자회견과 2027년 점도표에 주목하고 있습니다.",
     "중국 해관총서가 발표한 11월 원유 수입량이 5,031만 톤(일평균 1,224만 배럴, 2월 이후 최고치)으로 급증하면서 WTI 원유는 4거래일 만에 반등했습니다."
+   ],
+   "sectors": [
+    {
+     "name": "반도체",
+     "ticker": "SOXX",
+     "changePct": -0.69,
+     "krSector": "삼성전자, SK하이닉스, HBM·소부장",
+     "signal": "약세",
+     "note": "엔비디아 5거래일 연속 하락 및 미 법무부 수출통제 기소 우려로 반등 소외"
+    },
+    {
+     "name": "빅테크·소프트웨어",
+     "ticker": "XLK",
+     "changePct": 1.48,
+     "krSector": "AI 소프트웨어, 클라우드, 사이버 보안",
+     "signal": "강세",
+     "note": "MS(+3.99%)·IBM(+6.76%)·사이버 보안주 강세가 지수 반등 주도"
+    },
+    {
+     "name": "AI 전력·유틸리티",
+     "ticker": "XLU",
+     "changePct": -1,
+     "krSector": "전력기기, 전선, 원전·유틸리티",
+     "signal": "약세",
+     "note": "FOMC 앞둔 국채금리 5%대 부담 및 경기방어주 차익실현으로 업종 부진"
+    },
+    {
+     "name": "헬스케어",
+     "ticker": "XLV",
+     "changePct": -0.13,
+     "krSector": "제약·바이오, CDMO, 의료기기",
+     "signal": "중립",
+     "note": "FOMC 대기 속 뚜렷한 방향성 없이 보합권 혼조 마감"
+    },
+    {
+     "name": "에너지",
+     "ticker": "XLE",
+     "changePct": 0.27,
+     "krSector": "정유, 에너지·화학, 조선·해양",
+     "signal": "중립",
+     "note": "중국 11월 원유 수입 급증에 WTI(+0.86%) 반등했으나 공급 과잉 경계에 소폭 상승"
+    },
+    {
+     "name": "방산",
+     "ticker": "ITA",
+     "changePct": 0.78,
+     "krSector": "한화에어로스페이스, LIG넥스원, 현대로템",
+     "signal": "강세",
+     "note": "중동 지정학 리스크 지속 및 스페이스X(+5.40%) 반등 속 우주·방산 강세"
+    },
+    {
+     "name": "2차전지·리튬",
+     "ticker": "LIT",
+     "changePct": 0.85,
+     "krSector": "LG에너지솔루션, 에코프로, 리튬·양극재",
+     "signal": "강세",
+     "note": "테슬라(-0.93%) 약세에도 글로벌 배터리·리튬 소재주 반발 매수 유입"
+    },
+    {
+     "name": "한국",
+     "ticker": "EWY",
+     "changePct": 1.65,
+     "krSector": "코스피 대형주, MSCI 한국 편입주",
+     "signal": "강세",
+     "note": "전일 코스피(+2.00%) 급반등 반영하며 강세 마감(시간외 소폭 숨고르기)"
+    }
    ],
    "earnings": [
     {
@@ -3217,7 +3295,9 @@
     "Ajel News (US Trade Balance): https://english.ajel.sa/business/jz9euu24k",
     "The Motley Fool (SpaceX Lockup): https://www.nasdaq.com/articles/spacexs-last-standard-lockup-ends-tomorrow-heres-what-history-says",
     "AP (via Toledo Blade): https://www.toledoblade.com/business/stock-market/2026/12/08/technology-stocks-rebound-pushing-sp-500-dow-nasdaq-higher/stories/20261208123",
-    "TheTradingPit Economic Calendar: https://www.thetradingpit.com/economic-calendar"
+    "TheTradingPit Economic Calendar: https://www.thetradingpit.com/economic-calendar",
+    "Investing.com (SOX): https://kr.investing.com/indices/phlx-semiconductor-historical-data",
+    "연합인포맥스 (외환·NDF): https://kbthink.com/news-list/view.html?newsId=20261209091507392"
    ]
   }
  ]
