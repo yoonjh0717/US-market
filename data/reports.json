@@ -1,6 +1,6 @@
 {
  "schema": "us-market-archive/v1",
- "updatedAt": "2026-12-21T22:06:15.206Z",
+ "updatedAt": "2026-12-22T22:51:14.661Z",
  "reports": [
   {
    "schema": "us-market-daily/v1",
@@ -6288,6 +6288,316 @@
     "https://tradingeconomics.com/united-states/chicago-fed-national-activity-index",
     "https://www.yna.co.kr/view/AKR20261221122800008",
     "https://kr.investing.com/commodities/crude-oil-historical-data"
+   ]
+  },
+  {
+   "schema": "us-market-daily/v1",
+   "date": "2026-12-22",
+   "krDate": "2026-12-23",
+   "headline": "미 의회 대중 AI 칩 수출통제법 만장일치 통과·S&P 엔비디아 강등에 반도체 급락…나스닥 1.08% 하락하며 25,000선 반납",
+   "indices": [
+    {
+     "name": "다우존스",
+     "close": "49,781.23",
+     "change": "-18.60 (-0.04%)",
+     "note": "4거래일 연속 랠리 마감, 에너지·방어주 강세로 보합권 방어"
+    },
+    {
+     "name": "S&P 500",
+     "close": "7,318.07",
+     "change": "-31.09 (-0.42%)",
+     "note": "4거래일 연속 상승 마감, 기술·반도체 약세 부담"
+    },
+    {
+     "name": "나스닥 종합",
+     "close": "24,745.98",
+     "change": "-271.30 (-1.08%)",
+     "note": "전일 회복한 25,000선 하루 만에 반납"
+    },
+    {
+     "name": "VIX",
+     "close": "17.35",
+     "change": "+0.35 (+2.06%)",
+     "note": "전일(17.00) 대비 소폭 반등, 장중 17.08~18.22 등락"
+    },
+    {
+     "name": "미국 10년물 국채금리",
+     "close": "5.011%",
+     "change": "+0.2bp (+0.04%)",
+     "note": "전일(5.009%) 대비 보합권, 5.0% 상단 유지 및 20년물 입찰 수요 견조"
+    },
+    {
+     "name": "WTI 원유",
+     "close": "$84.34",
+     "change": "+$2.67 (+3.27%)",
+     "note": "중동 무력 충돌 격화 우려에 급등(금 선물은 0.9% 하락)"
+    },
+    {
+     "name": "달러인덱스(DXY)",
+     "close": "106.114",
+     "change": "-0.087 (-0.08%)",
+     "note": "11월 PCE 물가지수 대기 속 유로·엔화 대비 소폭 약세"
+    },
+    {
+     "name": "필라델피아 반도체지수(SOX)",
+     "close": "9,662.64",
+     "change": "-462.98 (-4.57%)",
+     "note": "대중 수출통제법 통과·엔비디아 등급 강등에 급락(장중 저점 9,494.75)"
+    },
+    {
+     "name": "원/달러 NDF",
+     "close": "1,336.89원",
+     "change": "+3.58원 (+0.27%)",
+     "note": "역외 전일(1,333.31원) 대비 상승, 22일 서울 주간 종가(1,339.3원) 대비 2.41원 하락"
+    }
+   ],
+   "indexNotes": [
+    "**반도체·기술주 직격탄에 나스닥 25,000선 하루 만에 반납**: 미 하원의 대중 AI 칩 수출통제법 만장일치 통과와 S&P의 엔비디아 신용등급 강등이 겹치며 필라델피아 반도체지수가 **-4.57%** 급락했고, 나스닥도 **-1.08%** 밀렸습니다. 반면 에너지·유틸리티 강세에 다우지수는 **-0.04%** 보합권으로 선방했습니다.",
+    "**10년물 금리 5.0%대 고착·WTI 3%대 급등**: 미 10년물 국채금리는 **5.011%**로 5%선을 유지한 가운데 20년물 국채 입찰($130억)에는 견조한 수요가 유입됐습니다. 중동 충돌 격화 우려에 **WTI 원유가 +3.27%($84.34)** 급등하며 인플레이션 경계감을 자극했습니다."
+   ],
+   "sectors": [
+    {
+     "name": "반도체",
+     "ticker": "SOXX",
+     "changePct": -4.68,
+     "krSector": "삼성전자·SK하이닉스·한미반도체 등 반도체/소부장",
+     "signal": "약세",
+     "note": "장중 -6.18%까지 급락 후 일부 만회, 시간 외 +0.58% 반등"
+    },
+    {
+     "name": "빅테크·소프트웨어",
+     "ticker": "XLK",
+     "changePct": -2.28,
+     "krSector": "NAVER·카카오·삼성SDS 등 대형 IT/SW",
+     "signal": "약세",
+     "note": "반도체 급락 및 5%대 고금리 부담에 약세, 시간 외 +0.31%"
+    },
+    {
+     "name": "AI 전력·유틸리티",
+     "ticker": "XLU",
+     "changePct": 0.58,
+     "krSector": "한국전력·HD현대일렉트릭·효성중공업·LS ELECTRIC",
+     "signal": "강세",
+     "note": "기술주 조정 및 경기 둔화 우려 속 방어적 매수 유입"
+    },
+    {
+     "name": "헬스케어",
+     "ticker": "XLV",
+     "changePct": 0.27,
+     "krSector": "삼성바이오로직스·셀트리온·유한양행 등 바이오",
+     "signal": "중립",
+     "note": "장중 +1.17% 상승 후 강보합 마감, 방어주 순환매"
+    },
+    {
+     "name": "에너지",
+     "ticker": "XLE",
+     "changePct": 1.49,
+     "krSector": "S-Oil·SK이노베이션·GS·흥구석유 등 정유/에너지",
+     "signal": "강세",
+     "note": "중동 긴장 고조 및 WTI +3.27% 급등에 8개 섹터 중 최대 상승"
+    },
+    {
+     "name": "방산",
+     "ticker": "ITA",
+     "changePct": -0.46,
+     "krSector": "한화에어로스페이스·LIG넥스원·현대로템·한국항공우주",
+     "signal": "약세",
+     "note": "전일 급등 및 트럼프-아이젠코트 회담 당일 차익실현 소폭 하락"
+    },
+    {
+     "name": "2차전지·리튬",
+     "ticker": "LIT",
+     "changePct": -1.24,
+     "krSector": "LG에너지솔루션·삼성SDI·에코프로비엠·포스코퓨처엠",
+     "signal": "약세",
+     "note": "소비자신뢰 급락 및 성장주 전반 투자심리 위축 영향"
+    },
+    {
+     "name": "한국",
+     "ticker": "EWY",
+     "changePct": -2.2,
+     "krSector": "코스피 대형주 전반(외국인 수급 가늠자)",
+     "signal": "약세",
+     "note": "코스피 -2.21% 및 미국 반도체 급락 반영, 시간 외 +0.55% 반등"
+    }
+   ],
+   "earnings": [
+    {
+     "level": "상",
+     "company": "엔비디아 (NVDA)",
+     "detail": "**-4.60% ($134.93, 시간 외 +0.84%)** — 국제신용평가사 **S&P가 엔비디아 신용등급을 AA에서 AA-로 한 단계 강등**하고 등급 전망을 **부정적**으로 제시하며 추가 강등 가능성을 경고했습니다. S&P는 내부통제의 중대한 취약점, 경영진 감독 미흡, 젠슨 황 CEO의 대중 수출통제 위반 관련 진행 중인 조사를 강등 사유로 지목했습니다."
+    },
+    {
+     "level": "상",
+     "company": "마이크론 (MU)·마벨 (MRVL) 등 반도체주",
+     "detail": "**마이크론 -3.26% ($773.92, 시간 외 +0.63%)**, **마벨 장중 -9%** — 미 의회의 대중 AI 칩 수출통제 강화 법안 통과와 엔비디아 신용등급 강등이라는 겹악재에 메모리·AI ASIC·네트워킹 칩 종목 전반으로 매도세가 확산되며 필라델피아 반도체지수가 **-4.57%** 급락했습니다."
+    }
+   ],
+   "indicators": [
+    {
+     "level": "상",
+     "name": "미국 12월 컨퍼런스보드 소비자신뢰지수",
+     "actual": "92.2",
+     "forecast": "101.6",
+     "previous": "102.4",
+     "assessment": "예상치를 9.4p 밑돌며 2021년 8월 이후 최대 월간 낙폭(-10.2p) 기록. 기대지수(73.8)가 경기침체 경고선(80) 하회"
+    },
+    {
+     "level": "중",
+     "name": "미국 20년물 국채 입찰 ($130억)",
+     "actual": "수요 견조",
+     "forecast": "보통",
+     "previous": "-",
+     "assessment": "낙찰 수익률이 시장 예상치를 소폭 웃돌았으나 입찰 수요는 견조해 장기금리 급등을 제한"
+    }
+   ],
+   "indicatorNotes": [
+    "12월 소비자신뢰지수 세부 항목 중 **현재상황지수는 119.9(-11.4p)**, 향후 6개월 전망을 담은 **기대지수는 73.8(-9.2p)**로 동반 급락했습니다. 증시 변동성 확대와 5%대 고금리 지속, 추가 금리 인상 우려가 소비 심리를 크게 위축시킨 것으로 분석됩니다."
+   ],
+   "politics": [
+    {
+     "level": "상",
+     "issue": "미 의회 '수출통제 현대화법(Export Controls Modernization Act)' 하원 만장일치 통과",
+     "impact": "20일 상원에 이어 22일 하원도 **만장일치로 가결**하며 트럼프 대통령 서명만 남겨두게 됐습니다. 양원 만장일치 통과로 대통령 거부권 행사 시에도 의회 재의결이 가능한 구도가 형성되면서, 대중 첨단 AI 칩 수출 규제 상시화 우려가 미국 반도체주 급락의 직접적 도화선이 됐습니다."
+    },
+    {
+     "level": "상",
+     "issue": "트럼프 대통령-아이젠코트 이스라엘 총리 마러라고 정상회담 및 중동 충돌 격화 우려",
+     "impact": "22일(한국 23일 오전 7시) 플로리다 마러라고에서 대이란 전략과 미 군사원조 등을 논의했습니다. 중동 무력 충돌 격화 경계감이 커지면서 **WTI 원유가 +3.27%($84.34)** 급등하고 에너지 섹터(XLE +1.49%)가 강세를 보였습니다."
+    }
+   ],
+   "korea": [
+    {
+     "level": "상",
+     "factor": "미국 반도체 급락(SOX -4.57%·SOXX -4.68%) 및 수출통제 현대화법 통과",
+     "impact": "부정적(단, 전일 코스피 -2.21% 선반영 및 시간 외 반도체 소폭 반등으로 개장 후 낙폭 축소 여부 주목)",
+     "sectors": "삼성전자, SK하이닉스, 한미반도체 등 반도체 및 소부장"
+    },
+    {
+     "level": "상",
+     "factor": "WTI 원유 급등(+3.27%, $84.34) 및 중동 무력 충돌 긴장 고조",
+     "impact": "정유·에너지·방산 업종 단기 모멘텀 유입, 항공·운송·유틸리티 원가 부담",
+     "sectors": "S-Oil, SK이노베이션, GS, 한화에어로스페이스, LIG넥스원"
+    },
+    {
+     "level": "중",
+     "factor": "미국 12월 소비자신뢰지수 급락(92.2) 및 10년물 금리 5.011% 고착",
+     "impact": "성장주·2차전지 투자심리 위축 및 경기방어주(유틸리티·헬스케어)로의 단기 순환매 유도",
+     "sectors": "2차전지(약세 압력), 바이오·전력·통신 등 방어주(상대 강세)"
+    },
+    {
+     "level": "중",
+     "factor": "원/달러 NDF 1,336.89원(서울 주간 종가 1,339.3원 대비 2.41원 하락) 및 외국인 13거래일 연속 순매도",
+     "impact": "환율 상단 진정은 긍정적이나 외국인 수급 이탈 지속 여부와 11월 미국 PCE 경계감으로 관망세 우세",
+     "sectors": "코스피 대형 수출주 및 외국인 수급 민감주 전반"
+    }
+   ],
+   "koreaOutlook": "약세 출발 후 장중 낙폭 축소 및 업종 차별화 장세 예상",
+   "koreaNote": "전일(22일) 코스피는 미 반도체 수출통제법 우려를 선반영하며 **5,173.41(-2.21%)**로 마감했고 외국인이 **13거래일 연속 순매도**를 기록했습니다. 오늘 장은 미국 SOX(-4.57%)·EWY(-2.20%) 약세 여파로 하락 압력을 받겠으나, 장 마감 후 **SOXX(+0.58%)·NVDA(+0.84%)·MU(+0.63%)·EWY(+0.55%)가 시간 외에서 반등**했고 원/달러 NDF도 서울 종가 대비 소폭 내려온 점은 하방 경직 요인입니다.",
+   "koreaSummary": "반도체·빅테크 하락 압력 속 정유·에너지·방어주 중심의 차별화 대응 필요, 밤사이 발표될 미국 11월 근원 PCE 앞둔 경계감 지속",
+   "koreaWatch": [
+    "외국인의 코스피 13거래일 연속 순매도 행진 진정 여부 및 삼성전자·SK하이닉스 저가 매수 유입 강도",
+    "트럼프-아이젠코트 마러라고 정상회담 결과 발언에 따른 국제유가 및 국내 정유·방산주 장중 변동성",
+    "오늘 밤 22:30(KST) 미국 11월 근원 PCE 물가지수·3분기 GDP 확정치 발표를 앞둔 관망세 및 원/달러 환율 1,330원대 안착 여부"
+   ],
+   "checklist": [
+    {
+     "level": "중",
+     "time": "12/23(수) 08:50 KST",
+     "event": "일본은행(BOJ) 10월 통화정책회의 의사록 공개",
+     "point": "추가 금리 인상 시사 수위 및 엔/달러 환율·아시아 증시 변동성 점검"
+    },
+    {
+     "level": "상",
+     "time": "12/23(수) 22:30 KST",
+     "event": "미국 11월 근원 PCE 물가지수·개인소득/지출 및 3분기 GDP 확정치·11월 내구재 수주",
+     "point": "연말 최대 거시지표 빅이벤트. 5.0%대에 머문 미 10년물 국채금리의 방향성과 연준 금리 경로 재평가 여부 확인"
+    },
+    {
+     "level": "하",
+     "time": "12/23(수) 22:00 / 12/24(목) 00:00 KST",
+     "event": "미국 11월 건축승인건수 및 신규 주택판매",
+     "point": "고금리 장기화 속 미국 주택 경기 둔화 폭 점검"
+    },
+    {
+     "level": "중",
+     "time": "12/24(목) 00:30 / 03:00 KST",
+     "event": "미국 EIA 주간 원유·휘발유 재고 및 TIPS 5년물 국채 입찰",
+     "point": "WTI $84대 급등 이후 에너지 수급 확인 및 인플레이션 기대심리(BEI) 변화 주시"
+    },
+    {
+     "level": "중",
+     "time": "12/24(목)~12/25(금)",
+     "event": "미국 증시 크리스마스 이브 조기 폐장(주식 13:00 ET / 한국 25일 03:00) 및 성탄절 휴장",
+     "point": "연휴 전 거래량 축소에 따른 장중 변동성 확대 및 포지션 정리 매물 유의"
+    }
+   ],
+   "news": [
+    {
+     "title": "[뉴욕증시] 대중 수출통제·엔비디아 강등에 기술주 약세…나스닥 1.08% 하락",
+     "url": "https://www.yna.co.kr/view/AKR20261223009800072",
+     "source": "연합뉴스",
+     "summary": "미 의회의 대중 AI 칩 수출통제 법안 통과와 엔비디아 신용등급 강등 여파로 나스닥이 25,000선을 반납하며 1.08% 하락 마감."
+    },
+    {
+     "title": "[뉴욕 마켓 브리핑](23일) 유가 3%대 급등·10년물 금리 5.01% 보합·엔비디아 강등",
+     "url": "https://kbthink.com/news-list/view.html?newsId=20261223072308928",
+     "source": "연합인포맥스 (KB Think)",
+     "summary": "중동 긴장 고조로 WTI가 $84.34(+3.27%)로 급등했고 달러인덱스는 106.114로 소폭 하락, 10년물 금리는 5.011% 보합 마감."
+    },
+    {
+     "title": "S&P, 엔비디아 신용등급 'AA-'로 강등…전망도 '부정적' 제시",
+     "url": "https://www.yna.co.kr/view/AKR20261223004051075",
+     "source": "연합뉴스",
+     "summary": "S&P가 내부통제 취약점과 젠슨 황 CEO의 대중 수출통제 위반 조사 등을 이유로 엔비디아 등급을 AA에서 AA-로 하향."
+    },
+    {
+     "title": "House Unanimously Approves Bill to Curb AI Chip Exports to China, Sending Bill to Trump's Desk",
+     "url": "https://www.alt2k.com/2026/12/22/house-unanimously-approves-bill-to-curb-ai-chip-exports-to-china-sending-bill-to-trumps-desk/",
+     "source": "alt2k / WVZA",
+     "summary": "미 하원이 상원에 이어 대중 AI 칩 수출통제 현대화법을 만장일치로 통과시켜 트럼프 대통령 서명 절차만 남김."
+    },
+    {
+     "title": "How US AI Chip Export Controls Led to the Export Controls Modernization Act",
+     "url": "https://qz.com/how-us-ai-chip-export-controls-led-to-the-export-controls",
+     "source": "Quartz",
+     "summary": "수출통제 현대화법 통과 배경과 엔비디아 등 미국 반도체 기업에 미치는 규제 강화 영향을 분석."
+    },
+    {
+     "title": "CB Consumer Confidence Plunges to 92.2 in December 2026",
+     "url": "https://verifiedinvesting.com/blogs/us-economic-metrics/cb-consumer-confidence-december-2026",
+     "source": "Verified Investing",
+     "summary": "12월 미국 컨퍼런스보드 소비자신뢰지수가 92.2로 전월 대비 10.2p 급락하며 기대지수가 침체 경고선(80)을 하회."
+    },
+    {
+     "title": "Trump-Eisenkot Mar-a-Lago Meeting & AI Chip Export Controls Live Updates",
+     "url": "https://www.theguardian.com/us-news/live/2026/dec/22/ai-chip-export-controls-china-trump-eisenkot-meeting-israel-red-cross-latest-news-updates",
+     "source": "The Guardian",
+     "summary": "트럼프 대통령과 아이젠코트 이스라엘 총리의 마러라고 정상회담 및 대중 AI 칩 수출통제 법안 동향 보도."
+    },
+    {
+     "title": "Stock Market Midday Dec. 22: Nvidia Drops 4%, Marvell Plunges 9% on New China Chip Restrictions",
+     "url": "https://www.nasdaq.com/articles/stock-market-midday-dec-22-nvidia-drops-4-marvell-plunges-9-new-china-chip-restrictions",
+     "source": "Nasdaq / Motley Fool",
+     "summary": "대중 AI 칩 규제 강화 여파로 엔비디아와 마벨 등 핵심 AI 반도체 종목이 장중 급락한 배경 정리."
+    },
+    {
+     "title": "코스피, 미 반도체 수출통제 불똥 우려에 2.21% 급락…외국인 13거래일 연속 순매도",
+     "url": "https://www.yna.co.kr/view/AKR20261222137751008",
+     "source": "연합뉴스",
+     "summary": "22일 코스피가 5,173.41(-2.21%)로 하락 마감한 가운데 외국인은 13거래일 연속 순매도를 이어감."
+    }
+   ],
+   "sources": [
+    "https://www.yna.co.kr/view/AKR20261223009800072",
+    "https://kbthink.com/news-list/view.html?newsId=20261223072308928",
+    "https://www.yna.co.kr/view/AKR20261223004051075",
+    "https://www.alt2k.com/2026/12/22/house-unanimously-approves-bill-to-curb-ai-chip-exports-to-china-sending-bill-to-trumps-desk/",
+    "https://qz.com/how-us-ai-chip-export-controls-led-to-the-export-controls",
+    "https://verifiedinvesting.com/blogs/us-economic-metrics/cb-consumer-confidence-december-2026",
+    "https://www.theguardian.com/us-news/live/2026/dec/22/ai-chip-export-controls-china-trump-eisenkot-meeting-israel-red-cross-latest-news-updates",
+    "https://www.nasdaq.com/articles/stock-market-midday-dec-22-nvidia-drops-4-marvell-plunges-9-new-china-chip-restrictions",
+    "https://www.yna.co.kr/view/AKR20261222137751008"
    ]
   }
  ]
