@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="미국 증시">
+<meta name="apple-mobile-web-app-title" content="증시 아카이브">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<title>미국 증시 마감 리포트 아카이브</title>
+<title>미국 증시 마감 리포트 아카이브 · 기업분석 허브</title>
 <style>
 :root {
   --bg: #ffffff;
@@ -67,15 +67,40 @@
 html, body { height: 100%; margin: 0; }
 body { display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 button, input, select { font: inherit; color: inherit; }
-.topbar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.topbar { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 9px 16px; border-bottom: 1px solid var(--border); }
 .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .brand h1 { margin: 0; font-size: 16px; font-weight: 700; }
 .muted { color: var(--muted); font-size: 12px; }
-.actions { display: flex; gap: 6px; flex-wrap: wrap; }
-.btn { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg); font-size: 13px; cursor: pointer; white-space: nowrap; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 30px; padding: 0 11px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg); font-size: 13px; text-decoration: none; cursor: pointer; white-space: nowrap; color: inherit; }
 .btn:hover { background: var(--hover); }
 .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+.btn.soft { background: var(--primary-weak); border-color: var(--primary); color: var(--primary); font-weight: 600; }
 .btn:disabled { opacity: .4; cursor: default; background: var(--bg); }
+
+/* Universal Company Search Bar */
+.co-search-wrap { position: relative; flex: 0 1 280px; min-width: 200px; }
+.co-search-input { width: 100%; height: 30px; padding: 0 28px 0 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--panel); font-size: 13px; }
+.co-search-input:focus { outline: none; border-color: var(--primary); background: var(--bg); }
+.co-search-icon { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--muted); pointer-events: none; }
+.co-search-drop { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 80; max-height: 320px; overflow-y: auto; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg); box-shadow: 0 12px 28px rgba(0,0,0,0.16); display: none; }
+.co-search-drop.open { display: block; }
+.co-drop-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 8px 10px; border: 0; border-bottom: 1px solid var(--border); background: none; text-align: left; cursor: pointer; font-size: 13px; }
+.co-drop-item:last-child { border-bottom: 0; }
+.co-drop-item:hover, .co-drop-item.active { background: var(--primary-weak); }
+.co-drop-left { min-width: 0; display: flex; flex-direction: column; }
+.co-drop-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.co-drop-code { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.co-mkt { flex: 0 0 auto; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--lo-bg); color: var(--lo-fg); }
+.co-mkt.kr { background: var(--ok-bg); color: var(--ok-fg); }
+.co-mkt.us { background: var(--primary-weak); color: var(--primary); }
+.co-drop-empty { padding: 10px 12px; font-size: 12.5px; color: var(--muted); }
+
+/* Clickable Company Chips inside Report */
+.co-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.co-chip { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--primary-weak); color: var(--primary); font-size: 11.5px; font-weight: 600; text-decoration: none; line-height: 18px; white-space: nowrap; }
+.co-chip:hover { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+
 .layout { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 280px minmax(0, 1fr); }
 .sidebar { min-height: 0; overflow-y: auto; padding: 12px; border-right: 1px solid var(--border); }
 .main { min-height: 0; overflow-y: auto; padding: 16px 24px 48px; }
@@ -245,11 +270,13 @@ body.dragging #dropHint { display: flex; }
 @media (max-width: 860px) {
   body { display: block; height: auto; font-size: 14.5px; }
   .m-only { display: inline-flex; }
-  .topbar { position: sticky; top: 0; z-index: 30; background: var(--bg); padding: 8px 12px; gap: 8px; flex-wrap: nowrap; }
+  .topbar { position: sticky; top: 0; z-index: 30; background: var(--bg); padding: 8px 12px; gap: 8px; flex-wrap: wrap; }
   .brand { min-width: 0; flex: 1 1 auto; gap: 6px; align-items: center; flex-wrap: nowrap; }
   .brand h1 { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .brand .muted { display: none; }
-  .actions { display: none; position: fixed; top: 48px; right: 12px; z-index: 45; flex-direction: column; min-width: 156px; padding: 8px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16); }
+  .co-search-wrap { order: 10; flex: 1 0 100%; min-width: 0; }
+  .co-search-input { height: 34px; font-size: 13.5px; }
+  .actions { display: none; position: fixed; top: 48px; right: 12px; z-index: 45; flex-direction: column; min-width: 164px; padding: 8px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16); }
   .actions.open { display: flex; }
   .actions .btn { width: 100%; justify-content: center; height: 36px; }
   .icon-btn { display: inline-flex; align-items: center; justify-content: center; height: 34px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
@@ -267,7 +294,7 @@ body.dragging #dropHint { display: flex; }
   .tabs { margin-bottom: 10px; overflow-x: auto; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: 1 1 0; text-align: center; padding: 9px 8px; }
-  .mobile-jump { display: flex; align-items: center; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; position: sticky; top: 50px; z-index: 20; margin: 0 -14px 12px; padding: 7px 14px; background: var(--bg); border-bottom: 1px solid var(--border); scrollbar-width: none; }
+  .mobile-jump { display: flex; align-items: center; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; position: sticky; top: 92px; z-index: 20; margin: 0 -14px 12px; padding: 7px 14px; background: var(--bg); border-bottom: 1px solid var(--border); scrollbar-width: none; }
   .mobile-jump::-webkit-scrollbar { display: none; }
   .jchip { flex: 0 0 auto; display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--panel); color: var(--fg); font-size: 12.5px; font-weight: 600; text-decoration: none; cursor: pointer; white-space: nowrap; }
   .jchip.active { background: var(--hi-bg); border-color: var(--hi-fg); color: var(--hi-fg); }
@@ -276,7 +303,7 @@ body.dragging #dropHint { display: flex; }
   .nav-btns { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .nav-btns .btn { justify-content: center; height: 36px; border-radius: 8px; }
   .headline { margin: 0 0 16px; padding: 11px 12px; font-size: 14px; line-height: 1.65; }
-  section { margin: 0 0 22px; scroll-margin-top: 98px; }
+  section { margin: 0 0 22px; scroll-margin-top: 136px; }
   h3 { font-size: 15px; margin-bottom: 10px; }
   .desktop-table { display: none; }
   .idx-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -313,7 +340,7 @@ body.dragging #dropHint { display: flex; }
 }
 @media print {
   body { display: block; height: auto; }
-  .topbar, .sidebar, .tabs, .nav-btns, .linkbtn, .toast, #dropHint { display: none !important; }
+  .topbar, .sidebar, .tabs, .nav-btns, .linkbtn, .toast, #dropHint, .co-chips { display: none !important; }
   .layout { display: block; }
   .main { overflow: visible; padding: 0; }
 }
@@ -326,8 +353,14 @@ body.dragging #dropHint { display: flex; }
     <h1>미국 증시 마감 리포트 아카이브</h1>
     <span id="count" class="muted"></span>
   </div>
+  <div class="co-search-wrap" id="coSearchWrap">
+    <input id="coSearchInput" class="co-search-input" type="search" placeholder="한·미 기업분석 검색 (삼성전자, NVDA...)" autocomplete="off" aria-label="한미 기업분석 검색">
+    <span class="co-search-icon">🔍</span>
+    <div id="coSearchDrop" class="co-search-drop" role="listbox"></div>
+  </div>
   <button type="button" class="icon-btn m-only" data-action="toggle-menu" aria-label="도구 메뉴">⋯</button>
   <div class="actions" id="actionsMenu">
+    <a class="btn soft" href="./company.html" title="한·미 기업분석 및 밸류에이션 시뮬레이터 허브로 이동">🏢 기업분석</a>
     <label class="btn primary" title="매일 받은 us_market_YYYY-MM-DD.json 파일을 선택합니다. 여러 개를 한 번에 고를 수 있습니다.">리포트 추가<input type="file" id="fileInput" accept=".json,.html,.htm,application/json,text/html" multiple="" hidden=""></label>
     <button type="button" class="btn" data-action="export-html" title="지금까지 쌓인 모든 리포트를 담은 HTML 파일을 새로 저장합니다.">HTML로 저장</button>
     <button type="button" class="btn" data-action="export-json" title="모든 리포트를 JSON 백업 파일로 저장합니다.">JSON 백업</button>
@@ -339,16 +372,16 @@ body.dragging #dropHint { display: flex; }
       <div><strong>날짜별 리포트</strong><div id="mCount" class="sidebar-count"></div></div>
       <button type="button" class="icon-btn" data-action="close-drawer" aria-label="닫기">✕</button>
     </div>
-    <input id="search" class="search" type="search" placeholder="키워드 검색 (예: 엔비디아, CPI)" autocomplete="off" aria-label="리포트 검색">
+    <input id="search" class="search" type="search" placeholder="리포트 내 키워드 검색 (예: 엔비디아, CPI)" autocomplete="off" aria-label="리포트 검색">
     <label class="filter"><input type="checkbox" id="onlyHigh"> 중요도 상만 보기</label>
     <div class="caption muted">날짜는 미국 거래일 기준</div>
     <nav id="dateList" aria-label="날짜별 리포트"></nav>
     <details class="help">
       <summary>사용법</summary>
       <ol>
-        <li>매일 아침 예약 실행 결과에 첨부되는 <code>us_market_YYYY-MM-DD.json</code> 파일을 <b>리포트 추가</b>로 넣거나 이 화면에 끌어다 놓으면 날짜별로 쌓입니다. 여러 파일을 한 번에 넣어도 됩니다.</li>
+        <li>상단 <b>한·미 기업분석 검색창</b>에서 삼성전자·NVDA 등을 검색하거나, 본문의 <b>종목 칩(📊)</b>을 누르면 밸류에이션 시뮬레이터 화면으로 바로 이동합니다.</li>
+        <li>매일 아침 예약 실행 결과에 첨부되는 <code>us_market_YYYY-MM-DD.json</code> 파일을 <b>리포트 추가</b>로 넣거나 이 화면에 끌어다 놓으면 날짜별로 쌓입니다.</li>
         <li>같은 날짜 파일을 다시 넣으면 새 내용으로 바뀝니다.</li>
-        <li>추가한 리포트는 이 브라우저에 저장됩니다. 다른 PC로 옮기거나 공유할 때는 <b>HTML로 저장</b>을 눌러 모든 리포트가 들어간 새 파일을 만드세요.</li>
         <li>키보드 ← / → 로 이전·다음 거래일로 이동합니다.</li>
       </ol>
     </details>
@@ -395,6 +428,70 @@ body.dragging #dropHint { display: flex; }
     { key: 'none', label: '없음' }
   ];
   var MOBILE_MQ = '(max-width: 860px)';
+
+  /* 한·미 주요 기업 한글 별칭 사전 (검색 및 리포트 내 종목 칩 자동 감지용) */
+  var CO_ALIASES = [
+    { k: '엔비디아', m: 'US', c: 'NVDA', n: 'NVIDIA CORP', d: '0001045810' },
+    { k: '애플', m: 'US', c: 'AAPL', n: 'Apple Inc.', d: '0000320193' },
+    { k: '마이크로소프트', m: 'US', c: 'MSFT', n: 'MICROSOFT CORP', d: '0000789019' },
+    { k: '알파벳', m: 'US', c: 'GOOGL', n: 'Alphabet Inc.', d: '0001652044' },
+    { k: '구글', m: 'US', c: 'GOOGL', n: 'Alphabet Inc.', d: '0001652044' },
+    { k: '아마존', m: 'US', c: 'AMZN', n: 'AMAZON COM INC', d: '0001018724' },
+    { k: '테슬라', m: 'US', c: 'TSLA', n: 'Tesla, Inc.', d: '0001318605' },
+    { k: '메타', m: 'US', c: 'META', n: 'Meta Platforms, Inc.', d: '0001326801' },
+    { k: '브로드컴', m: 'US', c: 'AVGO', n: 'Broadcom Inc.', d: '0001730168' },
+    { k: '마이크론', m: 'US', c: 'MU', n: 'MICRON TECHNOLOGY INC', d: '0000723125' },
+    { k: 'AMD', m: 'US', c: 'AMD', n: 'ADVANCED MICRO DEVICES INC', d: '0000002488' },
+    { k: '월마트', m: 'US', c: 'WMT', n: 'Walmart Inc.', d: '0000104169' },
+    { k: '유나이티드헬스', m: 'US', c: 'UNH', n: 'UNITEDHEALTH GROUP INC', d: '0000731766' },
+    { k: '팔로알토', m: 'US', c: 'PANW', n: 'Palo Alto Networks Inc', d: '0001327567' },
+    { k: '팰로앨토', m: 'US', c: 'PANW', n: 'Palo Alto Networks Inc', d: '0001327567' },
+    { k: 'JP모건', m: 'US', c: 'JPM', n: 'JPMORGAN CHASE & CO', d: '0000019617' },
+    { k: '오라클', m: 'US', c: 'ORCL', n: 'ORACLE CORP', d: '0001341439' },
+    { k: '인튜이트', m: 'US', c: 'INTU', n: 'INTUIT INC.', d: '0000896878' },
+    { k: '델 테크놀로지스', m: 'US', c: 'DELL', n: 'Dell Technologies Inc.', d: '0001571996' },
+    { k: 'Dell', m: 'US', c: 'DELL', n: 'Dell Technologies Inc.', d: '0001571996' },
+    { k: 'HPE', m: 'US', c: 'HPE', n: 'Hewlett Packard Enterprise Co', d: '0001645590' },
+    { k: 'HP Inc', m: 'US', c: 'HPQ', n: 'HP INC', d: '0000047217' },
+    { k: 'HP (HPQ)', m: 'US', c: 'HPQ', n: 'HP INC', d: '0000047217' },
+    { k: '크라우드스트라이크', m: 'US', c: 'CRWD', n: 'CrowdStrike Holdings, Inc.', d: '0001535527' },
+    { k: '지스케일러', m: 'US', c: 'ZS', n: 'Zscaler, Inc.', d: '0001713683' },
+    { k: 'Analog Devices', m: 'US', c: 'ADI', n: 'ANALOG DEVICES INC', d: '0000006281' },
+    { k: '워크데이', m: 'US', c: 'WDAY', n: 'Workday, Inc.', d: '0001327811' },
+    { k: 'Workday', m: 'US', c: 'WDAY', n: 'Workday, Inc.', d: '0001327811' },
+    { k: '오토데스크', m: 'US', c: 'ADSK', n: 'Autodesk, Inc.', d: '0000769397' },
+    { k: 'Autodesk', m: 'US', c: 'ADSK', n: 'Autodesk, Inc.', d: '0000769397' },
+    { k: 'Medtronic', m: 'US', c: 'MDT', n: 'Medtronic plc', d: '0001613103' },
+    { k: '디어', m: 'US', c: 'DE', n: 'DEERE & CO', d: '0000315189' },
+    { k: '테이크투', m: 'US', c: 'TTWO', n: 'TAKE TWO INTERACTIVE SOFTWARE INC', d: '0000946581' },
+    { k: '앰바렐라', m: 'US', c: 'AMBA', n: 'AMBARELLA INC', d: '0001280263' },
+    { k: '어반아웃피터스', m: 'US', c: 'URBN', n: 'URBAN OUTFITTERS INC', d: '0000912615' },
+    { k: '갭', m: 'US', c: 'GAP', n: 'GAP INC', d: '0000039911' },
+    { k: '타깃', m: 'US', c: 'TGT', n: 'TARGET CORP', d: '0000027419' },
+    { k: '인텔', m: 'US', c: 'INTC', n: 'INTEL CORP', d: '0000050863' },
+    { k: '넷플릭스', m: 'US', c: 'NFLX', n: 'NETFLIX INC', d: '0001065280' },
+    { k: '팔란티어', m: 'US', c: 'PLTR', n: 'Palantir Technologies Inc.', d: '0001321655' },
+    { k: '코스트코', m: 'US', c: 'COST', n: 'COSTCO WHOLESALE CORP', d: '0000909832' },
+    { k: '삼성전자', m: 'KR', c: '005930', n: '삼성전자', d: '00126380' },
+    { k: 'SK하이닉스', m: 'KR', c: '000660', n: 'SK하이닉스', d: '00164779' },
+    { k: '한미반도체', m: 'KR', c: '042700', n: '한미반도체', d: '00161657' },
+    { k: '현대차', m: 'KR', c: '005380', n: '현대자동차', d: '00164742' },
+    { k: '기아', m: 'KR', c: '000270', n: '기아', d: '00106641' },
+    { k: '네이버', m: 'KR', c: '035420', n: 'NAVER', d: '00266961' },
+    { k: '카카오', m: 'KR', c: '035720', n: '카카오', d: '00258801' },
+    { k: 'LG에너지솔루션', m: 'KR', c: '373220', n: 'LG에너지솔루션', d: '01515323' },
+    { k: '셀트리온', m: 'KR', c: '068270', n: '셀트리온', d: '00413046' },
+    { k: '한화에어로스페이스', m: 'KR', c: '012450', n: '한화에어로스페이스', d: '00126186' },
+    { k: 'HD현대일렉트릭', m: 'KR', c: '267260', n: 'HD현대일렉트릭', d: '01207769' },
+    { k: 'RFHIC', m: 'KR', c: '218410', n: 'RFHIC', d: '01079014' }
+  ];
+
+  var tickerList = [];
+  var tickerByCode = {};
+  var tickerByKrName = {};
+  var tickerLoaded = false;
+  var dropItems = [];
+  var dropIndex = -1;
 
   var state = {
     reports: [],
@@ -452,6 +549,175 @@ body.dragging #dropHint { display: flex; }
       .split('>').join('&gt;')
       .split('"').join('&quot;')
       .split("'").join('&#39;');
+  }
+
+  function companyHref(item) {
+    var qs = 'market=' + encodeURIComponent(item.m)
+      + '&code=' + encodeURIComponent(item.c)
+      + (item.d ? '&extId=' + encodeURIComponent(item.d) : '')
+      + (item.n ? '&name=' + encodeURIComponent(item.n) : '');
+    return './company.html?' + qs;
+  }
+
+  function resolveTicker(market, code, fallbackName, fallbackExtId) {
+    var key = market + ':' + String(code).toUpperCase();
+    if (tickerByCode[key]) {
+      return tickerByCode[key];
+    }
+    return { m: market, c: String(code).toUpperCase(), n: fallbackName || code, d: fallbackExtId || '' };
+  }
+
+  /* 텍스트에서 분석 가능한 한·미 기업 자동 추출 */
+  function extractMentionedCompanies(text, explicitTickers) {
+    var found = [];
+    var seen = {};
+    var addItem = function (item, label) {
+      if (!item || !item.c) return;
+      var k = item.m + '_' + item.c;
+      if (seen[k]) return;
+      seen[k] = true;
+      found.push({ item: item, label: label || (item.m === 'KR' ? item.n : item.c) });
+    };
+
+    // 1. 명시적 tickers 배열이 있을 경우 우선 처리
+    arr(explicitTickers).forEach(function (tk) {
+      var s = str(tk).trim().toUpperCase();
+      if (!s) return;
+      if (/^\d{6}$/.test(s)) {
+        addItem(resolveTicker('KR', s, s, ''));
+      } else if (tickerByCode['US:' + s]) {
+        addItem(tickerByCode['US:' + s]);
+      } else if (tickerByCode['KR:' + s]) {
+        addItem(tickerByCode['KR:' + s]);
+      }
+    });
+
+    var raw = str(text);
+    if (!raw) return found;
+
+    // 2. 괄호 안 티커 패턴: (NVDA), (INTU), (005930) 등
+    var parenRe = /\(([A-Z]{2,5}|\d{6})\)/g;
+    var m;
+    while ((m = parenRe.exec(raw)) !== null) {
+      var tok = m[1];
+      if (/^\d{6}$/.test(tok)) {
+        addItem(resolveTicker('KR', tok, tok, ''));
+      } else if (tickerByCode['US:' + tok]) {
+        addItem(tickerByCode['US:' + tok], tok);
+      } else {
+        // ticker_map 로딩 전이라도 별칭 사전에 있으면 매칭
+        for (var a = 0; a < CO_ALIASES.length; a++) {
+          if (CO_ALIASES[a].c === tok) {
+            addItem(resolveTicker(CO_ALIASES[a].m, tok, CO_ALIASES[a].n, CO_ALIASES[a].d), tok);
+            break;
+          }
+        }
+      }
+    }
+
+    // 3. 주요 기업 한글/영문 별칭 매칭
+    for (var i = 0; i < CO_ALIASES.length; i++) {
+      var al = CO_ALIASES[i];
+      if (raw.indexOf(al.k) !== -1) {
+        var resolved = resolveTicker(al.m, al.c, al.n, al.d);
+        addItem(resolved, al.m === 'KR' ? al.k : (al.c));
+      }
+    }
+
+    // 4. ticker_map 로딩 후 쉼표/중점으로 나열된 국내 상장사 정확 매칭
+    if (tickerLoaded) {
+      var tokens = raw.split(/[,·\/\s\(\)\[\]]+/);
+      for (var t = 0; t < tokens.length; t++) {
+        var tkName = tokens[t].trim();
+        if (tkName.length >= 2 && tickerByKrName[tkName]) {
+          addItem(tickerByKrName[tkName], tkName);
+        }
+      }
+    }
+
+    return found.slice(0, 5);
+  }
+
+  function renderCompanyChips(text, explicitTickers) {
+    var list = extractMentionedCompanies(text, explicitTickers);
+    if (!list.length) return '';
+    return '<div class="co-chips">' + list.map(function (entry) {
+      return '<a class="co-chip" href="' + esc(companyHref(entry.item)) + '" title="' + esc(entry.item.n + ' 기업분석·시뮬레이터 열기') + '">'
+        + esc(entry.label) + ' 📊</a>';
+    }).join('') + '</div>';
+  }
+
+  /* 상단 기업 검색창 자동완성 */
+  function searchCompanies(q) {
+    var raw = str(q).trim();
+    if (!raw) return [];
+    var low = raw.toLowerCase();
+    var out = [];
+    var seen = {};
+    var pushItem = function (it, score) {
+      var key = it.m + '_' + it.c;
+      if (seen[key]) return;
+      seen[key] = true;
+      out.push({ item: it, score: score });
+    };
+
+    // 1. 한글 별칭 사전 우선 검색
+    for (var a = 0; a < CO_ALIASES.length; a++) {
+      var al = CO_ALIASES[a];
+      if (al.k.toLowerCase().indexOf(low) !== -1 || al.c.toLowerCase() === low) {
+        var resolved = resolveTicker(al.m, al.c, al.n, al.d);
+        var sc = (al.k.toLowerCase() === low || al.c.toLowerCase() === low) ? 100 : 85;
+        pushItem({ m: resolved.m, c: resolved.c, n: resolved.n, d: resolved.d, alias: al.m === 'US' ? al.k : '' }, sc);
+      }
+    }
+
+    // 2. ticker_map 전체 검색
+    for (var i = 0; i < tickerList.length; i++) {
+      var it = tickerList[i];
+      var codeLow = it.c.toLowerCase();
+      var nameLow = it.n.toLowerCase();
+      var score = 0;
+      if (codeLow === low) score = 98;
+      else if (nameLow === low) score = 95;
+      else if (codeLow.indexOf(low) === 0) score = 80;
+      else if (nameLow.indexOf(low) === 0) score = 75;
+      else if (nameLow.indexOf(low) !== -1) score = 50;
+      if (score > 0) {
+        pushItem(it, score);
+        if (out.length >= 40) break;
+      }
+    }
+
+    out.sort(function (x, y) { return y.score - x.score; });
+    return out.slice(0, 10).map(function (x) { return x.item; });
+  }
+
+  function renderCoDrop(q) {
+    var drop = byId('coSearchDrop');
+    if (!drop) return;
+    if (!str(q).trim()) {
+      drop.classList.remove('open');
+      drop.innerHTML = '';
+      dropItems = [];
+      dropIndex = -1;
+      return;
+    }
+    dropItems = searchCompanies(q);
+    dropIndex = dropItems.length ? 0 : -1;
+    if (!dropItems.length) {
+      drop.innerHTML = '<div class="co-drop-empty">일치하는 상장사가 없습니다.' + (!tickerLoaded ? ' (ticker_map 로딩 중)' : '') + '</div>';
+      drop.classList.add('open');
+      return;
+    }
+    drop.innerHTML = dropItems.map(function (it, idx) {
+      var title = it.alias ? (it.alias + ' · ' + it.n) : it.n;
+      return '<button type="button" class="co-drop-item' + (idx === dropIndex ? ' active' : '') + '" data-co-idx="' + idx + '">'
+        + '<span class="co-drop-left"><span class="co-drop-name">' + esc(title) + '</span>'
+        + '<span class="co-drop-code">' + esc(it.c) + '</span></span>'
+        + '<span class="co-mkt ' + (it.m === 'KR' ? 'kr' : 'us') + '">' + (it.m === 'KR' ? '🇰🇷 KR' : '🇺🇸 US') + '</span>'
+        + '</button>';
+    }).join('');
+    drop.classList.add('open');
   }
 
   function fmt(s) {
@@ -815,7 +1081,8 @@ body.dragging #dropHint { display: flex; }
         if (v && c.strong) {
           v = '<strong>' + v + '</strong>';
         }
-        h += '<td class="' + (c.cls || '') + '">' + (v || '<span class="muted">-</span>') + '</td>';
+        var chipsHtml = c.detectCompanies ? renderCompanyChips(x[c.key], x.tickers) : '';
+        h += '<td class="' + (c.cls || '') + '">' + (v || '<span class="muted">-</span>') + chipsHtml + '</td>';
       });
       h += '</tr>';
     });
@@ -824,7 +1091,8 @@ body.dragging #dropHint { display: flex; }
     var isInd = cols.length === 5 && cols[1].key === 'actual';
     rows.forEach(function (x) {
       var title = fmt(x[cols[0].key]) || '-';
-      h += '<article class="m-card"><div class="m-card-head">' + badge(x.level) + '<div class="m-card-title">' + title + '</div></div>';
+      var firstChips = cols[0].detectCompanies ? renderCompanyChips(x[cols[0].key], x.tickers) : '';
+      h += '<article class="m-card"><div class="m-card-head">' + badge(x.level) + '<div class="m-card-title">' + title + firstChips + '</div></div>';
       if (isInd) {
         h += '<div class="m-metrics">'
           + '<div class="m-metric"><span>실제</span><strong>' + (fmt(x.actual) || '-') + '</strong></div>'
@@ -839,7 +1107,8 @@ body.dragging #dropHint { display: flex; }
           h += '<div class="m-card-body">' + fmt(x[cols[1].key]) + '</div>';
         }
         if (cols[2] && str(x[cols[2].key]).trim()) {
-          h += '<div class="m-card-meta"><strong>' + esc(cols[2].label) + ':</strong> ' + fmt(x[cols[2].key]) + '</div>';
+          var thirdChips = cols[2].detectCompanies ? renderCompanyChips(x[cols[2].key], x.tickers) : '';
+          h += '<div class="m-card-meta"><strong>' + esc(cols[2].label) + ':</strong> ' + fmt(x[cols[2].key]) + thirdChips + '</div>';
         }
       }
       h += '</article>';
@@ -1013,7 +1282,7 @@ body.dragging #dropHint { display: flex; }
     h += '<section id="sec-indices"><h3>① 지수 표</h3>' + indicesTable(r) + notesList(r.indexNotes) + '</section>';
     h += '<section id="sec-earnings"><h3>② 실적·기업 뉴스 ' + countsHtml(r.earnings) + '</h3>'
       + lvTable(r.earnings, [
-        { key: 'company', label: '기업', cls: 'key', strong: true },
+        { key: 'company', label: '기업', cls: 'key', strong: true, detectCompanies: true },
         { key: 'detail', label: '내용' }
       ])
       + '</section>';
@@ -1040,7 +1309,7 @@ body.dragging #dropHint { display: flex; }
       + lvTable(r.korea, [
         { key: 'factor', label: '영향 요인', cls: 'key', strong: true },
         { key: 'impact', label: '예상 영향' },
-        { key: 'sectors', label: '관련 업종·종목', cls: 'side' }
+        { key: 'sectors', label: '관련 업종·종목', cls: 'side', detectCompanies: true }
       ]);
     if (r.koreaSummary || r.koreaWatch.length) {
       h += '<div class="callout">'
@@ -1077,7 +1346,6 @@ body.dragging #dropHint { display: flex; }
     if (!latest) return '';
     var cards = [];
 
-    // 1. VIX
     var vixRow = findRow(latest, findSeries('vix').re);
     var vixNum = vixRow ? toNum(vixRow.close) : NaN;
     var vixSt = isNaN(vixNum) ? ['미확인', 'lv-none']
@@ -1090,7 +1358,6 @@ body.dragging #dropHint { display: flex; }
       vixSt[0], vixSt[1], '기준 18 / 25'
     ));
 
-    // 2. US 10Y
     var y10Row = findRow(latest, findSeries('us10y').re);
     var y10Num = y10Row ? toNum(y10Row.close) : NaN;
     var y10St = isNaN(y10Num) ? ['미확인', 'lv-none']
@@ -1103,7 +1370,6 @@ body.dragging #dropHint { display: flex; }
       y10St[0], y10St[1], '기준 4.3 / 4.8%'
     ));
 
-    // 3. Dollar Index or USD/KRW NDF or WTI fallback
     var fxRow = findRow(latest, findSeries('usdkrw').re);
     var fxNum = fxRow ? toNum(fxRow.close) : NaN;
     var dxyRow = findRow(latest, findSeries('dxy').re);
@@ -1128,7 +1394,6 @@ body.dragging #dropHint { display: flex; }
       ));
     }
 
-    // 4. Risk-On/Off & Korea Spillover
     var spRow = findRow(latest, findSeries('sp500').re);
     var spPct = spRow ? pctOf(spRow.change) : null;
     var ol = str(latest.koreaOutlook).replace(/\*\*/g, '').trim();
@@ -1153,7 +1418,7 @@ body.dragging #dropHint { display: flex; }
     var ovDef = state.dualOverlay !== 'none' ? findSeries(state.dualOverlay) : null;
 
     var basePts = [];
-    asc.forEach(function (r, idx) {
+    asc.forEach(function (r) {
       var row = findRow(r, baseDef.re);
       var v = row ? toNum(row.close) : NaN;
       if (!isNaN(v)) {
@@ -1513,7 +1778,7 @@ body.dragging #dropHint { display: flex; }
           + '<td class="lvcell">' + sigPill(x.signal, x.changePct) + '</td>'
           + '<td class="key"><strong>' + esc(x.name) + '</strong>' + (x.ticker ? ' <span class="muted">' + esc(x.ticker) + '</span>' : '') + '</td>'
           + '<td class="num ' + cls + '">' + (x.changePct != null ? esc(signed(x.changePct, 2) + '%') : '-') + '</td>'
-          + '<td class="side">' + (fmt(x.krSector) || '<span class="muted">-</span>') + '</td>'
+          + '<td class="side">' + (fmt(x.krSector) || '<span class="muted">-</span>') + renderCompanyChips(x.krSector) + '</td>'
           + '<td>' + (fmt(x.note) || '<span class="muted">-</span>') + '</td>'
           + '</tr>';
       });
@@ -1526,7 +1791,7 @@ body.dragging #dropHint { display: flex; }
           + '<div class="m-card-title">' + esc(x.name) + (x.ticker ? ' <span class="muted">(' + esc(x.ticker) + ')</span>' : '')
           + ' <span class="' + cls + '">' + (x.changePct != null ? esc(signed(x.changePct, 2) + '%') : '') + '</span></div></div>'
           + (x.note ? '<div class="m-card-body">' + fmt(x.note) + '</div>' : '')
-          + (x.krSector ? '<div class="m-card-meta"><strong>국내 연동:</strong> ' + fmt(x.krSector) + '</div>' : '')
+          + (x.krSector ? '<div class="m-card-meta"><strong>국내 연동:</strong> ' + fmt(x.krSector) + renderCompanyChips(x.krSector) + '</div>' : '')
           + '</article>';
       });
       h += '</div></section>';
@@ -1536,7 +1801,7 @@ body.dragging #dropHint { display: flex; }
       if (r.korea && r.korea.length) {
         h += '<section class="mt"><h3>국내 업종 전이 요약 (기존 리포트 데이터)</h3>'
           + lvTable(r.korea, [
-            { key: 'sectors', label: '관련 업종·종목', cls: 'side', strong: true },
+            { key: 'sectors', label: '관련 업종·종목', cls: 'side', strong: true, detectCompanies: true },
             { key: 'factor', label: '미국 촉발 요인', cls: 'key' },
             { key: 'impact', label: '예상 영향' }
           ]) + '</section>';
@@ -1610,7 +1875,7 @@ body.dragging #dropHint { display: flex; }
 
   function cleanJsonText(t) {
     var s = str(t).replace(/^\uFEFF/, '').trim();
-    var fence = '```';
+    var fence = String.fromCharCode(96, 96, 96);
     if (s.slice(0, 3) === fence) {
       var nl = s.indexOf('\n');
       s = nl === -1 ? '' : s.slice(nl + 1).trim();
@@ -1814,7 +2079,47 @@ body.dragging #dropHint { display: flex; }
     checks = {};
   }
 
+  /* 기업 검색창 이벤트 */
+  var coInput = byId('coSearchInput');
+  var coDrop = byId('coSearchDrop');
+  if (coInput && coDrop) {
+    coInput.addEventListener('input', function (e) {
+      renderCoDrop(e.target.value);
+    });
+    coInput.addEventListener('focus', function (e) {
+      if (str(e.target.value).trim()) renderCoDrop(e.target.value);
+    });
+    coInput.addEventListener('keydown', function (e) {
+      if (!dropItems.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        dropIndex = (dropIndex + 1) % dropItems.length;
+        renderCoDrop(coInput.value);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        dropIndex = (dropIndex - 1 + dropItems.length) % dropItems.length;
+        renderCoDrop(coInput.value);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        var chosen = dropItems[dropIndex >= 0 ? dropIndex : 0];
+        if (chosen) window.location.href = companyHref(chosen);
+      } else if (e.key === 'Escape') {
+        coDrop.classList.remove('open');
+      }
+    });
+    coDrop.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-co-idx]') : null;
+      if (!btn) return;
+      var idx = parseInt(btn.getAttribute('data-co-idx'), 10);
+      if (dropItems[idx]) window.location.href = companyHref(dropItems[idx]);
+    });
+  }
+
   document.addEventListener('click', function (e) {
+    var wrap = byId('coSearchWrap');
+    if (coDrop && wrap && !wrap.contains(e.target)) {
+      coDrop.classList.remove('open');
+    }
     var menu = byId('actionsMenu');
     var t = e.target && e.target.closest ? e.target.closest('[data-view],[data-date],[data-action],[data-jump],[data-dual-base],[data-dual-ov],[data-sector-mode]') : null;
     if (menu && menu.classList.contains('open') && (!t || t.getAttribute('data-action') !== 'toggle-menu')) {
@@ -1992,16 +2297,12 @@ body.dragging #dropHint { display: flex; }
   if (typeof window.fetch === 'function' && window.location.protocol !== 'file:') {
     window.fetch('./data/reports.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (res) {
-        if (!res.ok) {
-          throw new Error('HTTP ' + res.status);
-        }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       })
       .then(function (data) {
         var list = extractReports(data);
-        if (!list.length) {
-          return;
-        }
+        if (!list.length) return;
         var prevLatest = state.reports.length ? state.reports[0].date : null;
         remote = list;
         rebuild();
@@ -2012,9 +2313,26 @@ body.dragging #dropHint { display: flex; }
         }
         renderAll();
       })
-      .catch(function () {
-        // Fallback silently to embedded + localStorage data
-      });
+      .catch(function () {});
+
+    window.fetch('./data/ticker_map.json')
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        tickerList = arr(data && data.items);
+        tickerByCode = {};
+        tickerByKrName = {};
+        for (var i = 0; i < tickerList.length; i++) {
+          var it = tickerList[i];
+          tickerByCode[it.m + ':' + String(it.c).toUpperCase()] = it;
+          if (it.m === 'KR' && it.n) tickerByKrName[it.n] = it;
+        }
+        tickerLoaded = true;
+        renderMain(true);
+      })
+      .catch(function () {});
   }
 })();
 </script>

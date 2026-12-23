@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="기업분석">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<title>한·미 기업분석 &amp; 밸류에이션 시뮬레이터</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --fg: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --panel: #f8fafc;
+  --hover: #f1f5f9;
+  --primary: #2563eb;
+  --on-primary: #ffffff;
+  --primary-weak: #eef4ff;
+  --overlay: #d97706;
+  --up: #d1242f;
+  --down: #1f5fd6;
+  --hi-bg: #fde8e8;
+  --hi-fg: #b42318;
+  --mid-bg: #fdf1d6;
+  --mid-fg: #8a4b00;
+  --lo-bg: #eef1f4;
+  --lo-fg: #52606d;
+  --ok-bg: #e6f4ea;
+  --ok-fg: #137333;
+  --font: Pretendard, "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1216;
+    --fg: #e6e8eb;
+    --muted: #9aa3ae;
+    --border: #262c35;
+    --border-strong: #353c47;
+    --panel: #151a21;
+    --hover: #1b222b;
+    --primary: #6ea8ff;
+    --on-primary: #0b1220;
+    --primary-weak: #142238;
+    --overlay: #fbbf24;
+    --up: #ff6b6b;
+    --down: #6ea8ff;
+    --hi-bg: #3b1818;
+    --hi-fg: #ffa3a3;
+    --mid-bg: #3a2c10;
+    --mid-fg: #f3c36b;
+    --lo-bg: #222932;
+    --lo-fg: #aeb8c4;
+    --ok-bg: #122d1c;
+    --ok-fg: #6dd58c;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+
+/* Topbar */
+.topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 9px 16px; border-bottom: 1px solid var(--border); background: var(--bg); }
+.top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.back-link { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--panel); color: var(--fg); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.back-link:hover { background: var(--hover); }
+.brand-title { margin: 0; font-size: 15.5px; font-weight: 700; white-space: nowrap; }
+.actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 30px; padding: 0 11px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg); font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; text-decoration: none; color: inherit; }
+.btn:hover { background: var(--hover); }
+.btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
+.btn.soft { background: var(--primary-weak); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.btn.lg { height: 38px; padding: 0 18px; font-size: 14px; border-radius: 8px; }
+.btn:disabled { opacity: .45; cursor: default; }
+
+/* Search */
+.co-search-wrap { position: relative; flex: 1 1 280px; max-width: 420px; min-width: 190px; }
+.co-search-input { width: 100%; height: 32px; padding: 0 30px 0 11px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--panel); font-size: 13px; }
+.co-search-input:focus { outline: none; border-color: var(--primary); background: var(--bg); }
+.co-search-icon { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--muted); pointer-events: none; }
+.co-search-drop { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 80; max-height: 320px; overflow-y: auto; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--bg); box-shadow: 0 12px 28px rgba(0,0,0,0.16); display: none; }
+.co-search-drop.open { display: block; }
+.co-drop-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 8px 10px; border: 0; border-bottom: 1px solid var(--border); background: none; text-align: left; cursor: pointer; font-size: 13px; }
+.co-drop-item:last-child { border-bottom: 0; }
+.co-drop-item:hover, .co-drop-item.active { background: var(--primary-weak); }
+.co-drop-left { min-width: 0; display: flex; flex-direction: column; }
+.co-drop-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.co-drop-code { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.co-mkt { flex: 0 0 auto; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: var(--lo-bg); color: var(--lo-fg); }
+.co-mkt.kr { background: var(--ok-bg); color: var(--ok-fg); }
+.co-mkt.us { background: var(--primary-weak); color: var(--primary); }
+.co-drop-empty { padding: 10px 12px; font-size: 12.5px; color: var(--muted); }
+
+/* Container */
+.container { max-width: 1120px; margin: 0 auto; padding: 18px 20px 64px; }
+.muted { color: var(--muted); font-size: 12.5px; }
+.up { color: var(--up); }
+.down { color: var(--down); }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Pills & Badges */
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 5px; font-size: 12px; font-weight: 700; white-space: nowrap; line-height: 18px; }
+.pill.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.pill.warn { background: var(--mid-bg); color: var(--mid-fg); }
+.pill.risk { background: var(--hi-bg); color: var(--hi-fg); }
+.pill.info { background: var(--primary-weak); color: var(--primary); }
+.pill.muted-p { background: var(--lo-bg); color: var(--lo-fg); }
+
+/* Landing / Empty / Loading States */
+.hero-box { max-width: 720px; margin: 28px auto; padding: 26px 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); text-align: center; }
+.hero-box h2 { margin: 0 0 8px; font-size: 21px; }
+.hero-box p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+.quick-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.qchip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--bg); font-size: 13px; font-weight: 600; text-decoration: none; color: var(--fg); cursor: pointer; }
+.qchip:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-weak); }
+.recent-box { max-width: 720px; margin: 20px auto 0; }
+.recent-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
+.recent-card { display: flex; flex-direction: column; gap: 3px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); text-decoration: none; color: inherit; }
+.recent-card:hover { border-color: var(--primary); background: var(--primary-weak); }
+.spinner { width: 28px; height: 28px; margin: 0 auto 12px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Tier 1: Header & Summary */
+.co-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.co-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.co-title-row h1 { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: -0.02em; }
+.co-meta-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.co-price-box { text-align: right; }
+.co-price { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.co-mcap { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.headline-card { margin: 0 0 14px; padding: 13px 15px; border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 8px; background: var(--panel); }
+.headline-main { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.verdict-list { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.verdict-list li { margin: 2px 0; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.kpi-card { padding: 11px 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); display: flex; flex-direction: column; gap: 3px; }
+.kpi-card.accent { background: var(--primary-weak); border-color: var(--primary); }
+.kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+.kpi-label { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+.kpi-val { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.25; }
+.kpi-sub { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.risk-strip { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 9px 12px; margin-bottom: 18px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.risk-strip-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.risk-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; border: 0; font-size: 12px; font-weight: 600; cursor: pointer; }
+.risk-chip.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.risk-chip.warn { background: var(--mid-bg); color: var(--mid-fg); }
+.risk-chip.risk { background: var(--hi-bg); color: var(--hi-fg); }
+
+/* Tier 2: Dual-Mode Valuation Simulator */
+.sim-card { margin-bottom: 22px; padding: 16px 18px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg); }
+.sim-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.sim-title-wrap h2 { margin: 0; font-size: 16.5px; font-weight: 800; }
+.macro-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; font-size: 12px; color: var(--muted); }
+.seg-group { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 6px; overflow: hidden; background: var(--panel); }
+.seg-btn { border: 0; border-right: 1px solid var(--border-strong); background: transparent; padding: 5px 11px; font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.seg-btn:last-child { border-right: 0; }
+.seg-btn:hover { background: var(--hover); color: var(--fg); }
+.seg-btn.active { background: var(--primary); color: var(--on-primary); }
+
+.sim-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 20px; align-items: start; }
+.preset-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.preset-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.pbtn { padding: 4px 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--panel); font-size: 12px; font-weight: 600; cursor: pointer; }
+.pbtn:hover { background: var(--hover); }
+.pbtn.active { background: var(--primary-weak); border-color: var(--primary); color: var(--primary); }
+
+.slider-list { display: flex; flex-direction: column; gap: 11px; }
+.slider-row { display: flex; flex-direction: column; gap: 4px; }
+.slider-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; }
+.slider-top strong { font-variant-numeric: tabular-nums; color: var(--primary); }
+.slider-row input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; margin: 0; }
+.sim-extras { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 12.5px; }
+.inline-input { width: 110px; height: 28px; padding: 0 8px; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--panel); text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.sim-result { padding: 15px 16px; border: 1px solid var(--border); border-radius: 9px; background: var(--panel); }
+.res-main-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+.res-price-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
+.res-target { font-size: 27px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.res-gap { font-size: 14px; font-weight: 700; padding: 2px 8px; border-radius: 5px; font-variant-numeric: tabular-nums; }
+.res-gap.up { background: var(--hi-bg); color: var(--hi-fg); }
+.res-gap.down { background: var(--primary-weak); color: var(--down); }
+.res-sub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.res-mini { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); }
+.res-mini span { display: block; font-size: 11px; color: var(--muted); }
+.res-mini strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+
+.spec-box { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.spec-title { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+.spec-row { display: grid; grid-template-columns: 96px 1fr 84px; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+.spec-track { height: 14px; border-radius: 4px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
+.spec-bar { height: 100%; border-radius: 3px; background: var(--primary); transition: width 0.15s ease; }
+.spec-bar.cur { background: var(--overlay); }
+.spec-bar.ok { background: var(--ok-fg); }
+.spec-bar.muted-b { background: var(--muted); }
+
+/* Tier 3: 4-Tab Collapsible Details */
+.tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 16px; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { padding: 9px 15px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--muted); font-weight: 600; font-size: 13.5px; cursor: pointer; white-space: nowrap; }
+.tab:hover { color: var(--fg); }
+.tab.active { color: var(--fg); border-bottom-color: var(--primary); }
+
+.detail-panel { min-height: 200px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 16px; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+th { border-top: 1px solid var(--border); background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.chart-box { padding: 14px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); margin-bottom: 16px; }
+.chart-box svg { display: block; width: 100%; height: auto; }
+
+.swot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.swot-card { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.swot-card h4 { margin: 0 0 6px; font-size: 13.5px; }
+.swot-card ul { margin: 0; padding-left: 18px; font-size: 13px; }
+.swot-card li { margin: 3px 0; }
+
+.note-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.note-card { padding: 11px 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); font-size: 13px; }
+.note-card strong { display: block; margin-bottom: 3px; font-size: 12px; color: var(--muted); }
+.callout { padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); font-size: 13px; margin-top: 12px; }
+
+/* Settings Modal */
+.modal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; padding: 16px; }
+.modal-backdrop.open { display: flex; }
+.modal { width: 100%; max-width: 480px; padding: 20px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--bg); box-shadow: 0 18px 48px rgba(0,0,0,0.24); }
+.modal h3 { margin: 0 0 6px; font-size: 16.5px; }
+.modal p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+.field input { width: 100%; height: 34px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--panel); font-size: 13px; }
+.field input:focus { outline: none; border-color: var(--primary); background: var(--bg); }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+.toast { position: fixed; right: 16px; bottom: 16px; z-index: 95; display: none; max-width: 420px; padding: 10px 14px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg); font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,0.14); }
+.toast.show { display: block; }
+
+@media (max-width: 860px) {
+  .topbar { padding: 8px 12px; gap: 8px; }
+  .brand-title { font-size: 14.5px; }
+  .co-search-wrap { order: 10; flex: 1 0 100%; max-width: none; }
+  .container { padding: 14px 14px 48px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-card.accent { grid-column: 1 / -1; }
+  .sim-body { grid-template-columns: 1fr; }
+  .swot-grid, .note-grid { grid-template-columns: 1fr; }
+  .co-price-box { text-align: left; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-left">
+    <a class="back-link" href="./index.html">← 시황</a>
+    <h1 class="brand-title">기업분석 &amp; 시뮬레이터</h1>
+  </div>
+  <div class="co-search-wrap" id="coSearchWrap">
+    <input id="coSearchInput" class="co-search-input" type="search" placeholder="기업명·티커 검색 (삼성전자, NVDA, 005930...)" autocomplete="off">
+    <span class="co-search-icon">🔍</span>
+    <div id="coSearchDrop" class="co-search-drop" role="listbox"></div>
+  </div>
+  <div class="actions">
+    <label class="btn" title="SKILL 1·2 주석 정밀분석 JSON 파일을 불러와 바로 미리보기">📂 정밀JSON<input type="file" id="level2Input" accept=".json,application/json" hidden></label>
+    <button type="button" class="btn" id="btnSettings">⚙️ API 설정</button>
+  </div>
+</header>
+
+<main class="container" id="app"></main>
+
+<div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3>실시간 기업분석 API 연동 설정</h3>
+    <p>최초 1회만 입력하면 이 브라우저(<code>localStorage</code>)에 안전하게 저장되어 이후부터는 별도 입력 없이 실시간 분석이 실행됩니다.</p>
+    <div class="field">
+      <label for="inpWebApp">Apps Script 웹 앱 URL</label>
+      <input id="inpWebApp" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+    </div>
+    <div class="field">
+      <label for="inpPin">ACCESS_PIN (Apps Script 스크립트 속성에 등록한 값)</label>
+      <input id="inpPin" type="password" placeholder="예: 202607">
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="btnCloseModal">취소</button>
+      <button type="button" class="btn primary" id="btnSaveSettings">저장</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* [선택 사항] 모든 기기에서 기본값으로 쓰려면 아래에 Apps Script 웹 앱 URL을 직접 넣어도 됩니다. */
+  var DEFAULT_WEB_APP_URL = '';
+
+  var KEY_URL = 'marketHub.v1.webAppUrl';
+  var KEY_PIN = 'marketHub.v1.accessPin';
+  var KEY_RECENT = 'marketHub.v1.recentCompanies';
+  var KEY_CACHE_PREFIX = 'marketHub.v1.cache.';
+
+  var CO_ALIASES = [
+    { k: '삼성전자', m: 'KR', c: '005930', n: '삼성전자', d: '00126380' },
+    { k: 'SK하이닉스', m: 'KR', c: '000660', n: 'SK하이닉스', d: '00164779' },
+    { k: '한미반도체', m: 'KR', c: '042700', n: '한미반도체', d: '00161657' },
+    { k: '현대차', m: 'KR', c: '005380', n: '현대자동차', d: '00164742' },
+    { k: 'RFHIC', m: 'KR', c: '218410', n: 'RFHIC', d: '01079014' },
+    { k: '엔비디아', m: 'US', c: 'NVDA', n: 'NVIDIA CORP', d: '0001045810' },
+    { k: '애플', m: 'US', c: 'AAPL', n: 'Apple Inc.', d: '0000320193' },
+    { k: '마이크로소프트', m: 'US', c: 'MSFT', n: 'MICROSOFT CORP', d: '0000789019' },
+    { k: '알파벳', m: 'US', c: 'GOOGL', n: 'Alphabet Inc.', d: '0001652044' },
+    { k: '구글', m: 'US', c: 'GOOGL', n: 'Alphabet Inc.', d: '0001652044' },
+    { k: '아마존', m: 'US', c: 'AMZN', n: 'AMAZON COM INC', d: '0001018724' },
+    { k: '테슬라', m: 'US', c: 'TSLA', n: 'Tesla, Inc.', d: '0001318605' },
+    { k: '메타', m: 'US', c: 'META', n: 'Meta Platforms, Inc.', d: '0001326801' },
+    { k: '브로드컴', m: 'US', c: 'AVGO', n: 'Broadcom Inc.', d: '0001730168' },
+    { k: '마이크론', m: 'US', c: 'MU', n: 'MICRON TECHNOLOGY INC', d: '0000723125' },
+    { k: 'AMD', m: 'US', c: 'AMD', n: 'ADVANCED MICRO DEVICES INC', d: '0000002488' },
+    { k: '오라클', m: 'US', c: 'ORCL', n: 'ORACLE CORP', d: '0001341439' },
+    { k: '월마트', m: 'US', c: 'WMT', n: 'Walmart Inc.', d: '0000104169' },
+    { k: '팔란티어', m: 'US', c: 'PLTR', n: 'Palantir Technologies Inc.', d: '0001321655' },
+    { k: '델', m: 'US', c: 'DELL', n: 'Dell Technologies Inc.', d: '0001571996' }
+  ];
+
+  var state = {
+    tickerList: [],
+    tickerByKey: {},
+    tickerLoaded: false,
+    dropItems: [],
+    dropIndex: -1,
+    latestMacro: null,
+    target: null,       // { m, c, d, n }
+    report: null,
+    activeTab: 'bs',    // bs | swot | cf | risk
+    simMode: 'GROWTH',  // GROWTH | CONSERVATIVE
+    preset: 'base',
+    sim: {
+      revGrowth: 8,     // %
+      opMargin: 12,     // %
+      netConv: 80,      // % (NI / OP)
+      targetPer: 15,    // x
+      discountRate: 10, // %
+      navHaircut: 15,   // %
+      nevCapRate: 10,   // %
+      price: 0,
+      excludeTreasury: false
+    },
+    pendingAction: null
+  };
+
+  var toastTimer = null;
+
+  function byId(id) { return document.getElementById(id); }
+  function str(v) { return v == null ? '' : String(v); }
+  function arr(v) { return Array.isArray(v) ? v : []; }
+  function esc(s) {
+    return str(s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;').split('"').join('&quot;').split("'").join('&#39;');
+  }
+  function getLS(k, fb) {
+    try { var v = window.localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; }
+  }
+  function setLS(k, v) {
+    try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  }
+  function getWebAppUrl() {
+    return str(getLS(KEY_URL, '') || DEFAULT_WEB_APP_URL).trim();
+  }
+  function getAccessPin() {
+    return str(getLS(KEY_PIN, '')).trim();
+  }
+
+  function toast(msg) {
+    var el = byId('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 5000);
+  }
+
+  function fmtPrice(val, currency) {
+    if (!val || isNaN(val)) return '-';
+    if (currency === 'USD') {
+      return '$' + Number(val).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    return Math.round(Number(val)).toLocaleString('ko-KR') + '원';
+  }
+
+  function fmtUnit(val, meta) {
+    if (val == null || isNaN(val)) return '-';
+    var n = Number(val);
+    if (meta && meta.currency === 'USD') {
+      if (Math.abs(n) >= 1000) return '$' + (n / 1000).toFixed(2) + 'B';
+      return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'M';
+    }
+    if (Math.abs(n) >= 10000) return (n / 10000).toFixed(2) + '조';
+    return Math.round(n).toLocaleString('ko-KR') + '억';
+  }
+
+  function fmtSignedPct(v, d) {
+    if (v == null || isNaN(v)) return '-';
+    return (v > 0 ? '+' : '') + Number(v).toFixed(d == null ? 1 : d) + '%';
+  }
+
+  function companyHref(item) {
+    return './company.html?market=' + encodeURIComponent(item.m)
+      + '&code=' + encodeURIComponent(item.c)
+      + (item.d ? '&extId=' + encodeURIComponent(item.d) : '')
+      + (item.n ? '&name=' + encodeURIComponent(item.n) : '');
+  }
+
+  function saveRecent(meta) {
+    if (!meta || !meta.code) return;
+    var list = getLS(KEY_RECENT, []);
+    if (!Array.isArray(list)) list = [];
+    list = list.filter(function (x) { return !(x.m === meta.market && x.c === meta.code); });
+    list.unshift({
+      m: meta.market,
+      c: meta.code,
+      d: meta.extId || '',
+      n: meta.name || meta.code,
+      updatedAt: meta.updatedAt || ''
+    });
+    setLS(KEY_RECENT, list.slice(0, 12));
+  }
+
+  /* =========================================================================
+   * 1. 검색창 자동완성
+   * ========================================================================= */
+  function searchCompanies(q) {
+    var raw = str(q).trim();
+    if (!raw) return [];
+    var low = raw.toLowerCase();
+    var out = [];
+    var seen = {};
+    var push = function (it, score) {
+      var k = it.m + '_' + it.c;
+      if (seen[k]) return;
+      seen[k] = true;
+      out.push({ item: it, score: score });
+    };
+
+    for (var a = 0; a < CO_ALIASES.length; a++) {
+      var al = CO_ALIASES[a];
+      if (al.k.toLowerCase().indexOf(low) !== -1 || al.c.toLowerCase() === low) {
+        var resolved = state.tickerByKey[al.m + ':' + al.c] || al;
+        push({ m: resolved.m, c: resolved.c, n: resolved.n, d: resolved.d, alias: al.m === 'US' ? al.k : '' }, 95);
+      }
+    }
+
+    for (var i = 0; i < state.tickerList.length; i++) {
+      var it = state.tickerList[i];
+      var cl = it.c.toLowerCase();
+      var nl = it.n.toLowerCase();
+      var sc = 0;
+      if (cl === low) sc = 100;
+      else if (nl === low) sc = 96;
+      else if (cl.indexOf(low) === 0) sc = 82;
+      else if (nl.indexOf(low) === 0) sc = 76;
+      else if (nl.indexOf(low) !== -1) sc = 50;
+      if (sc > 0) {
+        push(it, sc);
+        if (out.length >= 40) break;
+      }
+    }
+    out.sort(function (x, y) { return y.score - x.score; });
+    return out.slice(0, 10).map(function (x) { return x.item; });
+  }
+
+  function renderDrop(q) {
+    var drop = byId('coSearchDrop');
+    if (!str(q).trim()) {
+      drop.classList.remove('open');
+      state.dropItems = [];
+      state.dropIndex = -1;
+      return;
+    }
+    state.dropItems = searchCompanies(q);
+    state.dropIndex = state.dropItems.length ? 0 : -1;
+    if (!state.dropItems.length) {
+      drop.innerHTML = '<div class="co-drop-empty">일치하는 상장사가 없습니다.' + (!state.tickerLoaded ? ' (종목 목록 로딩 중)' : '') + '</div>';
+      drop.classList.add('open');
+      return;
+    }
+    drop.innerHTML = state.dropItems.map(function (it, idx) {
+      var title = it.alias ? (it.alias + ' · ' + it.n) : it.n;
+      return '<button type="button" class="co-drop-item' + (idx === state.dropIndex ? ' active' : '') + '" data-co-idx="' + idx + '">'
+        + '<span class="co-drop-left"><span class="co-drop-name">' + esc(title) + '</span>'
+        + '<span class="co-drop-code">' + esc(it.c) + '</span></span>'
+        + '<span class="co-mkt ' + (it.m === 'KR' ? 'kr' : 'us') + '">' + (it.m === 'KR' ? '🇰🇷 KR' : '🇺🇸 US') + '</span>'
+        + '</button>';
+    }).join('');
+    drop.classList.add('open');
+  }
+
+  /* =========================================================================
+   * 2. 밸류에이션 시뮬레이터 수학 엔진 (성장/멀티플 + 보수적 NAV/NEV 3:2)
+   * ========================================================================= */
+  function initSimFromReport(rep) {
+    var ai = rep.aiAnalysis || {};
+    var sc = (ai.scenarios && ai.scenarios.base) ? ai.scenarios.base : {};
+    var fins = arr(rep.financials);
+    var last = fins.length ? fins[fins.length - 1] : {};
+
+    var conv = 80;
+    if (last.operatingIncome > 0 && last.netIncome > 0) {
+      conv = Math.round(Math.max(50, Math.min(110, (last.netIncome / last.operatingIncome) * 100)));
+    }
+
+    state.simMode = (ai.defaultMode === 'CONSERVATIVE') ? 'CONSERVATIVE' : 'GROWTH';
+    state.preset = 'base';
+    state.sim = {
+      revGrowth: Math.round(((sc.revGrowth != null ? sc.revGrowth : 0.08) * 100) * 10) / 10,
+      opMargin: Math.round(((sc.opMargin != null ? sc.opMargin : 0.12) * 100) * 10) / 10,
+      netConv: conv,
+      targetPer: sc.targetPer != null ? sc.targetPer : 15,
+      discountRate: Math.round(((sc.discountRate != null ? sc.discountRate : 0.10) * 100) * 10) / 10,
+      navHaircut: 15,
+      nevCapRate: 10,
+      price: Number((rep.meta && rep.meta.currentPrice) || 0),
+      excludeTreasury: false
+    };
+  }
+
+  function effectiveShares(meta) {
+    var total = Number(meta.sharesOutstanding || 0);
+    var tr = Number(meta.treasuryShares || 0);
+    if (state.sim.excludeTreasury && tr > 0 && total > tr) return total - tr;
+    return total;
+  }
+
+  function calcValuation(rep) {
+    var meta = rep.meta || {};
+    var fins = arr(rep.financials);
+    var last = fins.length ? fins[fins.length - 1] : {};
+    var prev = fins.length >= 2 ? fins[fins.length - 2] : null;
+    var shares = effectiveShares(meta);
+    var mult = Number(meta.unitMultiplier || 1);
+    var price = Number(state.sim.price || 0);
+    var mcapUnit = (shares > 0 && price > 0) ? (shares * price / mult) : 0;
+
+    // 1) 성장·멀티플 모드 (PER + 5년 간이 DCF)
+    var g = state.sim.revGrowth / 100;
+    var opm = state.sim.opMargin / 100;
+    var conv = state.sim.netConv / 100;
+    var per = state.sim.targetPer;
+    var wacc = Math.max(0.04, state.sim.discountRate / 100);
+    var termG = Math.min(0.03, wacc - 0.02);
+
+    var nextRev = Number(last.revenue || 0) * (1 + g);
+    var nextOp = nextRev * opm;
+    var nextNi = nextOp * conv;
+    var perEqValUnit = Math.max(0, nextNi * per);
+    var perTargetPrice = shares > 0 ? (perEqValUnit * mult / shares) : 0;
+
+    // 5년 간이 DCF (FCF 전환율 추정: 과거 FCF/OP 또는 기본 70%)
+    var fcfConv = 0.7;
+    if (last.operatingIncome > 0 && last.fcf > 0) {
+      fcfConv = Math.max(0.35, Math.min(1.1, last.fcf / last.operatingIncome));
+    }
+    var pvSum = 0;
+    var projRev = Number(last.revenue || 0);
+    var lastFcf = 0;
+    for (var y = 1; y <= 5; y++) {
+      // 성장률은 5년에 걸쳐 점진적 정상화
+      var stepG = g * (1 - (y - 1) * 0.12);
+      projRev = projRev * (1 + stepG);
+      var yrFcf = Math.max(0, projRev * opm * fcfConv);
+      pvSum += yrFcf / Math.pow(1 + wacc, y);
+      lastFcf = yrFcf;
+    }
+    var termVal = (lastFcf * (1 + termG)) / Math.max(0.02, wacc - termG);
+    var dcfEvUnit = pvSum + (termVal / Math.pow(1 + wacc, 5));
+    var dcfEqValUnit = Math.max(0, dcfEvUnit - Number(last.netDebt || 0));
+    var dcfTargetPrice = shares > 0 ? (dcfEqValUnit * mult / shares) : 0;
+
+    // 시나리오별 PER 목표주가 (스펙트럼 막대용)
+    var aiSc = (rep.aiAnalysis && rep.aiAnalysis.scenarios) ? rep.aiAnalysis.scenarios : {};
+    var calcScenarioPrice = function (scObj) {
+      if (!scObj || shares <= 0) return 0;
+      var r1 = Number(last.revenue || 0) * (1 + (scObj.revGrowth || 0));
+      var ni1 = r1 * (scObj.opMargin || 0) * conv;
+      return Math.max(0, ni1 * (scObj.targetPer || 12) * mult / shares);
+    };
+    var bearPrice = calcScenarioPrice(aiSc.bear);
+    var basePrice = calcScenarioPrice(aiSc.base);
+    var bullPrice = calcScenarioPrice(aiSc.bull);
+
+    // 2) 보수적·감사 모드 (SKILL 2 Step 5: NAV / NEV / 3:2 가중평균)
+    var eqUnit = Number(last.totalEquity || 0);
+    var bookNavPrice = shares > 0 ? Math.max(0, eqUnit * mult / shares) : 0;
+    var realNavUnit = eqUnit * (1 - state.sim.navHaircut / 100);
+    var realNavPrice = shares > 0 ? Math.max(0, realNavUnit * mult / shares) : 0;
+
+    // 직전 2개년 3:2 가중평균 순이익 / 환원율
+    var niCur = Number(last.netIncome || 0);
+    var niPrev = prev ? Number(prev.netIncome || 0) : niCur;
+    var wAvgNi = (niCur * 3 + niPrev * 2) / 5;
+    var capRate = Math.max(0.04, state.sim.nevCapRate / 100);
+    var nevUnit = wAvgNi > 0 ? (wAvgNi / capRate) : 0;
+    var nevPrice = shares > 0 ? (nevUnit * mult / shares) : 0;
+
+    // 3:2 기준가치 = (NEV * 3 + 보수적 NAV * 2) / 5
+    var std32Price = (nevPrice * 3 + realNavPrice * 2) / 5;
+
+    var activeTarget = (state.simMode === 'GROWTH') ? perTargetPrice : std32Price;
+    var upsidePct = (price > 0 && activeTarget > 0) ? ((activeTarget - price) / price) * 100 : null;
+    var fwdPer = (mcapUnit > 0 && nextNi > 0) ? (mcapUnit / nextNi) : null;
+    var curPbr = (mcapUnit > 0 && eqUnit > 0) ? (mcapUnit / eqUnit) : null;
+
+    return {
+      shares: shares,
+      price: price,
+      mcapUnit: mcapUnit,
+      nextRev: nextRev,
+      nextOp: nextOp,
+      nextNi: nextNi,
+      perTargetPrice: perTargetPrice,
+      dcfTargetPrice: dcfTargetPrice,
+      bearPrice: bearPrice,
+      basePrice: basePrice,
+      bullPrice: bullPrice,
+      bookNavPrice: bookNavPrice,
+      realNavPrice: realNavPrice,
+      nevPrice: nevPrice,
+      std32Price: std32Price,
+      activeTarget: activeTarget,
+      upsidePct: upsidePct,
+      fwdPer: fwdPer,
+      curPbr: curPbr
+    };
+  }
+
+  /* =========================================================================
+   * 3. 화면 렌더링 (홈 / 미등록 / 로딩 / 3단 압축 분석 뷰어)
+   * ========================================================================= */
+  function renderLanding() {
+    var recent = getLS(KEY_RECENT, []);
+    var hasConfig = !!(getWebAppUrl() && getAccessPin());
+    var h = '<div class="hero-box">'
+      + '<h2>한·미 통합 기업분석 &amp; 밸류에이션 시뮬레이터</h2>'
+      + '<p>상단 검색창에 한국·미국 상장사 이름이나 티커를 입력하세요.<br>저장된 종목은 즉시 열리고, 미등록 종목은 공시 재무제표 + Gemini 분석을 실시간 생성합니다.</p>'
+      + (!hasConfig ? '<div style="margin-bottom:14px"><button type="button" class="btn primary lg" data-open-settings="1">⚙️ 최초 1회 API 연동 설정하기</button></div>' : '')
+      + '<div class="muted" style="margin-bottom:6px">빠른 테스트 종목</div>'
+      + '<div class="quick-chips">'
+      + CO_ALIASES.slice(0, 10).map(function (it) {
+          var r = state.tickerByKey[it.m + ':' + it.c] || it;
+          return '<a class="qchip" href="' + esc(companyHref(r)) + '">' + (it.m === 'KR' ? '🇰🇷 ' : '🇺🇸 ') + esc(it.k) + ' <span class="muted">' + esc(it.c) + '</span></a>';
+        }).join('')
+      + '</div></div>';
+
+    if (Array.isArray(recent) && recent.length) {
+      h += '<div class="recent-box"><h3 style="margin:0 0 8px;font-size:15px">최근 조회한 기업</h3><div class="recent-grid">'
+        + recent.map(function (it) {
+            return '<a class="recent-card" href="' + esc(companyHref(it)) + '">'
+              + '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><strong>' + esc(it.n) + '</strong>'
+              + '<span class="co-mkt ' + (it.m === 'KR' ? 'kr' : 'us') + '">' + esc(it.m) + '</span></div>'
+              + '<div class="muted">' + esc(it.c) + (it.updatedAt ? ' · ' + esc(it.updatedAt) : '') + '</div>'
+              + '</a>';
+          }).join('')
+        + '</div></div>';
+    }
+    byId('app').innerHTML = h;
+  }
+
+  function renderLoading(msg, sub) {
+    byId('app').innerHTML = '<div class="hero-box"><div class="spinner"></div>'
+      + '<h2 style="font-size:18px">' + esc(msg) + '</h2>'
+      + '<p style="margin-bottom:0">' + esc(sub || '잠시만 기다려 주세요.') + '</p></div>';
+  }
+
+  function renderNotCached(target, errMsg) {
+    var hasConfig = !!(getWebAppUrl() && getAccessPin());
+    var h = '<div class="hero-box">'
+      + '<div style="margin-bottom:8px"><span class="co-mkt ' + (target.m === 'KR' ? 'kr' : 'us') + '">' + (target.m === 'KR' ? '🇰🇷 한국 상장사' : '🇺🇸 미국 상장사') + '</span></div>'
+      + '<h2>' + esc(target.n) + ' <span class="muted" style="font-size:16px">(' + esc(target.c) + ')</span></h2>'
+      + '<p>' + (errMsg ? ('<span class="up">' + esc(errMsg) + '</span><br>') : '') + '아직 저장소(<code>data/companies/</code>)에 분석 데이터가 없는 종목입니다.<br>실시간으로 공시 재무제표를 불러와 AI 분석 및 밸류에이션 시뮬레이터를 생성할까요?</p>'
+      + '<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">'
+      + '<button type="button" class="btn primary lg" id="btnRunLive">⚡ 실시간 재무수집 &amp; AI 분석 실행 (약 15초)</button>'
+      + (!hasConfig ? '<button type="button" class="btn lg" data-open-settings="1">⚙️ API 연동 설정</button>' : '')
+      + '</div>'
+      + '<div class="muted" style="margin-top:12px">한 번 생성하면 GitHub 저장소에 자동 캐싱되어 다음부터는 0.2초 만에 열립니다.</div>'
+      + '</div>';
+    byId('app').innerHTML = h;
+    var btn = byId('btnRunLive');
+    if (btn) btn.addEventListener('click', function () { triggerLiveAnalysis(target); });
+  }
+
+  function renderSvgRevenueChart(fins, meta) {
+    if (!fins.length) return '';
+    var W = 680, H = 190, L = 56, R = 20, T = 20, B = 30;
+    var maxVal = 1;
+    fins.forEach(function (f) {
+      maxVal = Math.max(maxVal, Math.abs(f.revenue || 0), Math.abs(f.operatingIncome || 0));
+    });
+    var n = fins.length;
+    var groupW = (W - L - R) / n;
+    var barW = Math.min(44, groupW * 0.28);
+    var yZero = H - B;
+    var hMax = H - T - B;
+    var scale = hMax / (maxVal * 1.15);
+
+    var bars = '';
+    fins.forEach(function (f, i) {
+      var cx = L + groupW * (i + 0.5);
+      var revH = Math.max(2, Math.abs(f.revenue || 0) * scale);
+      var opH = Math.max(2, Math.abs(f.operatingIncome || 0) * scale);
+      var opColor = (f.operatingIncome || 0) >= 0 ? 'var(--ok-fg)' : 'var(--up)';
+      bars += '<rect x="' + (cx - barW - 3).toFixed(1) + '" y="' + (yZero - revH).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + revH.toFixed(1) + '" rx="3" fill="var(--primary)" opacity="0.85"></rect>';
+      bars += '<rect x="' + (cx + 3).toFixed(1) + '" y="' + (yZero - opH).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + opH.toFixed(1) + '" rx="3" fill="' + opColor + '" opacity="0.9"></rect>';
+      bars += '<text x="' + (cx - barW / 2 - 3).toFixed(1) + '" y="' + (yZero - revH - 5).toFixed(1) + '" text-anchor="middle" fill="var(--fg)" font-size="10.5" font-weight="600">' + esc(fmtUnit(f.revenue, meta)) + '</text>';
+      bars += '<text x="' + (cx + barW / 2 + 3).toFixed(1) + '" y="' + (yZero - opH - 5).toFixed(1) + '" text-anchor="middle" fill="' + opColor + '" font-size="10.5" font-weight="600">' + esc(fmtUnit(f.operatingIncome, meta)) + '</text>';
+      bars += '<text x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="600">' + esc(f.period) + '년</text>';
+    });
+
+    return '<div class="chart-box">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">'
+      + '<strong style="font-size:13.5px">연도별 매출액 · 영업이익 추이</strong>'
+      + '<span class="muted"><span style="color:var(--primary)">■</span> 매출액 &nbsp; <span style="color:var(--ok-fg)">■</span> 영업이익 (단위: ' + esc(meta.unitLabel || '') + ')</span></div>'
+      + '<svg viewBox="0 0 ' + W + ' ' + H + '">'
+      + '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yZero + '" y2="' + yZero + '" stroke="var(--border-strong)"></line>'
+      + bars + '</svg></div>';
+  }
+
+  function renderDetailTab(rep) {
+    var meta = rep.meta || {};
+    var fins = arr(rep.financials);
+    var ai = rep.aiAnalysis || {};
+    var notes = ai.kpiNotes || {};
+    var tab = state.activeTab;
+
+    if (tab === 'bs') {
+      var h = renderSvgRevenueChart(fins, meta);
+      h += '<div class="table-wrap"><table><thead><tr>'
+        + '<th>항목 (' + esc(meta.unitLabel || '') + ')</th>'
+        + fins.map(function (f) { return '<th class="num">' + esc(f.period) + '년</th>'; }).join('')
+        + '</tr></thead><tbody>';
+      var rows = [
+        ['매출액', 'revenue', false],
+        ['영업이익', 'operatingIncome', false],
+        ['당기순이익', 'netIncome', false],
+        ['자산총계', 'totalAssets', false],
+        ['부채총계', 'totalLiabilities', false],
+        ['자본총계', 'totalEquity', false],
+        ['현금및현금성자산', 'cash', false],
+        ['순차입금 (음수=순현금)', 'netDebt', false]
+      ];
+      rows.forEach(function (r) {
+        h += '<tr><td><strong>' + esc(r[0]) + '</strong></td>'
+          + fins.map(function (f) {
+              var v = f[r[1]];
+              var cls = (r[1] === 'netDebt' && v < 0) ? 'up' : '';
+              return '<td class="num ' + cls + '">' + esc(v != null ? Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) : '-') + '</td>';
+            }).join('') + '</tr>';
+      });
+      // 비율 행
+      h += '<tr><td>유동비율 (%)</td>' + fins.map(function (f) {
+        var cr = f.currentLiabilities > 0 ? (f.currentAssets / f.currentLiabilities) * 100 : null;
+        return '<td class="num">' + (cr != null ? cr.toFixed(1) + '%' : '-') + '</td>';
+      }).join('') + '</tr>';
+      h += '<tr><td>부채비율 (%)</td>' + fins.map(function (f) {
+        var dr = f.totalEquity > 0 ? (f.totalLiabilities / f.totalEquity) * 100 : null;
+        return '<td class="num">' + (dr != null ? dr.toFixed(1) + '%' : '-') + '</td>';
+      }).join('') + '</tr>';
+      h += '</tbody></table></div>';
+
+      h += '<div class="note-grid">'
+        + '<div class="note-card"><strong>성장성 진단</strong>' + esc(notes.growth || '-') + '</div>'
+        + '<div class="note-card"><strong>유동성 · 현금 진단</strong>' + esc(notes.liquidity || '-') + '</div>'
+        + '<div class="note-card"><strong>부채 · 재무안정성</strong>' + esc(notes.debt || '-') + '</div>'
+        + '<div class="note-card"><strong>현금흐름 진단</strong>' + esc(notes.cashflow || '-') + '</div>'
+        + '</div>';
+
+      // Level 2 확장: 주석 착시 보정 데이터가 있을 경우
+      if (rep.level2 && arr(rep.level2.footnoteAdjustments).length) {
+        h += '<h4 style="margin:16px 0 8px">🔍 [Level 2] 재무상태표 주석 착시 보정</h4><div class="table-wrap"><table><thead><tr><th>항목</th><th class="num">표면 수치</th><th class="num">실질 보정</th><th>주석 근거</th></tr></thead><tbody>'
+          + rep.level2.footnoteAdjustments.map(function (x) {
+              return '<tr><td><strong>' + esc(x.item) + '</strong></td><td class="num">' + esc(x.reported) + '</td><td class="num">' + esc(x.adjusted) + '</td><td>' + esc(x.note) + '</td></tr>';
+            }).join('') + '</tbody></table></div>';
+      }
+      return h;
+    }
+
+    if (tab === 'swot') {
+      var swot = ai.swot || {};
+      var h2 = '<div class="swot-grid">'
+        + '<div class="swot-card"><h4 class="up">💪 강점 (Strengths)</h4><ul>' + arr(swot.S).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'
+        + '<div class="swot-card"><h4 class="down">⚠️ 약점 (Weaknesses)</h4><ul>' + arr(swot.W).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'
+        + '<div class="swot-card"><h4 style="color:var(--ok-fg)">🚀 기회 (Opportunities)</h4><ul>' + arr(swot.O).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'
+        + '<div class="swot-card"><h4 style="color:var(--overlay)">🌩️ 위협 (Threats)</h4><ul>' + arr(swot.T).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'
+        + '</div>';
+
+      h2 += '<h4 style="margin:14px 0 8px">수익성 · 자본효율 추이</h4><div class="table-wrap"><table><thead><tr><th>지표</th>'
+        + fins.map(function (f) { return '<th class="num">' + esc(f.period) + '년</th>'; }).join('')
+        + '</tr></thead><tbody>'
+        + '<tr><td><strong>영업이익률 (OPM)</strong></td>' + fins.map(function (f) {
+            return '<td class="num">' + (f.revenue > 0 ? ((f.operatingIncome / f.revenue) * 100).toFixed(1) + '%' : '-') + '</td>';
+          }).join('') + '</tr>'
+        + '<tr><td><strong>순이익률 (NPM)</strong></td>' + fins.map(function (f) {
+            return '<td class="num">' + (f.revenue > 0 ? ((f.netIncome / f.revenue) * 100).toFixed(1) + '%' : '-') + '</td>';
+          }).join('') + '</tr>'
+        + '<tr><td><strong>자기자본이익률 (ROE)</strong></td>' + fins.map(function (f) {
+            return '<td class="num">' + (f.totalEquity > 0 ? ((f.netIncome / f.totalEquity) * 100).toFixed(1) + '%' : '-') + '</td>';
+          }).join('') + '</tr>'
+        + '</tbody></table></div>';
+
+      if (rep.level2 && arr(rep.level2.costBreakdown).length) {
+        h2 += '<h4 style="margin:16px 0 8px">🔍 [Level 2] 비용의 성격별 원가 분해 (' + esc(rep.level2.costType || '') + ')</h4>'
+          + '<div class="table-wrap"><table><thead><tr><th>비용 항목</th><th>성격</th><th class="num">당기</th><th class="num">매출 비중</th><th>세부 내역</th></tr></thead><tbody>'
+          + rep.level2.costBreakdown.map(function (x) {
+              return '<tr><td><strong>' + esc(x.item) + '</strong></td><td>' + esc(x.nature) + '</td><td class="num">' + esc(x.amount) + '</td><td class="num">' + esc(x.ratio) + '</td><td>' + esc(x.note) + '</td></tr>';
+            }).join('') + '</tbody></table></div>';
+      }
+      return h2;
+    }
+
+    if (tab === 'cf') {
+      var h3 = '<div class="table-wrap"><table><thead><tr><th>현금흐름 항목 (' + esc(meta.unitLabel || '') + ')</th>'
+        + fins.map(function (f) { return '<th class="num">' + esc(f.period) + '년</th>'; }).join('')
+        + '</tr></thead><tbody>'
+        + '<tr><td>당기순이익 (NI)</td>' + fins.map(function (f) { return '<td class="num">' + Number(f.netIncome || 0).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '</td>'; }).join('') + '</tr>'
+        + '<tr><td><strong>영업활동현금흐름 (OCF)</strong></td>' + fins.map(function (f) { return '<td class="num"><strong>' + Number(f.ocf || 0).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '</strong></td>'; }).join('') + '</tr>'
+        + '<tr><td>자본적지출 (CAPEX)</td>' + fins.map(function (f) { return '<td class="num">' + Number(f.capex || 0).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '</td>'; }).join('') + '</tr>'
+        + '<tr><td><strong>잉여현금흐름 (FCF = OCF - CAPEX)</strong></td>' + fins.map(function (f) {
+            var cls = (f.fcf || 0) >= 0 ? 'up' : 'down';
+            return '<td class="num ' + cls + '"><strong>' + Number(f.fcf || 0).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '</strong></td>';
+          }).join('') + '</tr>'
+        + '<tr><td>현금전환율 (OCF ÷ 순이익)</td>' + fins.map(function (f) {
+            var r = (f.netIncome > 0) ? ((f.ocf / f.netIncome) * 100).toFixed(0) + '%' : '-';
+            return '<td class="num">' + r + '</td>';
+          }).join('') + '</tr>'
+        + '</tbody></table></div>';
+
+      h3 += '<div class="callout"><strong>현금창출력 요약:</strong> ' + esc(notes.cashflow || '데이터 없음') + '</div>';
+
+      if (rep.level2 && rep.level2.ccc) {
+        var c = rep.level2.ccc;
+        h3 += '<h4 style="margin:16px 0 8px">🔍 [Level 2] 운전자본 회전일수 및 현금전환주기(CCC)</h4>'
+          + '<div class="note-grid">'
+          + '<div class="note-card"><strong>매출채권 회수기간 (DSO)</strong>' + esc(c.dso || '-') + '</div>'
+          + '<div class="note-card"><strong>재고자산 보유기간 (DIO)</strong>' + esc(c.dio || '-') + '</div>'
+          + '<div class="note-card"><strong>매입채무 지급기간 (DPO)</strong>' + esc(c.dpo || '-') + '</div>'
+          + '<div class="note-card"><strong>현금전환주기 (CCC)</strong><strong>' + esc(c.ccc || '-') + '</strong></div>'
+          + '</div>';
+      }
+      return h3;
+    }
+
+    // Tab 4: 6대 리스크 스캐너
+    var scanner = arr(ai.riskScanner);
+    var h4 = '<div class="table-wrap"><table><thead><tr><th style="width:90px;text-align:center">판정</th><th style="width:28%">점검 항목</th><th>수치 및 감사보고서 주석 근거</th></tr></thead><tbody>';
+    scanner.forEach(function (x) {
+      var st = str(x.status).toUpperCase();
+      var pill = st === 'OK' ? '<span class="pill ok">✅ 정상</span>'
+        : (st === 'RISK' ? '<span class="pill risk">🚨 위험</span>' : '<span class="pill warn">⚠️ 주의</span>');
+      h4 += '<tr><td style="text-align:center">' + pill + '</td><td><strong>' + esc(x.item) + '</strong></td><td>' + esc(x.note) + '</td></tr>';
+    });
+    h4 += '</tbody></table></div>';
+    if (rep.analysisLevel !== 2) {
+      h4 += '<div class="callout"><strong>🔍 Level 2 정밀 주석 분석 업그레이드 안내</strong><br>'
+        + '현재 화면은 공식 공시 재무제표 API 기반의 <b>Level 1 분석</b>입니다. 감사보고서·사업보고서 PDF로 <code>SKILL 1·2</code>를 돌려 생성한 Level 2 JSON을 우측 상단 <b>📂 정밀JSON</b>으로 불러오거나 GitHub <code>data/companies/' + esc(rep.id) + '.json</code>에 덮어쓰면 주석 착시 보정·4대 원가 분해·CCC·6대 이상징후 원문 근거가 자동 반영됩니다.</div>';
+    }
+    return h4;
+  }
+
+  function updateSimulatorOutputs() {
+    var rep = state.report;
+    if (!rep) return;
+    var meta = rep.meta || {};
+    var v = calcValuation(rep);
+    var cur = meta.currency || 'KRW';
+
+    // 1) 상단 5번째 KPI 카드 실시간 업데이트
+    var kpiVal = byId('kpiTargetVal');
+    var kpiSub = byId('kpiTargetSub');
+    if (kpiVal) kpiVal.textContent = fmtPrice(v.activeTarget, cur);
+    if (kpiSub) {
+      kpiSub.innerHTML = (v.upsidePct != null)
+        ? ('<span class="' + (v.upsidePct >= 0 ? 'up' : 'down') + '" style="font-weight:700">' + esc(fmtSignedPct(v.upsidePct, 1)) + (v.upsidePct >= 0 ? ' 저평가' : ' 고평가') + '</span>')
+        : '현재가 입력 필요';
+    }
+
+    // 2) 시뮬레이터 우측 결과 패널 업데이트
+    var panel = byId('simResultPanel');
+    if (!panel) return;
+
+    var gapCls = (v.upsidePct != null && v.upsidePct >= 0) ? 'up' : 'down';
+    var gapText = v.upsidePct != null ? (fmtSignedPct(v.upsidePct, 1) + (v.upsidePct >= 0 ? ' 상승여력' : ' 하방위험')) : '현재가 미입력';
+
+    var h = '<div class="res-main-label">' + (state.simMode === 'GROWTH' ? '시뮬레이션 적정주가 (목표 PER 기준)' : '회계적 기준가치 (NEV 3 : 보수적 NAV 2)') + '</div>'
+      + '<div class="res-price-row">'
+      + '<div class="res-target">' + esc(fmtPrice(v.activeTarget, cur)) + '</div>'
+      + '<span class="res-gap ' + gapCls + '">' + esc(gapText) + '</span>'
+      + '</div>';
+
+    if (state.simMode === 'GROWTH') {
+      h += '<div class="res-sub-grid">'
+        + '<div class="res-mini"><span>5년 간이 DCF 적정주가</span><strong>' + esc(fmtPrice(v.dcfTargetPrice, cur)) + '</strong></div>'
+        + '<div class="res-mini"><span>예상 1년 후 순이익</span><strong>' + esc(fmtUnit(v.nextNi, meta)) + '</strong></div>'
+        + '<div class="res-mini"><span>현재가 기준 Fwd PER</span><strong>' + (v.fwdPer ? v.fwdPer.toFixed(1) + 'x' : '-') + '</strong></div>'
+        + '<div class="res-mini"><span>현재가 기준 PBR</span><strong>' + (v.curPbr ? v.curPbr.toFixed(2) + 'x' : '-') + '</strong></div>'
+        + '</div>';
+
+      var specItems = [
+        { label: 'Bear 보수', val: v.bearPrice, cls: 'muted-b' },
+        { label: '현재 주가', val: v.price, cls: 'cur' },
+        { label: 'Base 기본', val: v.basePrice, cls: '' },
+        { label: '내 시뮬레이션', val: v.activeTarget, cls: 'ok' },
+        { label: 'Bull 낙관', val: v.bullPrice, cls: '' }
+      ];
+      var maxP = Math.max.apply(null, specItems.map(function (x) { return x.val || 0; }).concat([1]));
+      h += '<div class="spec-box"><div class="spec-title">시나리오별 주가 스펙트럼 비교</div>'
+        + specItems.map(function (x) {
+            var w = Math.min(100, ((x.val || 0) / maxP) * 100);
+            return '<div class="spec-row"><span>' + esc(x.label) + '</span>'
+              + '<div class="spec-track"><div class="spec-bar ' + x.cls + '" style="width:' + w.toFixed(1) + '%"></div></div>'
+              + '<strong class="num">' + esc(fmtPrice(x.val, cur)) + '</strong></div>';
+          }).join('') + '</div>';
+    } else {
+      h += '<div class="res-sub-grid">'
+        + '<div class="res-mini"><span>보수적 NAV (청산 하단)</span><strong>' + esc(fmtPrice(v.realNavPrice, cur)) + '</strong></div>'
+        + '<div class="res-mini"><span>장부상 NAV (BPS)</span><strong>' + esc(fmtPrice(v.bookNavPrice, cur)) + '</strong></div>'
+        + '<div class="res-mini"><span>순손익가치 (NEV)</span><strong>' + esc(fmtPrice(v.nevPrice, cur)) + '</strong></div>'
+        + '<div class="res-mini"><span>현재가 기준 PBR</span><strong>' + (v.curPbr ? v.curPbr.toFixed(2) + 'x' : '-') + '</strong></div>'
+        + '</div>';
+
+      var cItems = [
+        { label: '청산 하단 NAV', val: v.realNavPrice, cls: 'muted-b' },
+        { label: '장부 NAV', val: v.bookNavPrice, cls: '' },
+        { label: '현재 주가', val: v.price, cls: 'cur' },
+        { label: '3:2 기준가치', val: v.std32Price, cls: 'ok' },
+        { label: '순손익가치 NEV', val: v.nevPrice, cls: '' }
+      ];
+      var maxC = Math.max.apply(null, cItems.map(function (x) { return x.val || 0; }).concat([1]));
+      h += '<div class="spec-box"><div class="spec-title">NAV · NEV 가치평가 스펙트럼 (SKILL 2 기준)</div>'
+        + cItems.map(function (x) {
+            var w = Math.min(100, ((x.val || 0) / maxC) * 100);
+            return '<div class="spec-row"><span>' + esc(x.label) + '</span>'
+              + '<div class="spec-track"><div class="spec-bar ' + x.cls + '" style="width:' + w.toFixed(1) + '%"></div></div>'
+              + '<strong class="num">' + esc(fmtPrice(x.val, cur)) + '</strong></div>';
+          }).join('') + '</div>';
+    }
+
+    panel.innerHTML = h;
+  }
+
+  function renderReportView() {
+    var rep = state.report;
+    if (!rep) return;
+    var meta = rep.meta || {};
+    var fins = arr(rep.financials);
+    var last = fins.length ? fins[fins.length - 1] : {};
+    var prev = fins.length >= 2 ? fins[fins.length - 2] : null;
+    var ai = rep.aiAnalysis || {};
+    var cur = meta.currency || 'KRW';
+
+    var revYoY = (prev && prev.revenue > 0) ? ((last.revenue - prev.revenue) / prev.revenue) * 100 : null;
+    var opm = last.revenue > 0 ? (last.operatingIncome / last.revenue) * 100 : null;
+    var curRatio = last.currentLiabilities > 0 ? (last.currentAssets / last.currentLiabilities) * 100 : null;
+    var debtRatio = last.totalEquity > 0 ? (last.totalLiabilities / last.totalEquity) * 100 : null;
+    var mcapUnit = (meta.sharesOutstanding > 0 && state.sim.price > 0) ? (meta.sharesOutstanding * state.sim.price / (meta.unitMultiplier || 1)) : 0;
+
+    // 일일 시황 리포트의 연관 섹터/매크로 컨텍스트 매칭
+    var sectorBadgeHtml = '';
+    var macroText = '';
+    if (state.latestMacro) {
+      var mRep = state.latestMacro;
+      var parts = [];
+      arr(mRep.indices).forEach(function (ix) {
+        if (/10년/.test(ix.name)) parts.push('미 10년물 ' + ix.close);
+        if (/VIX/i.test(ix.name)) parts.push('VIX ' + ix.close);
+      });
+      if (parts.length) macroText = '최근 시황(' + mRep.date + '): ' + parts.join(' · ');
+
+      if (ai.sectorTag) {
+        var tagUp = String(ai.sectorTag).toUpperCase();
+        var secMatch = arr(mRep.sectors).find(function (s) {
+          return String(s.ticker || '').toUpperCase().indexOf(tagUp) !== -1;
+        });
+        if (secMatch) {
+          var sCls = (secMatch.changePct || 0) >= 0 ? 'risk' : 'info';
+          sectorBadgeHtml = '<span class="pill ' + sCls + '">연관섹터 ' + esc(tagUp) + ' ' + esc(fmtSignedPct(secMatch.changePct, 2)) + '</span>';
+        } else {
+          sectorBadgeHtml = '<span class="pill muted-p">연관섹터 ' + esc(tagUp) + '</span>';
+        }
+      }
+    }
+
+    var levelPill = rep.analysisLevel === 2
+      ? '<span class="pill ok">🔍 Level 2 · 주석 정밀 감사 완료</span>'
+      : '<span class="pill info">⚡ Level 1 · API 실시간 분석</span>';
+
+    var h = '<div class="co-head">'
+      + '<div><div class="co-title-row">'
+      + '<span class="co-mkt ' + (meta.market === 'KR' ? 'kr' : 'us') + '">' + (meta.market === 'KR' ? '🇰🇷 KR' : '🇺🇸 US') + '</span>'
+      + '<h1>' + esc(meta.name || meta.code) + '</h1>'
+      + '<span class="muted" style="font-size:15px;font-weight:600">' + esc(meta.code) + '</span>'
+      + levelPill + sectorBadgeHtml
+      + '</div>'
+      + '<div class="co-meta-row">'
+      + '<span>기준: ' + esc(meta.basis || '-') + ' (' + esc(last.period || '-') + '년 결산)</span>'
+      + '<span>· 단위: ' + esc(meta.unitLabel || '-') + '</span>'
+      + '<span>· 업데이트: ' + esc(meta.updatedAt || '-') + '</span>'
+      + '<button type="button" class="btn" style="height:24px;font-size:12px;padding:0 8px" id="btnRefreshLive">🔄 최신 공시 재분석</button>'
+      + '</div></div>'
+      + '<div class="co-price-box">'
+      + '<div class="co-price">' + esc(fmtPrice(state.sim.price, cur)) + '</div>'
+      + '<div class="co-mcap">시가총액 ' + (mcapUnit > 0 ? esc(fmtUnit(mcapUnit, meta)) : '-') + '</div>'
+      + '</div></div>';
+
+    // Tier 1: Headline + Verdict
+    h += '<div class="headline-card">'
+      + '<div class="headline-main">' + esc(ai.headline || '기업 핵심 요약') + '</div>'
+      + '<ul class="verdict-list">' + arr(ai.verdict).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'
+      + '</div>';
+
+    // Tier 1: 5 Core KPI Cards
+    var liqPill = curRatio == null ? '' : (curRatio >= 150 ? '<span class="pill ok">안정</span>' : (curRatio >= 100 ? '<span class="pill warn">보통</span>' : '<span class="pill risk">주의</span>'));
+    h += '<div class="kpi-grid">'
+      + '<div class="kpi-card"><div class="kpi-top"><span class="kpi-label">최근 매출 / 영업이익</span>' + (revYoY != null ? '<span class="pill ' + (revYoY >= 0 ? 'ok' : 'risk') + '">YoY ' + esc(fmtSignedPct(revYoY, 1)) + '</span>' : '') + '</div>'
+      + '<div class="kpi-val">' + esc(fmtUnit(last.revenue, meta)) + '</div>'
+      + '<div class="kpi-sub">영업이익 ' + esc(fmtUnit(last.operatingIncome, meta)) + (opm != null ? (' (OPM ' + opm.toFixed(1) + '%)') : '') + '</div></div>'
+
+      + '<div class="kpi-card"><div class="kpi-top"><span class="kpi-label">현금 / 순차입금</span><span class="pill ' + ((last.netDebt || 0) <= 0 ? 'ok' : 'muted-p') + '">' + ((last.netDebt || 0) <= 0 ? '순현금' : '순차입') + '</span></div>'
+      + '<div class="kpi-val">' + esc(fmtUnit(last.cash, meta)) + '</div>'
+      + '<div class="kpi-sub">순차입금 ' + esc(fmtUnit(last.netDebt, meta)) + '</div></div>'
+
+      + '<div class="kpi-card"><div class="kpi-top"><span class="kpi-label">유동비율 / 부채비율</span>' + liqPill + '</div>'
+      + '<div class="kpi-val">' + (curRatio != null ? curRatio.toFixed(0) + '%' : '-') + '</div>'
+      + '<div class="kpi-sub">부채비율 ' + (debtRatio != null ? debtRatio.toFixed(0) + '%' : '-') + '</div></div>'
+
+      + '<div class="kpi-card"><div class="kpi-top"><span class="kpi-label">영업현금흐름 / FCF</span></div>'
+      + '<div class="kpi-val">' + esc(fmtUnit(last.ocf, meta)) + '</div>'
+      + '<div class="kpi-sub">FCF ' + esc(fmtUnit(last.fcf, meta)) + '</div></div>'
+
+      + '<div class="kpi-card accent"><div class="kpi-top"><span class="kpi-label">시뮬레이터 적정주가</span><span class="pill info">실시간</span></div>'
+      + '<div class="kpi-val" id="kpiTargetVal">-</div>'
+      + '<div class="kpi-sub" id="kpiTargetSub">-</div></div>'
+      + '</div>';
+
+    // Tier 1: 6-Point Risk Scanner Mini Strip
+    var scanner = arr(ai.riskScanner);
+    if (scanner.length) {
+      h += '<div class="risk-strip"><span class="risk-strip-label">6대 리스크 신호등</span>'
+        + scanner.map(function (x) {
+            var st = str(x.status).toUpperCase();
+            var cls = st === 'OK' ? 'ok' : (st === 'RISK' ? 'risk' : 'warn');
+            var icon = st === 'OK' ? '✅' : (st === 'RISK' ? '🚨' : '⚠️');
+            var shortName = str(x.item).replace(/^\d+\.\s*/, '');
+            return '<button type="button" class="risk-chip ' + cls + '" data-jump-risk="1">' + icon + ' ' + esc(shortName) + '</button>';
+          }).join('')
+        + '</div>';
+    }
+
+    // Tier 2: Dual-Mode Valuation Simulator
+    h += '<section class="sim-card">'
+      + '<div class="sim-head"><div class="sim-title-wrap"><h2>밸류에이션 시뮬레이터</h2>'
+      + (macroText ? '<div class="macro-bar">' + esc(macroText) + '</div>' : '')
+      + '</div>'
+      + '<div class="seg-group" role="tablist">'
+      + '<button type="button" class="seg-btn' + (state.simMode === 'GROWTH' ? ' active' : '') + '" data-sim-mode="GROWTH">🚀 성장·멀티플 (PER/DCF)</button>'
+      + '<button type="button" class="seg-btn' + (state.simMode === 'CONSERVATIVE' ? ' active' : '') + '" data-sim-mode="CONSERVATIVE">🛡️ 보수적·감사 (NAV/NEV 3:2)</button>'
+      + '</div></div>'
+      + '<div class="sim-body"><div class="sim-controls">';
+
+    if (state.simMode === 'GROWTH') {
+      h += '<div class="preset-row"><span class="muted">AI 시나리오 프리셋</span><div class="preset-btns">'
+        + '<button type="button" class="pbtn' + (state.preset === 'bear' ? ' active' : '') + '" data-preset="bear">🐻 Bear 보수</button>'
+        + '<button type="button" class="pbtn' + (state.preset === 'base' ? ' active' : '') + '" data-preset="base">⚖️ Base 기본</button>'
+        + '<button type="button" class="pbtn' + (state.preset === 'bull' ? ' active' : '') + '" data-preset="bull">🐂 Bull 낙관</button>'
+        + '</div></div>'
+        + '<div class="slider-list">'
+        + sliderRow('revGrowth', '예상 매출 성장률 (1Y)', state.sim.revGrowth, -30, 80, 1, '%')
+        + sliderRow('opMargin', '예상 영업이익률 (OPM)', state.sim.opMargin, -10, 70, 0.5, '%')
+        + sliderRow('targetPer', '목표 PER 멀티플', state.sim.targetPer, 3, 60, 0.5, '배')
+        + sliderRow('discountRate', 'DCF 할인율 (WACC)', state.sim.discountRate, 5, 20, 0.5, '%')
+        + sliderRow('netConv', '순이익 전환율 (순이익 ÷ 영업이익)', state.sim.netConv, 40, 110, 1, '%')
+        + '</div>';
+    } else {
+      h += '<div class="preset-row"><span class="muted">상증세법 · SKILL 2 보수적 가치평가 모델</span></div>'
+        + '<div class="slider-list">'
+        + sliderRow('navHaircut', '보수적 순자산 할인율 (무형자산·부실채권 차감)', state.sim.navHaircut, 0, 50, 1, '%')
+        + sliderRow('nevCapRate', '순손익가치(NEV) 환원율 (기본 10%)', state.sim.nevCapRate, 5, 20, 0.5, '%')
+        + '</div>'
+        + '<div class="callout" style="margin-top:12px">산식: <b>3:2 기준가치 = (NEV × 3 + 보수적 NAV × 2) ÷ 5</b><br>순손익가치(NEV)는 직전 2개년 가중평균 순이익(당기 3 : 전기 2)을 환원율로 나누어 산출합니다.</div>';
+    }
+
+    h += '<div class="sim-extras">'
+      + '<label>기준 주가 (' + esc(cur) + '): <input type="number" step="any" class="inline-input" id="inpSimPrice" value="' + esc(state.sim.price) + '"></label>';
+    if (meta.treasuryShares > 0) {
+      h += '<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer"><input type="checkbox" id="chkTreasury"' + (state.sim.excludeTreasury ? ' checked' : '') + '> 자사주 제외 유통주식수 기준</label>';
+    }
+    h += '</div></div>'
+      + '<div class="sim-result" id="simResultPanel"></div>'
+      + '</div></section>';
+
+    // Tier 3: 4-Tab Collapsible Details
+    h += '<div class="tabs" id="detailTabs" role="tablist">'
+      + '<button type="button" class="tab' + (state.activeTab === 'bs' ? ' active' : '') + '" data-tab="bs">① 재무추이 · B/S</button>'
+      + '<button type="button" class="tab' + (state.activeTab === 'swot' ? ' active' : '') + '" data-tab="swot">② SWOT · 수익성</button>'
+      + '<button type="button" class="tab' + (state.activeTab === 'cf' ? ' active' : '') + '" data-tab="cf">③ 현금흐름 · FCF</button>'
+      + '<button type="button" class="tab' + (state.activeTab === 'risk' ? ' active' : '') + '" data-tab="risk">④ 6대 리스크 스캐너</button>'
+      + '</div>'
+      + '<div class="detail-panel" id="detailPanel">' + renderDetailTab(rep) + '</div>';
+
+    byId('app').innerHTML = h;
+    bindReportEvents();
+    updateSimulatorOutputs();
+  }
+
+  function sliderRow(key, label, val, min, max, step, unit) {
+    return '<div class="slider-row">'
+      + '<div class="slider-top"><span>' + esc(label) + '</span><strong id="lbl_' + key + '">' + esc(val) + esc(unit) + '</strong></div>'
+      + '<input type="range" data-sim-key="' + key + '" data-sim-unit="' + esc(unit) + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + esc(val) + '">'
+      + '</div>';
+  }
+
+  function bindReportEvents() {
+    var ranges = document.querySelectorAll('input[data-sim-key]');
+    for (var i = 0; i < ranges.length; i++) {
+      ranges[i].addEventListener('input', function (e) {
+        var key = e.target.getAttribute('data-sim-key');
+        var unit = e.target.getAttribute('data-sim-unit');
+        var val = parseFloat(e.target.value);
+        state.sim[key] = val;
+        state.preset = 'custom';
+        var lbl = byId('lbl_' + key);
+        if (lbl) lbl.textContent = val + unit;
+        updateSimulatorOutputs();
+      });
+    }
+
+    var inpPrice = byId('inpSimPrice');
+    if (inpPrice) {
+      inpPrice.addEventListener('input', function (e) {
+        state.sim.price = parseFloat(e.target.value) || 0;
+        updateSimulatorOutputs();
+      });
+    }
+
+    var chkTr = byId('chkTreasury');
+    if (chkTr) {
+      chkTr.addEventListener('change', function (e) {
+        state.sim.excludeTreasury = e.target.checked;
+        updateSimulatorOutputs();
+      });
+    }
+
+    var btnRef = byId('btnRefreshLive');
+    if (btnRef && state.report && state.report.meta) {
+      btnRef.addEventListener('click', function () {
+        var m = state.report.meta;
+        triggerLiveAnalysis({ m: m.market, c: m.code, d: m.extId, n: m.name });
+      });
+    }
+  }
+
+  /* =========================================================================
+   * 4. 데이터 로딩 (캐시 우선 -> 미등록 시 실시간 Apps Script 호출)
+   * ========================================================================= */
+  function loadCompany(target) {
+    state.target = target;
+    var id = target.m + '_' + target.c;
+    renderLoading(target.n + ' (' + target.c + ') 불러오는 중...', 'GitHub 저장소 캐시를 확인하고 있습니다.');
+
+    var finishWithReport = function (rep) {
+      state.report = rep;
+      saveRecent(rep.meta);
+      initSimFromReport(rep);
+      document.title = (rep.meta.name || rep.meta.code) + ' · 기업분석';
+      renderReportView();
+    };
+
+    // 1) GitHub Pages 정적 JSON 캐시 우선 조회
+    window.fetch('./data/companies/' + encodeURIComponent(id) + '.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (rep) {
+        setLS(KEY_CACHE_PREFIX + id, rep);
+        finishWithReport(rep);
+      })
+      .catch(function () {
+        // 2) 방금 생성해 GitHub Pages 빌드 대기 중인 경우 로컬 캐시 확인
+        var localCached = getLS(KEY_CACHE_PREFIX + id, null);
+        if (localCached && localCached.meta && localCached.financials) {
+          finishWithReport(localCached);
+          return;
+        }
+        renderNotCached(target, '');
+      });
+  }
+
+  function triggerLiveAnalysis(target) {
+    var webAppUrl = getWebAppUrl();
+    var pin = getAccessPin();
+    if (!webAppUrl || !pin) {
+      state.pendingAction = function () { triggerLiveAnalysis(target); };
+      openSettingsModal();
+      toast('최초 1회 Apps Script 웹 앱 URL과 ACCESS_PIN을 입력해 주세요.');
+      return;
+    }
+
+    if (!target.d) {
+      var mapped = state.tickerByKey[target.m + ':' + target.c];
+      if (mapped && mapped.d) target.d = mapped.d;
+    }
+    if (!target.d) {
+      renderNotCached(target, '고유번호(corp_code/CIK)를 찾을 수 없습니다. 상단 검색창에서 종목을 다시 선택해 주세요.');
+      return;
+    }
+
+    renderLoading(
+      target.n + ' (' + target.c + ') 실시간 분석 중...',
+      (target.m === 'KR' ? 'OpenDART' : '미국 SEC EDGAR') + ' 재무제표 수집 → Gemini 분석 → GitHub 자동 저장 중 (약 10~25초 소요)'
+    );
+
+    var qs = '?pin=' + encodeURIComponent(pin)
+      + '&market=' + encodeURIComponent(target.m)
+      + '&code=' + encodeURIComponent(target.c)
+      + '&extId=' + encodeURIComponent(target.d)
+      + '&name=' + encodeURIComponent(target.n || target.c);
+
+    // CORS 프리플라이트를 피하기 위해 커스텀 헤더 없이 단순 GET 호출
+    window.fetch(webAppUrl + qs, { method: 'GET', redirect: 'follow' })
+      .then(function (res) { return res.text(); })
+      .then(function (txt) {
+        var json;
+        try { json = JSON.parse(txt); } catch (e) {
+          throw new Error('웹 앱 응답이 JSON이 아닙니다. 배포 권한이 "모든 사용자"인지 확인해 주세요.');
+        }
+        if (!json.ok || !json.data) {
+          throw new Error(json.error || '분석 중 오류가 발생했습니다.');
+        }
+        var rep = json.data;
+        setLS(KEY_CACHE_PREFIX + rep.id, rep);
+        state.report = rep;
+        saveRecent(rep.meta);
+        initSimFromReport(rep);
+        document.title = (rep.meta.name || rep.meta.code) + ' · 기업분석';
+        renderReportView();
+        toast('실시간 분석 완료! GitHub 저장소에도 자동 저장되었습니다.');
+      })
+      .catch(function (err) {
+        renderNotCached(target, '실시간 분석 실패: ' + (err.message || String(err)));
+      });
+  }
+
+  /* =========================================================================
+   * 5. 설정 모달 & 이벤트 바인딩
+   * ========================================================================= */
+  function openSettingsModal() {
+    byId('inpWebApp').value = getWebAppUrl();
+    byId('inpPin').value = getAccessPin();
+    byId('settingsModal').classList.add('open');
+  }
+
+  function closeSettingsModal() {
+    byId('settingsModal').classList.remove('open');
+  }
+
+  function updateSettingsBtnLabel() {
+    var ok = !!(getWebAppUrl() && getAccessPin());
+    byId('btnSettings').textContent = ok ? '⚙️ API 연동됨' : '⚙️ API 설정';
+  }
+
+  byId('btnSettings').addEventListener('click', openSettingsModal);
+  byId('btnCloseModal').addEventListener('click', closeSettingsModal);
+  byId('btnSaveSettings').addEventListener('click', function () {
+    var u = byId('inpWebApp').value.trim();
+    var p = byId('inpPin').value.trim();
+    if (!u || !p) {
+      toast('웹 앱 URL과 ACCESS_PIN을 모두 입력해 주세요.');
+      return;
+    }
+    setLS(KEY_URL, u);
+    setLS(KEY_PIN, p);
+    updateSettingsBtnLabel();
+    closeSettingsModal();
+    toast('API 설정이 브라우저에 저장되었습니다.');
+    if (typeof state.pendingAction === 'function') {
+      var fn = state.pendingAction;
+      state.pendingAction = null;
+      fn();
+    } else if (!state.report && !state.target) {
+      renderLanding();
+    }
+  });
+
+  // Level 2 정밀 JSON 로컬 미리보기
+  byId('level2Input').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      try {
+        var rep = JSON.parse(fr.result);
+        if (!rep.meta || !rep.financials) throw new Error('표준 기업분석 JSON 형식이 아닙니다.');
+        state.report = rep;
+        initSimFromReport(rep);
+        renderReportView();
+        toast((rep.meta.name || '') + ' 정밀 JSON을 불러왔습니다.');
+      } catch (err) {
+        toast('JSON 읽기 실패: ' + err.message);
+      }
+    };
+    fr.readAsText(f, 'utf-8');
+  });
+
+  // 검색창 이벤트
+  var coInput = byId('coSearchInput');
+  var coDrop = byId('coSearchDrop');
+  coInput.addEventListener('input', function (e) { renderDrop(e.target.value); });
+  coInput.addEventListener('focus', function (e) { if (str(e.target.value).trim()) renderDrop(e.target.value); });
+  coInput.addEventListener('keydown', function (e) {
+    if (!state.dropItems.length) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      state.dropIndex = (state.dropIndex + 1) % state.dropItems.length;
+      renderDrop(coInput.value);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      state.dropIndex = (state.dropIndex - 1 + state.dropItems.length) % state.dropItems.length;
+      renderDrop(coInput.value);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      var chosen = state.dropItems[state.dropIndex >= 0 ? state.dropIndex : 0];
+      if (chosen) window.location.href = companyHref(chosen);
+    } else if (e.key === 'Escape') {
+      coDrop.classList.remove('open');
+    }
+  });
+  coDrop.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('[data-co-idx]') : null;
+    if (!btn) return;
+    var idx = parseInt(btn.getAttribute('data-co-idx'), 10);
+    if (state.dropItems[idx]) window.location.href = companyHref(state.dropItems[idx]);
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!byId('coSearchWrap').contains(e.target)) coDrop.classList.remove('open');
+    var t = e.target && e.target.closest ? e.target.closest('[data-sim-mode],[data-preset],[data-tab],[data-jump-risk],[data-open-settings]') : null;
+    if (!t) return;
+
+    if (t.hasAttribute('data-open-settings')) {
+      openSettingsModal();
+      return;
+    }
+    if (t.hasAttribute('data-sim-mode')) {
+      state.simMode = t.getAttribute('data-sim-mode');
+      renderReportView();
+      return;
+    }
+    if (t.hasAttribute('data-preset') && state.report) {
+      var pKey = t.getAttribute('data-preset');
+      var sc = state.report.aiAnalysis && state.report.aiAnalysis.scenarios && state.report.aiAnalysis.scenarios[pKey];
+      if (sc) {
+        state.preset = pKey;
+        state.sim.revGrowth = Math.round((sc.revGrowth || 0) * 1000) / 10;
+        state.sim.opMargin = Math.round((sc.opMargin || 0) * 1000) / 10;
+        state.sim.targetPer = sc.targetPer || 15;
+        state.sim.discountRate = Math.round((sc.discountRate || 0.1) * 1000) / 10;
+        renderReportView();
+      }
+      return;
+    }
+    if (t.hasAttribute('data-tab')) {
+      state.activeTab = t.getAttribute('data-tab');
+      renderReportView();
+      return;
+    }
+    if (t.hasAttribute('data-jump-risk')) {
+      state.activeTab = 'risk';
+      renderReportView();
+      var tabsEl = byId('detailTabs');
+      if (tabsEl) tabsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  /* =========================================================================
+   * 6. 초기화 (URL 파라미터 파싱 + ticker_map + 최신 시황 로드)
+   * ========================================================================= */
+  updateSettingsBtnLabel();
+
+  function parseQueryTarget() {
+    var sp = new URLSearchParams(window.location.search);
+    var id = sp.get('id');
+    var m = sp.get('market');
+    var c = sp.get('code');
+    var d = sp.get('extId') || '';
+    var n = sp.get('name') || '';
+
+    if (id && id.indexOf('_') !== -1) {
+      var parts = id.split('_');
+      m = parts[0].toUpperCase();
+      c = parts.slice(1).join('_').toUpperCase();
+    }
+    if (!m || !c) return null;
+    m = m.toUpperCase();
+    c = c.toUpperCase();
+    var mapped = state.tickerByKey[m + ':' + c];
+    return {
+      m: m,
+      c: c,
+      d: d || (mapped ? mapped.d : ''),
+      n: n || (mapped ? mapped.n : c)
+    };
+  }
+
+  var initialTarget = parseQueryTarget();
+  if (initialTarget) {
+    loadCompany(initialTarget);
+  } else {
+    renderLanding();
+  }
+
+  // ticker_map 비동기 로드
+  window.fetch('./data/ticker_map.json')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.items)) return;
+      state.tickerList = data.items;
+      state.tickerByKey = {};
+      for (var i = 0; i < data.items.length; i++) {
+        var it = data.items[i];
+        state.tickerByKey[it.m + ':' + String(it.c).toUpperCase()] = it;
+      }
+      state.tickerLoaded = true;
+      if (state.target && !state.target.d) {
+        var mapped = state.tickerByKey[state.target.m + ':' + state.target.c];
+        if (mapped) {
+          state.target.d = mapped.d;
+          if (state.target.n === state.target.c) state.target.n = mapped.n;
+        }
+      }
+    })
+    .catch(function () {});
+
+  // 최신 시황 리포트의 매크로/섹터 데이터 연동
+  window.fetch('./data/reports.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      var list = Array.isArray(data) ? data : (data && Array.isArray(data.reports) ? data.reports : []);
+      if (!list.length) return;
+      list.sort(function (a, b) { return str(b.date).localeCompare(str(a.date)); });
+      state.latestMacro = list[0];
+      if (state.report) renderReportView();
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
