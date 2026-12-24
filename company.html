@@ -111,7 +111,15 @@ button, input, select { font: inherit; color: inherit; }
 .pill.warn { background: var(--mid-bg); color: var(--mid-fg); }
 .pill.risk { background: var(--hi-bg); color: var(--hi-fg); }
 .pill.info { background: var(--primary-weak); color: var(--primary); }
+.pill.ttm { background: #ede9fe; color: #5b21b6; }
 .pill.muted-p { background: var(--lo-bg); color: var(--lo-fg); }
+th.ttm-col { color: #5b21b6; background: #f5f3ff; }
+.sim-basis { margin-bottom: 10px; padding: 7px 10px; border-radius: 6px; background: var(--panel); border: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+.sim-basis strong { color: var(--fg); }
+@media (prefers-color-scheme: dark) {
+  .pill.ttm { background: #2e1d54; color: #c4b5fd; }
+  th.ttm-col { color: #c4b5fd; background: #1e1633; }
+}
 
 /* Landing / Empty / Loading States */
 .hero-box { max-width: 720px; margin: 28px auto; padding: 26px 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--panel); text-align: center; }
@@ -302,7 +310,7 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
   'use strict';
 
   /* [선택 사항] 모든 기기에서 기본값으로 쓰려면 아래에 Apps Script 웹 앱 URL을 직접 넣어도 됩니다. */
-  var DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz_2UvK4r10mdUA1MiWQNkyhWNgLR7uAlJhA6iBaCSO2UWpbvWJ1MsMnPJTg1cVtgjh/exec';
+  var DEFAULT_WEB_APP_URL = '';
 
   var KEY_URL = 'marketHub.v1.webAppUrl';
   var KEY_PIN = 'marketHub.v1.accessPin';
@@ -390,6 +398,17 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 5000);
+  }
+
+  function isTtmRow(f) {
+    return !!(f && (f.isTTM || str(f.period).toUpperCase().indexOf('TTM') !== -1));
+  }
+  function fmtPeriodLabel(f) {
+    if (!f) return '-';
+    return isTtmRow(f) ? str(f.period) : (str(f.period) + '년');
+  }
+  function getAnnualFins(fins) {
+    return arr(fins).filter(function (f) { return !isTtmRow(f); });
   }
 
   function fmtPrice(val, currency) {
@@ -601,18 +620,25 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     var bullPrice = calcScenarioPrice(aiSc.bull);
 
     // 2) 보수적·감사 모드 (SKILL 2 Step 5: NAV / NEV / 3:2 가중평균)
+    // NAV: 최신 재무상태표(분기·반기 포함) 자본총계 기준
     var eqUnit = Number(last.totalEquity || 0);
     var bookNavPrice = shares > 0 ? Math.max(0, eqUnit * mult / shares) : 0;
     var realNavUnit = eqUnit * (1 - state.sim.navHaircut / 100);
     var realNavPrice = shares > 0 ? Math.max(0, realNavUnit * mult / shares) : 0;
 
-    // 직전 2개년 3:2 가중평균 순이익 / 환원율
-    var niCur = Number(last.netIncome || 0);
-    var niPrev = prev ? Number(prev.netIncome || 0) : niCur;
+    // NEV (보수적 1안): 감사 확정된 직전 연간 2개년 3:2 가중평균 순이익만 사용 (미감사 TTM 제외)
+    var annualFins = getAnnualFins(fins);
+    var annLast = annualFins.length ? annualFins[annualFins.length - 1] : last;
+    var annPrev = annualFins.length >= 2 ? annualFins[annualFins.length - 2] : annLast;
+    var niCur = Number((annLast && annLast.netIncome) || 0);
+    var niPrev = Number((annPrev && annPrev.netIncome) || niCur);
     var wAvgNi = (niCur * 3 + niPrev * 2) / 5;
     var capRate = Math.max(0.04, state.sim.nevCapRate / 100);
     var nevUnit = wAvgNi > 0 ? (wAvgNi / capRate) : 0;
     var nevPrice = shares > 0 ? (nevUnit * mult / shares) : 0;
+    var nevYearsText = (annPrev && annLast && annPrev.period !== annLast.period)
+      ? (fmtPeriodLabel(annPrev) + '·' + fmtPeriodLabel(annLast))
+      : fmtPeriodLabel(annLast);
 
     // 3:2 기준가치 = (NEV * 3 + 보수적 NAV * 2) / 5
     var std32Price = (nevPrice * 3 + realNavPrice * 2) / 5;
@@ -641,7 +667,8 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
       activeTarget: activeTarget,
       upsidePct: upsidePct,
       fwdPer: fwdPer,
-      curPbr: curPbr
+      curPbr: curPbr,
+      nevYearsText: nevYearsText
     };
   }
 
@@ -724,12 +751,13 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
       bars += '<rect x="' + (cx + 3).toFixed(1) + '" y="' + (yZero - opH).toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + opH.toFixed(1) + '" rx="3" fill="' + opColor + '" opacity="0.9"></rect>';
       bars += '<text x="' + (cx - barW / 2 - 3).toFixed(1) + '" y="' + (yZero - revH - 5).toFixed(1) + '" text-anchor="middle" fill="var(--fg)" font-size="10.5" font-weight="600">' + esc(fmtUnit(f.revenue, meta)) + '</text>';
       bars += '<text x="' + (cx + barW / 2 + 3).toFixed(1) + '" y="' + (yZero - opH - 5).toFixed(1) + '" text-anchor="middle" fill="' + opColor + '" font-size="10.5" font-weight="600">' + esc(fmtUnit(f.operatingIncome, meta)) + '</text>';
-      bars += '<text x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="600">' + esc(f.period) + '년</text>';
+      var pColor = isTtmRow(f) ? 'var(--primary)' : 'var(--muted)';
+      bars += '<text x="' + cx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="' + pColor + '" font-size="11.5" font-weight="' + (isTtmRow(f) ? '800' : '600') + '">' + esc(fmtPeriodLabel(f)) + '</text>';
     });
 
     return '<div class="chart-box">'
       + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">'
-      + '<strong style="font-size:13.5px">연도별 매출액 · 영업이익 추이</strong>'
+      + '<strong style="font-size:13.5px">기간별 매출액 · 영업이익 추이</strong>'
       + '<span class="muted"><span style="color:var(--primary)">■</span> 매출액 &nbsp; <span style="color:var(--ok-fg)">■</span> 영업이익 (단위: ' + esc(meta.unitLabel || '') + ')</span></div>'
       + '<svg viewBox="0 0 ' + W + ' ' + H + '">'
       + '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yZero + '" y2="' + yZero + '" stroke="var(--border-strong)"></line>'
@@ -747,7 +775,7 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
       var h = renderSvgRevenueChart(fins, meta);
       h += '<div class="table-wrap"><table><thead><tr>'
         + '<th>항목 (' + esc(meta.unitLabel || '') + ')</th>'
-        + fins.map(function (f) { return '<th class="num">' + esc(f.period) + '년</th>'; }).join('')
+        + fins.map(function (f) { return '<th class="num' + (isTtmRow(f) ? ' ttm-col' : '') + '">' + esc(fmtPeriodLabel(f)) + '</th>'; }).join('')
         + '</tr></thead><tbody>';
       var rows = [
         ['매출액', 'revenue', false],
@@ -805,7 +833,7 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
         + '</div>';
 
       h2 += '<h4 style="margin:14px 0 8px">수익성 · 자본효율 추이</h4><div class="table-wrap"><table><thead><tr><th>지표</th>'
-        + fins.map(function (f) { return '<th class="num">' + esc(f.period) + '년</th>'; }).join('')
+        + fins.map(function (f) { return '<th class="num' + (isTtmRow(f) ? ' ttm-col' : '') + '">' + esc(fmtPeriodLabel(f)) + '</th>'; }).join('')
         + '</tr></thead><tbody>'
         + '<tr><td><strong>영업이익률 (OPM)</strong></td>' + fins.map(function (f) {
             return '<td class="num">' + (f.revenue > 0 ? ((f.operatingIncome / f.revenue) * 100).toFixed(1) + '%' : '-') + '</td>';
@@ -830,7 +858,7 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
 
     if (tab === 'cf') {
       var h3 = '<div class="table-wrap"><table><thead><tr><th>현금흐름 항목 (' + esc(meta.unitLabel || '') + ')</th>'
-        + fins.map(function (f) { return '<th class="num">' + esc(f.period) + '년</th>'; }).join('')
+        + fins.map(function (f) { return '<th class="num' + (isTtmRow(f) ? ' ttm-col' : '') + '">' + esc(fmtPeriodLabel(f)) + '</th>'; }).join('')
         + '</tr></thead><tbody>'
         + '<tr><td>당기순이익 (NI)</td>' + fins.map(function (f) { return '<td class="num">' + Number(f.netIncome || 0).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '</td>'; }).join('') + '</tr>'
         + '<tr><td><strong>영업활동현금흐름 (OCF)</strong></td>' + fins.map(function (f) { return '<td class="num"><strong>' + Number(f.ocf || 0).toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '</strong></td>'; }).join('') + '</tr>'
@@ -968,7 +996,19 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     var ai = rep.aiAnalysis || {};
     var cur = meta.currency || 'KRW';
 
-    var revYoY = (prev && prev.revenue > 0) ? ((last.revenue - prev.revenue) / prev.revenue) * 100 : null;
+    var hasTTM = isTtmRow(last);
+    var annualFins = getAnnualFins(fins);
+    var latestAnnual = annualFins.length ? annualFins[annualFins.length - 1] : null;
+    var prevAnnual = annualFins.length >= 2 ? annualFins[annualFins.length - 2] : null;
+    var revComparePct = null;
+    var revCompareLabel = '';
+    if (hasTTM && latestAnnual && latestAnnual.revenue > 0) {
+      revComparePct = ((last.revenue - latestAnnual.revenue) / latestAnnual.revenue) * 100;
+      revCompareLabel = 'vs ' + latestAnnual.period + '년 ' + fmtSignedPct(revComparePct, 1);
+    } else if (!hasTTM && prev && prev.revenue > 0) {
+      revComparePct = ((last.revenue - prev.revenue) / prev.revenue) * 100;
+      revCompareLabel = 'YoY ' + fmtSignedPct(revComparePct, 1);
+    }
     var opm = last.revenue > 0 ? (last.operatingIncome / last.revenue) * 100 : null;
     var curRatio = last.currentLiabilities > 0 ? (last.currentAssets / last.currentLiabilities) * 100 : null;
     var debtRatio = last.totalEquity > 0 ? (last.totalLiabilities / last.totalEquity) * 100 : null;
@@ -1003,16 +1043,23 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     var levelPill = rep.analysisLevel === 2
       ? '<span class="pill ok">🔍 Level 2 · 주석 정밀 감사 완료</span>'
       : '<span class="pill info">⚡ Level 1 · API 실시간 분석</span>';
+    var periodPill = hasTTM
+      ? '<span class="pill ttm">⏱️ ' + esc(last.period) + '</span>'
+      : '<span class="pill muted-p">📅 연간결산 (' + esc(fmtPeriodLabel(last)) + ')</span>';
+    var asOfStr = str(last.asOfDate || meta.asOfDate || '').trim();
+    var basisSummary = hasTTM
+      ? (esc(last.period) + (asOfStr ? (' · ' + esc(asOfStr) + ' 기준') : ' 기준'))
+      : (esc(fmtPeriodLabel(last)) + ' 결산');
 
     var h = '<div class="co-head">'
       + '<div><div class="co-title-row">'
       + '<span class="co-mkt ' + (meta.market === 'KR' ? 'kr' : 'us') + '">' + (meta.market === 'KR' ? '🇰🇷 KR' : '🇺🇸 US') + '</span>'
       + '<h1>' + esc(meta.name || meta.code) + '</h1>'
       + '<span class="muted" style="font-size:15px;font-weight:600">' + esc(meta.code) + '</span>'
-      + levelPill + sectorBadgeHtml
+      + levelPill + periodPill + sectorBadgeHtml
       + '</div>'
       + '<div class="co-meta-row">'
-      + '<span>기준: ' + esc(meta.basis || '-') + ' (' + esc(last.period || '-') + '년 결산)</span>'
+      + '<span>기준: ' + esc(meta.basis || '-') + ' (' + basisSummary + ')</span>'
       + '<span>· 단위: ' + esc(meta.unitLabel || '-') + '</span>'
       + '<span>· 업데이트: ' + esc(meta.updatedAt || '-') + '</span>'
       + '<button type="button" class="btn" style="height:24px;font-size:12px;padding:0 8px" id="btnRefreshLive">🔄 최신 공시 재분석</button>'
@@ -1031,7 +1078,7 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     // Tier 1: 5 Core KPI Cards
     var liqPill = curRatio == null ? '' : (curRatio >= 150 ? '<span class="pill ok">안정</span>' : (curRatio >= 100 ? '<span class="pill warn">보통</span>' : '<span class="pill risk">주의</span>'));
     h += '<div class="kpi-grid">'
-      + '<div class="kpi-card"><div class="kpi-top"><span class="kpi-label">최근 매출 / 영업이익</span>' + (revYoY != null ? '<span class="pill ' + (revYoY >= 0 ? 'ok' : 'risk') + '">YoY ' + esc(fmtSignedPct(revYoY, 1)) + '</span>' : '') + '</div>'
+      + '<div class="kpi-card"><div class="kpi-top"><span class="kpi-label">' + (hasTTM ? '최근 12개월 매출 (TTM)' : '최근 매출 / 영업이익') + '</span>' + (revComparePct != null ? '<span class="pill ' + (revComparePct >= 0 ? 'ok' : 'risk') + '">' + esc(revCompareLabel) + '</span>' : '') + '</div>'
       + '<div class="kpi-val">' + esc(fmtUnit(last.revenue, meta)) + '</div>'
       + '<div class="kpi-sub">영업이익 ' + esc(fmtUnit(last.operatingIncome, meta)) + (opm != null ? (' (OPM ' + opm.toFixed(1) + '%)') : '') + '</div></div>'
 
@@ -1078,7 +1125,11 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
       + '<div class="sim-body"><div class="sim-controls">';
 
     if (state.simMode === 'GROWTH') {
-      h += '<div class="preset-row"><span class="muted">AI 시나리오 프리셋</span><div class="preset-btns">'
+      var growthBasisMsg = hasTTM
+        ? ('산출 기준: <strong>' + esc(last.period) + '</strong> 매출 ' + esc(fmtUnit(last.revenue, meta)) + ' → 향후 12개월 선행(Fwd 1Y) 추정')
+        : ('산출 기준: <strong>' + esc(fmtPeriodLabel(last)) + ' 결산</strong> 매출 ' + esc(fmtUnit(last.revenue, meta)) + ' 기준 추정');
+      h += '<div class="sim-basis">' + growthBasisMsg + '</div>'
+        + '<div class="preset-row"><span class="muted">AI 시나리오 프리셋</span><div class="preset-btns">'
         + '<button type="button" class="pbtn' + (state.preset === 'bear' ? ' active' : '') + '" data-preset="bear">🐻 Bear 보수</button>'
         + '<button type="button" class="pbtn' + (state.preset === 'base' ? ' active' : '') + '" data-preset="base">⚖️ Base 기본</button>'
         + '<button type="button" class="pbtn' + (state.preset === 'bull' ? ' active' : '') + '" data-preset="bull">🐂 Bull 낙관</button>'
@@ -1091,12 +1142,16 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
         + sliderRow('netConv', '순이익 전환율 (순이익 ÷ 영업이익)', state.sim.netConv, 40, 110, 1, '%')
         + '</div>';
     } else {
-      h += '<div class="preset-row"><span class="muted">상증세법 · SKILL 2 보수적 가치평가 모델</span></div>'
+      var nevPeriodDesc = (prevAnnual && latestAnnual)
+        ? (esc(fmtPeriodLabel(prevAnnual)) + '·' + esc(fmtPeriodLabel(latestAnnual)) + ' 감사 확정 연간 결산')
+        : (esc(fmtPeriodLabel(latestAnnual || last)) + ' 결산');
+      h += '<div class="sim-basis"><strong>보수적 기준 적용:</strong> NEV는 <strong>' + nevPeriodDesc + '</strong> 3:2 가중평균(미감사 TTM 제외) · NAV는 <strong>' + esc(fmtPeriodLabel(last)) + '</strong> 재무상태표 기준</div>'
+        + '<div class="preset-row"><span class="muted">상증세법 · SKILL 2 보수적 가치평가 모델</span></div>'
         + '<div class="slider-list">'
         + sliderRow('navHaircut', '보수적 순자산 할인율 (무형자산·부실채권 차감)', state.sim.navHaircut, 0, 50, 1, '%')
         + sliderRow('nevCapRate', '순손익가치(NEV) 환원율 (기본 10%)', state.sim.nevCapRate, 5, 20, 0.5, '%')
         + '</div>'
-        + '<div class="callout" style="margin-top:12px">산식: <b>3:2 기준가치 = (NEV × 3 + 보수적 NAV × 2) ÷ 5</b><br>순손익가치(NEV)는 직전 2개년 가중평균 순이익(당기 3 : 전기 2)을 환원율로 나누어 산출합니다.</div>';
+        + '<div class="callout" style="margin-top:12px">산식: <b>3:2 기준가치 = (NEV × 3 + 보수적 NAV × 2) ÷ 5</b><br>순손익가치(NEV)는 호황 피크 착시를 막기 위해 감사 확정된 직전 연간 2개년 가중평균 순이익(최근 3 : 전기 2)을 환원율로 나누어 산출합니다.</div>';
     }
 
     h += '<div class="sim-extras">'
