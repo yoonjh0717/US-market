@@ -219,8 +219,16 @@ th.ttm-col { color: #5b21b6; background: #f5f3ff; }
 
 .slider-list { display: flex; flex-direction: column; gap: 11px; }
 .slider-row { display: flex; flex-direction: column; gap: 4px; }
-.slider-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; }
-.slider-top strong { font-variant-numeric: tabular-nums; color: var(--primary); }
+.slider-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+.slider-label-wrap { display: inline-flex; align-items: center; gap: 5px; min-width: 0; flex-wrap: wrap; }
+.slider-top strong { font-variant-numeric: tabular-nums; color: var(--primary); flex-shrink: 0; }
+.info-btn { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--panel); color: var(--muted); font-size: 11px; font-weight: 700; line-height: 1; cursor: pointer; }
+.info-btn:hover, .info-btn.active { border-color: var(--primary); color: var(--primary); background: var(--primary-weak); }
+.slider-info { display: none; margin-top: 3px; padding: 8px 10px; border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 6px; background: var(--panel); font-size: 12px; color: var(--fg); line-height: 1.5; }
+.slider-info.open { display: block; }
+.slider-info .si-line { margin: 1px 0; }
+.slider-info .si-muted { color: var(--muted); font-size: 11.5px; }
+.slider-info .si-ai { margin-top: 5px; padding-top: 5px; border-top: 1px dashed var(--border); }
 .slider-row input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; margin: 0; }
 .sim-extras { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 12.5px; }
 .inline-input { width: 110px; height: 28px; padding: 0 8px; border: 1px solid var(--border-strong); border-radius: 5px; background: var(--panel); text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
@@ -423,6 +431,7 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     },
     rawNetConv: 80,
     netConvCapped: false,
+    openInfos: {},
     pendingAction: null
   };
 
@@ -630,6 +639,7 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
 
     state.simMode = 'GROWTH';
     state.preset = 'base';
+    state.openInfos = {};
     state.sim = {
       revGrowth: Math.round(((sc.revGrowth != null ? sc.revGrowth : 0.08) * 100) * 10) / 10,
       opMargin: Math.round(((sc.opMargin != null ? sc.opMargin : 0.12) * 100) * 10) / 10,
@@ -1068,6 +1078,146 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     return h4;
   }
 
+  function buildSliderInfoHtml(rep, key) {
+    if (!rep) return '';
+    var meta = rep.meta || {};
+    var cur = meta.currency || 'KRW';
+    var fins = arr(rep.financials);
+    var last = fins.length ? fins[fins.length - 1] : {};
+    var prev = fins.length >= 2 ? fins[fins.length - 2] : null;
+    var annuals = getAnnualFins(fins);
+    var annLast = annuals.length ? annuals[annuals.length - 1] : last;
+    var annPrev = annuals.length >= 2 ? annuals[annuals.length - 2] : annLast;
+    var ai = rep.aiAnalysis || {};
+    var sc = ai.scenarios || {};
+    var notes = ai.assumptionNotes || {};
+    var mStats = calcMarginStats(fins);
+    var shares = effectiveShares(meta);
+    var mult = Number(meta.unitMultiplier || 1);
+    var price = Number(state.sim.price || 0);
+    var mcapUnit = (shares > 0 && price > 0) ? (shares * price / mult) : 0;
+
+    var fmtSc = function (field, isPct, unitStr) {
+      var parts = [];
+      var defs = [['bear', 'Bear'], ['base', 'Base'], ['bull', 'Bull']];
+      for (var i = 0; i < defs.length; i++) {
+        var obj = sc[defs[i][0]];
+        if (obj && obj[field] != null) {
+          var v = isPct ? (Math.round(obj[field] * 1000) / 10) : obj[field];
+          parts.push(defs[i][1] + ' ' + v + unitStr);
+        }
+      }
+      return parts.length ? parts.join(' · ') : '-';
+    };
+
+    var aiNoteBlock = function (field) {
+      var txt = str(notes[field] || '').trim();
+      if (txt) {
+        return '<div class="si-ai"><strong>🤖 AI Base 근거:</strong> ' + esc(txt) + '</div>';
+      }
+      return '<div class="si-ai si-muted">🤖 AI 개별 산정 근거는 상단 <b>🔄 최신 공시 재분석</b> 실행 시 함께 저장·표시됩니다.</div>';
+    };
+
+    if (key === 'revGrowth') {
+      var cagrTxt = '-';
+      if (annuals.length >= 2 && annuals[0].revenue > 0 && annuals[annuals.length - 1].revenue > 0) {
+        var cagr = (Math.pow(annuals[annuals.length - 1].revenue / annuals[0].revenue, 1 / (annuals.length - 1)) - 1) * 100;
+        cagrTxt = fmtSignedPct(cagr, 1) + ' (' + annuals[0].period + '~' + annuals[annuals.length - 1].period + '년)';
+      }
+      var recentTxt = '-';
+      if (isTtmRow(last) && annLast && annLast.revenue > 0) {
+        recentTxt = fmtSignedPct(((last.revenue - annLast.revenue) / annLast.revenue) * 100, 1) + ' (' + last.period + ' vs ' + annLast.period + '년)';
+      } else if (prev && prev.revenue > 0) {
+        recentTxt = fmtSignedPct(((last.revenue - prev.revenue) / prev.revenue) * 100, 1) + ' (직전 YoY)';
+      }
+      return '<div class="si-line"><strong>📊 공시 기준:</strong> 연간 매출 CAGR <b>' + esc(cagrTxt) + '</b> · 최근 추이 <b>' + esc(recentTxt) + '</b></div>'
+        + '<div class="si-line si-muted">AI 프리셋 범위: ' + esc(fmtSc('revGrowth', true, '%')) + '</div>'
+        + aiNoteBlock('revGrowth');
+    }
+
+    if (key === 'opMargin') {
+      var latestTxt = mStats.latestOpm != null ? (mStats.latestOpm + '% (' + fmtPeriodLabel(last) + ')') : '-';
+      var avgTxt = mStats.avgAnnualOpm != null ? (mStats.avgAnnualOpm + '% (' + mStats.annualCount + '개년 평균)') : '-';
+      var midTxt = (mStats.isPeak && mStats.midOpm != null) ? (' · 정상화 중간값 <b>' + mStats.midOpm + '%</b>') : '';
+      return '<div class="si-line"><strong>📊 공시 기준:</strong> 최신 OPM <b>' + esc(latestTxt) + '</b> · 과거 평균 <b>' + esc(avgTxt) + '</b>' + midTxt + '</div>'
+        + '<div class="si-line si-muted">AI 프리셋 범위: ' + esc(fmtSc('opMargin', true, '%')) + '</div>'
+        + aiNoteBlock('opMargin');
+    }
+
+    if (key === 'targetPer') {
+      var trPer = (mcapUnit > 0 && last.netIncome > 0) ? ((mcapUnit / last.netIncome).toFixed(1) + '배 (' + fmtPeriodLabel(last) + ' 순이익 기준)') : '산출 불가 (적자 또는 시총 미입력)';
+      return '<div class="si-line"><strong>📊 공시 기준:</strong> 현재가 Trailing PER <b>' + esc(trPer) + '</b></div>'
+        + '<div class="si-line si-muted">AI 프리셋: ' + esc(fmtSc('targetPer', false, '배')) + ' | 업종 참고: 시클리컬 피크 6~12배 · 가치주 8~15배 · 우량주 12~20배 · 고성장 20~38배</div>'
+        + aiNoteBlock('targetPer');
+    }
+
+    if (key === 'discountRate') {
+      var us10y = '-';
+      if (state.latestMacro) {
+        var ix10 = arr(state.latestMacro.indices).find(function (ix) { return /10년/.test(ix.name); });
+        if (ix10 && ix10.close) us10y = str(ix10.close);
+      }
+      var drTxt = last.totalEquity > 0 ? (((last.totalLiabilities / last.totalEquity) * 100).toFixed(0) + '%') : '-';
+      var ndTxt = (last.netDebt || 0) <= 0 ? ('순현금 ' + fmtUnit(Math.abs(last.netDebt || 0), meta)) : ('순차입 ' + fmtUnit(last.netDebt, meta));
+      var fcfConv = 0.7;
+      if (last.operatingIncome > 0 && last.fcf > 0) {
+        fcfConv = Math.max(0.35, Math.min(1.1, last.fcf / last.operatingIncome));
+      }
+      var wacc = Math.max(0.04, state.sim.discountRate / 100);
+      var termG = Math.min(0.03, wacc - 0.02);
+      return '<div class="si-line"><strong>📊 공시·매크로 기준:</strong> 미 10년물 <b>' + esc(us10y) + '</b> · 부채비율 <b>' + esc(drTxt) + '</b> (' + esc(ndTxt) + ')</div>'
+        + '<div class="si-line si-muted">간이 DCF 내부 변수: FCF 전환율 ' + Math.round(fcfConv * 100) + '% · 영구성장률 ' + (termG * 100).toFixed(1) + '% | AI 프리셋: ' + esc(fmtSc('discountRate', true, '%')) + '</div>'
+        + aiNoteBlock('discountRate');
+    }
+
+    if (key === 'netConv') {
+      var sumC = 0, cntC = 0;
+      for (var j = 0; j < annuals.length; j++) {
+        if (annuals[j].operatingIncome > 0 && annuals[j].netIncome > 0) {
+          sumC += (annuals[j].netIncome / annuals[j].operatingIncome) * 100;
+          cntC++;
+        }
+      }
+      var avgConvTxt = cntC > 0 ? (Math.round(sumC / cntC) + '% (' + cntC + '개년 평균)') : '-';
+      var capDesc = state.netConvCapped
+        ? ('최신 비율(' + state.rawNetConv + '%)에 환차익·영업외이익 등 일회성 이익이 포함됐을 가능성을 감안해 초기 상한 <b>85% 캡</b>을 적용했습니다.')
+        : '최신 결산(순이익 ÷ 영업이익)을 기반으로 50~85% 범위에서 자동 설정됩니다. 법인세·이자비용 부담을 고려해 수기 조정할 수 있습니다.';
+      return '<div class="si-line"><strong>📊 공시 기준:</strong> 최신 비율 <b>' + esc(state.rawNetConv) + '%</b> (' + esc(fmtPeriodLabel(last)) + ') · 과거 평균 <b>' + esc(avgConvTxt) + '</b></div>'
+        + '<div class="si-line si-muted">' + capDesc + '</div>';
+    }
+
+    if (key === 'navHaircut') {
+      var eqUnit = Number(last.totalEquity || 0);
+      var bps = shares > 0 ? Math.max(0, eqUnit * mult / shares) : 0;
+      return '<div class="si-line"><strong>📊 공시 기준:</strong> 자본총계 <b>' + esc(fmtUnit(eqUnit, meta)) + '</b> (' + esc(fmtPeriodLabel(last)) + ') · 장부상 BPS <b>' + esc(fmtPrice(bps, cur)) + '</b></div>'
+        + '<div class="si-line si-muted">API 1차 분석에서는 감사 주석(무형자산·영업권·부실채권 차감)을 직접 추출할 수 없어 기본 15% 일괄 할인을 적용합니다. 무형자산 비중이 높은 기업일수록 할인율을 높여 보수적으로 확인하세요.</div>';
+    }
+
+    if (key === 'nevCapRate') {
+      var niCur = Number((annLast && annLast.netIncome) || 0);
+      var niPrev = Number((annPrev && annPrev.netIncome) || niCur);
+      var wAvgNi = (niCur * 3 + niPrev * 2) / 5;
+      var pairTxt = (annPrev && annLast && annPrev.period !== annLast.period)
+        ? (fmtPeriodLabel(annPrev) + ' ' + fmtUnit(niPrev, meta) + ' · ' + fmtPeriodLabel(annLast) + ' ' + fmtUnit(niCur, meta))
+        : (fmtPeriodLabel(annLast) + ' ' + fmtUnit(niCur, meta));
+      return '<div class="si-line"><strong>📊 감사 확정 순이익:</strong> ' + esc(pairTxt) + ' → 3:2 가중평균 <b>' + esc(fmtUnit(wAvgNi, meta)) + '</b></div>'
+        + '<div class="si-line si-muted">상증세법 보충적 평가법의 기본 순손익 환원율 10%(PER 10배 상당)를 초기값으로 사용합니다. 요구수익률이 높거나 경기변동이 큰 업종일수록 환원율을 높여 보수적으로 평가하세요.</div>';
+    }
+
+    return '';
+  }
+
+  function refreshOpenSliderInfos() {
+    if (!state.report || !state.openInfos) return;
+    var keys = Object.keys(state.openInfos);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (!state.openInfos[k]) continue;
+      var box = byId('info_' + k);
+      if (box) box.innerHTML = buildSliderInfoHtml(state.report, k);
+    }
+  }
+
   function updateSimulatorOutputs() {
     var rep = state.report;
     if (!rep) return;
@@ -1191,6 +1341,7 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     }
 
     panel.innerHTML = h;
+    refreshOpenSliderInfos();
   }
 
   function renderReportView() {
@@ -1405,9 +1556,14 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
   }
 
   function sliderRow(key, label, val, min, max, step, unit) {
+    var isOpen = !!(state.openInfos && state.openInfos[key]);
+    var infoHtml = isOpen && state.report ? buildSliderInfoHtml(state.report, key) : '';
     return '<div class="slider-row">'
-      + '<div class="slider-top"><span>' + esc(label) + '</span><strong id="lbl_' + key + '">' + esc(val) + esc(unit) + '</strong></div>'
+      + '<div class="slider-top"><span class="slider-label-wrap"><span>' + esc(label) + '</span>'
+      + '<button type="button" class="info-btn' + (isOpen ? ' active' : '') + '" data-info-key="' + esc(key) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-label="' + esc(label) + ' 산정 기준 보기" title="산정 기준 보기">i</button>'
+      + '</span><strong id="lbl_' + key + '">' + esc(val) + esc(unit) + '</strong></div>'
       + '<input type="range" data-sim-key="' + key + '" data-sim-unit="' + esc(unit) + '" min="' + min + '" max="' + max + '" step="' + step + '" value="' + esc(val) + '">'
+      + '<div class="slider-info' + (isOpen ? ' open' : '') + '" id="info_' + esc(key) + '">' + infoHtml + '</div>'
       + '</div>';
   }
 
@@ -1734,8 +1890,24 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
         if (tbOut) tbOut.classList.remove('search-forced');
       }
     }
-    var t = e.target && e.target.closest ? e.target.closest('[data-sim-mode],[data-preset],[data-apply-opm],[data-tab],[data-jump-risk],[data-open-settings]') : null;
+    var t = e.target && e.target.closest ? e.target.closest('[data-info-key],[data-sim-mode],[data-preset],[data-apply-opm],[data-tab],[data-jump-risk],[data-open-settings]') : null;
     if (!t) return;
+
+    if (t.hasAttribute('data-info-key') && state.report) {
+      var iKey = t.getAttribute('data-info-key');
+      var nextOpen = !state.openInfos[iKey];
+      state.openInfos[iKey] = nextOpen;
+      t.classList.toggle('active', nextOpen);
+      t.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      var iBox = byId('info_' + iKey);
+      if (iBox) {
+        if (nextOpen) {
+          iBox.innerHTML = buildSliderInfoHtml(state.report, iKey);
+        }
+        iBox.classList.toggle('open', nextOpen);
+      }
+      return;
+    }
 
     if (t.hasAttribute('data-apply-opm') && state.report) {
       var mode = t.getAttribute('data-apply-opm');
