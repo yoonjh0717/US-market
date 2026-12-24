@@ -1,0 +1,188 @@
+{
+  "id": "KR_078600",
+  "analysisLevel": 1,
+  "meta": {
+    "market": "KR",
+    "code": "078600",
+    "extId": "00177816",
+    "name": "대주전자재료",
+    "currency": "KRW",
+    "unitLabel": "억 원",
+    "unitMultiplier": 100000000,
+    "basis": "CFS",
+    "latestPeriodType": "TTM",
+    "latestPeriodLabel": "26.3Q TTM",
+    "asOfDate": "2026-09-30",
+    "currentPrice": 98800,
+    "sharesOutstanding": 15480593,
+    "treasuryShares": 343612,
+    "sharesSource": "OUTSTANDING",
+    "updatedAt": "2026-12-24"
+  },
+  "financials": [
+    {
+      "period": "2023",
+      "isTTM": false,
+      "asOfDate": "2023-12-31",
+      "revenue": 1849.9,
+      "operatingIncome": 62.1,
+      "netIncome": 6.3,
+      "totalAssets": 4134.1,
+      "currentAssets": 1128.3,
+      "totalLiabilities": 2565.3,
+      "currentLiabilities": 2469.9,
+      "totalEquity": 1568.8,
+      "cash": 414.3,
+      "ocf": 48.1,
+      "capex": 1051.6,
+      "fcf": -1003.5,
+      "netDebt": 1078.4
+    },
+    {
+      "period": "2024",
+      "isTTM": false,
+      "asOfDate": "2024-12-31",
+      "revenue": 2193.2,
+      "operatingIncome": 293.5,
+      "netIncome": 363.9,
+      "totalAssets": 6229.5,
+      "currentAssets": 1750.5,
+      "totalLiabilities": 3927.1,
+      "currentLiabilities": 3154.3,
+      "totalEquity": 2302.4,
+      "cash": 820.6,
+      "ocf": 238.8,
+      "capex": 1007.7,
+      "fcf": -768.9,
+      "netDebt": 1230.6
+    },
+    {
+      "period": "2025",
+      "isTTM": false,
+      "asOfDate": "2025-12-31",
+      "revenue": 2546.1,
+      "operatingIncome": 206.9,
+      "netIncome": 209,
+      "totalAssets": 6604,
+      "currentAssets": 2080,
+      "totalLiabilities": 4023.3,
+      "currentLiabilities": 3255.1,
+      "totalEquity": 2580.7,
+      "cash": 871,
+      "ocf": 109.5,
+      "capex": 233.8,
+      "fcf": -124.3,
+      "netDebt": 1372.7
+    },
+    {
+      "period": "26.3Q TTM",
+      "isTTM": true,
+      "asOfDate": "2026-09-30",
+      "revenue": 3750.9,
+      "operatingIncome": 257.1,
+      "netIncome": -28.4,
+      "totalAssets": 6640.9,
+      "currentAssets": 2110,
+      "totalLiabilities": 3858.2,
+      "currentLiabilities": 3206.4,
+      "totalEquity": 2782.8,
+      "cash": 469.3,
+      "ocf": 99.7,
+      "capex": 154.7,
+      "fcf": -55,
+      "netDebt": 1264.6
+    }
+  ],
+  "aiAnalysis": {
+    "sectorTag": "LIT",
+    "headline": "외형 급성장에도 순손실 전환·유동성 압박 점검이 필수인 이차전지·전자소재주",
+    "verdict": [
+      "경쟁력: 매출이 2023년 1,849.9억 원에서 26.3Q TTM 3,750.9억 원으로 약 2배 성장했고 대규모 CAPEX 국면을 지나 FCF 적자 폭이 축소되는 추세입니다.",
+      "병목: 26.3Q TTM 영업이익(257.1억 원) 대비 순손실(-28.4억 원) 전환, 유동비율 65.8%의 취약한 유동성, OCF 괴리(99.7억 원) 및 PBR 5.5배의 높은 밸류에이션이 부담입니다.",
+      "판단조건: 주석 PDF로 영업외손실 원인과 차입금 만기구조를 확인하고, FCF 흑자 전환과 영업이익률 8%대 회복 여부를 점검한 뒤 보수적으로 접근해야 합니다."
+    ],
+    "swot": {
+      "S": [
+        "가파른 외형 성장: 매출이 FY23 1,849.9억 원에서 26.3Q TTM 3,750.9억 원으로 확대(FY23~25 CAGR 17.3%)",
+        "CAPEX 사이클 완화: 연 1,000억 원대 설비투자가 26.3Q TTM 154.7억 원으로 줄며 FCF 적자 폭이 -1,003.5억 원에서 -55억 원으로 축소"
+      ],
+      "W": [
+        "취약한 단기 유동성: 26.3Q TTM 유동비율 65.8%(유동부채 3,206.4억 원) 및 현금성자산 감소(FY25 871억 원→469.3억 원).",
+        "수익성·현금 전환 저하: TTM 영업이익 257.1억 원에도 순손실(-28.4억 원) 발생 및 OCF/영업이익 비율 38.8% 수준"
+      ],
+      "O": [
+        "증설 설비 가동률 상승 시 고정비 레버리지 효과로 영업이익률 8~11%대 회복 가능성",
+        "CAPEX 일단락 이후 운전자본 안정화가 동반될 경우 구조적 FCF 흑자 전환 여력"
+      ],
+      "T": [
+        "전방 이차전지·전자소재 수요 둔화 및 판가 인하 압력에 따른 마진 변동성 확대 위험",
+        "높은 밸류에이션(PBR 5.5배) 국면에서 차환 비용 상승 또는 영업외손실 재발 시 주가 하방 압력"
+      ]
+    },
+    "kpiNotes": {
+      "growth": "매출은 FY23~25 연평균 17.3% 성장 후 26.3Q TTM 3,750.9억 원(FY25 대비 +47.3%)으로 급증했으나, 영업이익률은 6.9%로 3년 평균(8.3%)을 하회했습니다.",
+      "liquidity": "유동비율은 65.8%(유동자산 2,110억 원, 유동부채 3,206.4억 원)로 100%를 크게 밑돌며, 현금성자산도 FY25 말 871억 원에서 469.3억 원으로 줄었습니다.",
+      "cashflow": "26.3Q TTM 영업현금흐름은 99.7억 원으로 영업이익(257.1억 원) 대비 괴리가 크며, CAPEX(154.7억 원)를 반영한 FCF는 -55억 원으로 4개 기간 연속 적자입니다.",
+      "debt": "부채비율은 138.6%(부채총계 3,858.2억 원, 자본총계 2,782.8억 원)로 완만히 낮아졌으나, 순차입금은 1,264.6억 원(보유현금의 2.7배)으로 재무 부담이 남아 있습니다."
+    },
+    "riskScanner": [
+      {
+        "item": "1. 실적 지속성",
+        "status": "WARN",
+        "note": "TTM 매출 급증에도 OPM이 FY24 13.4%에서 6.9%로 둔화됐고 순이익이 -28.4억 원으로 적자 전환했습니다. 영업외손실 세부 내역은 API 1차 분석(주석 PDF 확인 필요)입니다."
+      },
+      {
+        "item": "2. 단기 유동성 및 부채",
+        "status": "RISK",
+        "note": "유동비율이 65.8%로 유동부채가 유동자산을 1,096.4억 원 초과하며 현금도 469.3억 원으로 감소했습니다. 순차입금 1,264.6억 원의 만기 구조와 차환 조건은 API 1차 분석(주석 PDF 확인 필요)입니다."
+      },
+      {
+        "item": "3. 영업현금흐름 괴리",
+        "status": "WARN",
+        "note": "26.3Q TTM OCF(99.7억 원)가 영업이익(257.1억 원)의 38.8%에 그쳐 외형 성장에 따른 운전자본 부담이 큽니다. 매출채권·재고자산 회전율은 API 1차 분석(주석 PDF 확인 필요)입니다."
+      },
+      {
+        "item": "4. CAPEX 및 FCF 부담",
+        "status": "WARN",
+        "note": "CAPEX가 FY23~24 연 1,000억 원대에서 TTM 154.7억 원으로 축소됐으나 FCF는 -55억 원으로 4개 기간 연속 음수입니다. 향후 투자 약정액은 API 1차 분석(주석 PDF 확인 필요)입니다."
+      },
+      {
+        "item": "5. 자산 사용제한·특수관계자",
+        "status": "WARN",
+        "note": "담보제공자산, 현금 사용제한 및 특수관계자 거래 규모는 API 1차 분석(주석 PDF 확인 필요)입니다."
+      },
+      {
+        "item": "6. 감사의견·우발부채·소송",
+        "status": "WARN",
+        "note": "감사의견 적정 여부, 지급보증·소송 등 우발부채 및 파생상품(CB/BW 등) 평가손실 내역은 API 1차 분석(주석 PDF 확인 필요)입니다."
+      }
+    ],
+    "defaultMode": "CONSERVATIVE",
+    "scenarios": {
+      "bear": {
+        "revGrowth": 0.02,
+        "opMargin": 0.045,
+        "targetPer": 10,
+        "discountRate": 0.12
+      },
+      "base": {
+        "revGrowth": 0.15,
+        "opMargin": 0.075,
+        "targetPer": 15,
+        "discountRate": 0.105
+      },
+      "bull": {
+        "revGrowth": 0.28,
+        "opMargin": 0.11,
+        "targetPer": 22,
+        "discountRate": 0.09
+      }
+    },
+    "assumptionNotes": {
+      "revGrowth": "과거 3년 CAGR(17.3%)과 최근 외형 급증을 감안하되 높아진 매출 기저 부담을 반영해 15%로 보수 산정했습니다.",
+      "opMargin": "최신 TTM 영업이익률(6.9%)과 3년 평균(8.3%) 사이에서 최근 마진 둔화 추세를 반영해 7.5%로 설정했습니다.",
+      "targetPer": "전방 변동성 및 당기순손실·유동성 리스크를 감안해 제조·소재 업종의 보수적 수준인 15배 멀티플을 적용했습니다.",
+      "discountRate": "65.8%의 낮은 유동비율과 순차입금 1,264.6억 원의 재무 부담 및 실적 변동성을 반영해 10.5%를 적용했습니다."
+    }
+  }
+}
