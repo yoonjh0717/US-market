@@ -1,0 +1,187 @@
+{
+  "id": "US_TSSI",
+  "analysisLevel": 1,
+  "meta": {
+    "market": "US",
+    "code": "TSSI",
+    "extId": "0001320760",
+    "name": "TSS, INC.",
+    "currency": "USD",
+    "unitLabel": "백만 달러",
+    "unitMultiplier": 1000000,
+    "basis": "US-GAAP",
+    "latestPeriodType": "TTM",
+    "latestPeriodLabel": "26.3Q TTM",
+    "asOfDate": "2026-09-30",
+    "currentPrice": 5.41,
+    "sharesOutstanding": 28220220,
+    "treasuryShares": 0,
+    "updatedAt": "2026-12-24"
+  },
+  "financials": [
+    {
+      "period": "2023",
+      "isTTM": false,
+      "asOfDate": "2023-12-31",
+      "revenue": 54.4,
+      "operatingIncome": -0.2,
+      "netIncome": 0.1,
+      "totalAssets": 25.6,
+      "currentAssets": 19.3,
+      "totalLiabilities": 22.1,
+      "currentLiabilities": 18.4,
+      "totalEquity": 3.5,
+      "cash": 11.8,
+      "ocf": -8.3,
+      "capex": 0.3,
+      "fcf": -8.6,
+      "netDebt": -11.8
+    },
+    {
+      "period": "2024",
+      "isTTM": false,
+      "asOfDate": "2024-12-31",
+      "revenue": 148.1,
+      "operatingIncome": 5.8,
+      "netIncome": 6,
+      "totalAssets": 96.6,
+      "currentAssets": 58.2,
+      "totalLiabilities": 89.4,
+      "currentLiabilities": 56.9,
+      "totalEquity": 7.1,
+      "cash": 23.2,
+      "ocf": 15.3,
+      "capex": 8.5,
+      "fcf": 6.8,
+      "netDebt": -15
+    },
+    {
+      "period": "2025",
+      "isTTM": false,
+      "asOfDate": "2025-12-31",
+      "revenue": 245.7,
+      "operatingIncome": 6.3,
+      "netIncome": 15.1,
+      "totalAssets": 184.9,
+      "currentAssets": 118.6,
+      "totalLiabilities": 108.3,
+      "currentLiabilities": 72.6,
+      "totalEquity": 76.6,
+      "cash": 85.5,
+      "ocf": 34.9,
+      "capex": 32.7,
+      "fcf": 2.2,
+      "netDebt": -67.5
+    },
+    {
+      "period": "26.3Q TTM",
+      "isTTM": true,
+      "asOfDate": "2026-09-30",
+      "revenue": 200.7,
+      "operatingIncome": 9.1,
+      "netIncome": 17,
+      "totalAssets": 160.8,
+      "currentAssets": 84.2,
+      "totalLiabilities": 78.3,
+      "currentLiabilities": 47,
+      "totalEquity": 82.5,
+      "cash": 54,
+      "ocf": 6.1,
+      "capex": 14.7,
+      "fcf": -8.6,
+      "netDebt": -38.9
+    }
+  ],
+  "aiAnalysis": {
+    "sectorTag": "XLK",
+    "headline": "순현금 기반의 데이터센터 통합 마진 개선 vs 매출 변동성 및 FCF 적자 전환 경계",
+    "verdict": [
+      "경쟁력: 26.3Q TTM 기준 매출이 2025년 대비 18.3% 감소했음에도 영업이익은 6.3에서 9.1백만 달러(OPM 4.5%)로 개선되었으며, 순현금 38.9백만 달러와 유동비율 179.1%의 탄탄한 재무완충력을 보유함.",
+      "병목: 26.3Q TTM 영업현금흐름이 6.1백만 달러로 급감한 가운데 CAPEX 14.7백만 달러 집행으로 FCF가 -8.6백만 달러로 적자 전환했고, 순이익(17.0)이 영업이익(9.1)의 약 1.9배에 달해 핵심 영업이익 대비 비영업 항목 의존도가 높음.",
+      "판단조건: 매출 반등 및 고마진 통합 사업 비중 유지 여부, 대규모 설비투자 이후 OCF·FCF의 정상 회복 및 현금 감소세 진정, 그리고 2025~2026년 비영업 순이익의 일회성 여부 확인이 선행되어야 함."
+    ],
+    "swot": {
+      "S": [
+        "순현금 38.9백만 달러(현금 54.0백만 달러), 유동비율 179.1%, 부채비율 94.9% 등 2025년 자본 확충 이후 크게 개선된 재무안정성",
+        "외형 조정 국면에서도 영업이익률이 2025년 2.6%에서 26.3Q TTM 4.5%로 개선되며 수익성 체질이 점진적으로 강화됨"
+      ],
+      "W": [
+        "2025년 매출 245.7백만 달러 정점 이후 26.3Q TTM 200.7백만 달러로 축소되는 등 수주·조달 시점에 따른 높은 외형 변동성",
+        "26.3Q TTM 영업현금흐름(6.1)이 순이익(17.0)에 크게 못 미치고 CAPEX 부담으로 FCF -8.6백만 달러를 기록하며 현금이 31.5백만 달러 감소함"
+      ],
+      "O": [
+        "2025년(32.7)과 26.3Q TTM(14.7)에 걸쳐 누적된 설비투자가 가동률 상승으로 이어질 경우 고마진 통합 서비스 매출 확대 및 영업레버리지 기대",
+        "저평가되어 보이는 현재 후행 PBR(1.85배)과 견고한 순현금을 바탕으로 향후 AI 데이터센터 인프라 수요 재가속 시 실적 탄력성 확보 가능"
+      ],
+      "T": [
+        "비영업·세무 효과로 부풀려진 후행 순이익(17.0)이 정상화될 경우 표면 PER(9.0배)의 착시가 해소되며 밸류에이션 부담이 부각될 위험",
+        "대규모 운전자본 변동 및 추가 CAPEX 소요가 지속될 경우 현금 여력이 빠르게 소진되거나 추가 자본조달에 따른 주주가치 희석 가능성"
+      ]
+    },
+    "kpiNotes": {
+      "growth": "2023~2025년 연평균 매출 CAGR은 112.5%로 폭발적이었으나 26.3Q TTM 매출은 200.7백만 달러로 2025년(245.7) 대비 18.3% 감소함. 반면 영업이익률은 2023년 -0.4%에서 26.3Q TTM 4.5%(3개년 평균 2.0%)로 개선 흐름을 보임.",
+      "liquidity": "26.3Q TTM 유동자산 84.2백만 달러 대비 유동부채 47.0백만 달러로 유동비율은 179.1%이며, 현금성자산(54.0)만으로 유동부채를 상회함. 다만 2025년 말 현금 85.5백만 달러 대비 31.5백만 달러 감소해 소진 속도 점검이 필요함.",
+      "cashflow": "2025년 OCF 34.9백만 달러, CAPEX 32.7백만 달러로 FCF 2.2백만 달러였으나, 26.3Q TTM OCF는 6.1백만 달러로 급감해 순이익(17.0)의 35.9%에 그침. CAPEX 14.7백만 달러가 더해져 FCF는 -8.6백만 달러로 적자 전환함.",
+      "debt": "2025년 대규모 자본 확충(자기자본 7.1->76.6백만 달러)으로 재무구조가 획기적으로 개선되었으며 26.3Q TTM 자기자본은 82.5백만 달러, 부채비율은 94.9%임. 순차입금은 -38.9백만 달러로 추정 차입금(약 15.1)을 크게 웃도는 순현금 상태임."
+    },
+    "riskScanner": [
+      {
+        "item": "1. 실적 지속성",
+        "status": "WARN",
+        "note": "26.3Q TTM 매출이 2025년 대비 18.3% 역성장했고 순이익(17.0)이 영업이익(9.1)의 약 1.9배로 비영업 손익·세무효과 의존도가 높음. API 1차 분석(주석 PDF 확인 필요)."
+      },
+      {
+        "item": "2. 단기 유동성 및 부채",
+        "status": "OK",
+        "note": "26.3Q TTM 유동비율 179.1%, 현금 54.0백만 달러, 순현금 38.9백만 달러, 부채비율 94.9%로 단기 유동성과 재무 레버리지는 안정적 수준임."
+      },
+      {
+        "item": "3. 영업현금흐름 괴리",
+        "status": "RISK",
+        "note": "26.3Q TTM OCF가 6.1백만 달러로 전년(34.9) 대비 급감해 순이익 대비 35.9%, 영업이익 대비 67.0%에 불과하며 운전자본·현금 전환 괴리가 뚜렷함."
+      },
+      {
+        "item": "4. CAPEX 및 FCF 부담",
+        "status": "RISK",
+        "note": "2025년 CAPEX 32.7백만 달러에 이어 26.3Q TTM 14.7백만 달러가 유출되며 FCF가 -8.6백만 달러로 적자 전환했고 현금이 85.5에서 54.0으로 감소함."
+      },
+      {
+        "item": "5. 자산 사용제한·특수관계자",
+        "status": "WARN",
+        "note": "API 1차 분석(주석 PDF 확인 필요) 단계로 담보·사용제한 현금, 특수관계자 거래 및 주요 고객사 집중도 내역은 공시 원문 대조가 필요함."
+      },
+      {
+        "item": "6. 감사의견·우발부채·소송",
+        "status": "WARN",
+        "note": "API 1차 분석(주석 PDF 확인 필요) 단계로 감사의견, 약정·우발부채, 소송 및 2025년 자본 변동·이연법인세 세부 내역은 10-K·10-Q 원문 확인이 필요함."
+      }
+    ],
+    "defaultMode": "CONSERVATIVE",
+    "scenarios": {
+      "bear": {
+        "revGrowth": -0.1,
+        "opMargin": 0.015,
+        "targetPer": 8,
+        "discountRate": 0.1
+      },
+      "base": {
+        "revGrowth": 0.08,
+        "opMargin": 0.035,
+        "targetPer": 12,
+        "discountRate": 0.11
+      },
+      "bull": {
+        "revGrowth": 0.25,
+        "opMargin": 0.055,
+        "targetPer": 16,
+        "discountRate": 0.12
+      }
+    },
+    "assumptionNotes": {
+      "revGrowth": "25년 대비 TTM 매출 감소를 감안해 과거 고성장률 대신 보수적인 8% 회복을 적용함.",
+      "opMargin": "3개년 평균(2.0%)과 최신 TTM(4.5%)을 절충해 정상화 수준인 3.5%로 설정함.",
+      "targetPer": "저마진 통합 사업 특성과 순이익의 영업외 의존을 감안해 보수적 멀티플 12배 적용.",
+      "discountRate": "소형주 변동성과 최근 FCF 적자 전환 위험을 반영해 11.0% 요구수익률을 적용함."
+    }
+  }
+}
