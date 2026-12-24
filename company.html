@@ -240,6 +240,7 @@ th.ttm-col { color: #5b21b6; background: #f5f3ff; }
 .res-gap { font-size: 14px; font-weight: 700; padding: 2px 8px; border-radius: 5px; font-variant-numeric: tabular-nums; }
 .res-gap.up { background: var(--hi-bg); color: var(--hi-fg); }
 .res-gap.down { background: var(--primary-weak); color: var(--down); }
+.res-gap.muted-g { background: var(--lo-bg); color: var(--lo-fg); }
 .res-sub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
 .res-mini { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); }
 .res-mini span { display: block; font-size: 11px; color: var(--muted); }
@@ -478,6 +479,12 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
   }
   function getAnnualFins(fins) {
     return arr(fins).filter(function (f) { return !isTtmRow(f); });
+  }
+  function sharesSourceLabel(meta) {
+    var src = str(meta && meta.sharesSource).toUpperCase();
+    if (src === 'DILUTED_AVG') return '희석주식 기준';
+    if (src === 'BASIC_AVG') return '가중평균주식 기준';
+    return '';
   }
   function calcMarginStats(fins) {
     var list = arr(fins);
@@ -1145,7 +1152,17 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     }
 
     if (key === 'targetPer') {
-      var trPer = (mcapUnit > 0 && last.netIncome > 0) ? ((mcapUnit / last.netIncome).toFixed(1) + '배 (' + fmtPeriodLabel(last) + ' 순이익 기준)') : '산출 불가 (적자 또는 시총 미입력)';
+      var shTagPer = sharesSourceLabel(meta);
+      var trPer;
+      if (mcapUnit > 0 && last.netIncome > 0) {
+        trPer = (mcapUnit / last.netIncome).toFixed(1) + '배 (' + fmtPeriodLabel(last) + ' 순이익' + (shTagPer ? (' · ' + shTagPer) : '') + ')';
+      } else if (price <= 0) {
+        trPer = '산출 불가 (현재가 미입력)';
+      } else if (shares <= 0) {
+        trPer = '산출 불가 (발행주식수 미수집)';
+      } else {
+        trPer = '산출 불가 (최근 순이익 적자)';
+      }
       return '<div class="si-line"><strong>📊 공시 기준:</strong> 현재가 Trailing PER <b>' + esc(trPer) + '</b></div>'
         + '<div class="si-line si-muted">AI 프리셋: ' + esc(fmtSc('targetPer', false, '배')) + ' | 업종 참고: 시클리컬 피크 6~12배 · 가치주 8~15배 · 우량주 12~20배 · 고성장 20~38배</div>'
         + aiNoteBlock('targetPer');
@@ -1189,7 +1206,9 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     if (key === 'navHaircut') {
       var eqUnit = Number(last.totalEquity || 0);
       var bps = shares > 0 ? Math.max(0, eqUnit * mult / shares) : 0;
-      return '<div class="si-line"><strong>📊 공시 기준:</strong> 자본총계 <b>' + esc(fmtUnit(eqUnit, meta)) + '</b> (' + esc(fmtPeriodLabel(last)) + ') · 장부상 BPS <b>' + esc(fmtPrice(bps, cur)) + '</b></div>'
+      var shTagNav = sharesSourceLabel(meta);
+      var bpsTxt = shares > 0 ? (fmtPrice(bps, cur) + (shTagNav ? (' (' + shTagNav + ')') : '')) : '산출 불가 (주식수 미수집)';
+      return '<div class="si-line"><strong>📊 공시 기준:</strong> 자본총계 <b>' + esc(fmtUnit(eqUnit, meta)) + '</b> (' + esc(fmtPeriodLabel(last)) + ') · 장부상 BPS <b>' + esc(bpsTxt) + '</b></div>'
         + '<div class="si-line si-muted">API 1차 분석에서는 감사 주석(무형자산·영업권·부실채권 차감)을 직접 추출할 수 없어 기본 15% 일괄 할인을 적용합니다. 무형자산 비중이 높은 기업일수록 할인율을 높여 보수적으로 확인하세요.</div>';
     }
 
@@ -1225,6 +1244,24 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     var v = calcValuation(rep);
     var cur = meta.currency || 'KRW';
 
+    var missingKpi = v.price <= 0 ? '현재가 입력 필요' : (v.shares <= 0 ? '주식수 미수집' : '적자·산출 불가');
+    var missingGap = v.price <= 0 ? '현재가 미입력' : (v.shares <= 0 ? '주식수 미수집' : '적자·산출 불가');
+
+    // 0) 상단 주가·시가총액 실시간 동기화 (기준 주가 변경·자사주 제외·희석주식 출처 반영)
+    var headPriceEl = byId('coPriceVal');
+    var headMcapEl = byId('coMcapVal');
+    if (headPriceEl) headPriceEl.textContent = fmtPrice(v.price, cur);
+    if (headMcapEl) {
+      var shTag = sharesSourceLabel(meta);
+      if (v.mcapUnit > 0) {
+        headMcapEl.innerHTML = '시가총액 ' + esc(fmtUnit(v.mcapUnit, meta)) + (shTag ? (' · <span>' + esc(shTag) + '</span>') : '');
+      } else if (v.price > 0 && v.shares <= 0) {
+        headMcapEl.innerHTML = '시가총액 - <span class="up">(주식수 미수집)</span>';
+      } else {
+        headMcapEl.textContent = '시가총액 -';
+      }
+    }
+
     // 1) 상단 5번째 KPI 카드 실시간 업데이트
     var kpiVal = byId('kpiTargetVal');
     var kpiSub = byId('kpiTargetSub');
@@ -1232,7 +1269,7 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     if (kpiSub) {
       kpiSub.innerHTML = (v.upsidePct != null)
         ? ('<span class="' + (v.upsidePct >= 0 ? 'up' : 'down') + '" style="font-weight:700">' + esc(fmtSignedPct(v.upsidePct, 1)) + (v.upsidePct >= 0 ? ' 저평가' : ' 고평가') + '</span>')
-        : '현재가 입력 필요';
+        : esc(missingKpi);
     }
 
     // 1-2) 스크롤 미니 요약바 실시간 동기화
@@ -1255,8 +1292,8 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     var panel = byId('simResultPanel');
     if (!panel) return;
 
-    var gapCls = (v.upsidePct != null && v.upsidePct >= 0) ? 'up' : 'down';
-    var gapText = v.upsidePct != null ? (fmtSignedPct(v.upsidePct, 1) + (v.upsidePct >= 0 ? ' 상승여력' : ' 하방위험')) : '현재가 미입력';
+    var gapCls = v.upsidePct == null ? 'muted-g' : (v.upsidePct >= 0 ? 'up' : 'down');
+    var gapText = v.upsidePct != null ? (fmtSignedPct(v.upsidePct, 1) + (v.upsidePct >= 0 ? ' 상승여력' : ' 하방위험')) : missingGap;
 
     var h = '<div class="res-main-label">' + (state.simMode === 'GROWTH' ? '시뮬레이션 적정주가 (목표 PER 기준)' : '회계적 기준가치 (NEV 3 : 보수적 NAV 2)') + '</div>'
       + '<div class="res-price-row">'
@@ -1274,7 +1311,9 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
         + '</div>';
 
       // 현재 주가 역산 (Implied Multiple / Growth / OPM)
-      var impliedNote = '기준 주가와 발행주식수가 입력되면 시장 선반영 기대치를 역산합니다.';
+      var impliedNote = v.price <= 0
+        ? '기준 주가가 입력되면 시장 선반영 기대치를 역산합니다.'
+        : '발행주식수가 수집되지 않아 시가총액 및 주가 역산이 불가합니다. 상단 🔄 최신 공시 재분석을 실행해 주세요.';
       if (v.price > 0 && v.shares > 0) {
         if (v.impliedRevGrowth != null) {
           if (v.impliedRevGrowth > 35) {
@@ -1427,8 +1466,8 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
       + '<button type="button" class="btn" style="height:24px;font-size:12px;padding:0 8px" id="btnRefreshLive">🔄 최신 공시 재분석</button>'
       + '</div></div>'
       + '<div class="co-price-box">'
-      + '<div class="co-price">' + esc(fmtPrice(state.sim.price, cur)) + '</div>'
-      + '<div class="co-mcap">시가총액 ' + (mcapUnit > 0 ? esc(fmtUnit(mcapUnit, meta)) : '-') + '</div>'
+      + '<div class="co-price" id="coPriceVal">' + esc(fmtPrice(state.sim.price, cur)) + '</div>'
+      + '<div class="co-mcap" id="coMcapVal">시가총액 ' + (mcapUnit > 0 ? esc(fmtUnit(mcapUnit, meta)) : '-') + '</div>'
       + '</div></div>';
 
     // Tier 1: Headline + Verdict
