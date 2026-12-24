@@ -1,0 +1,188 @@
+{
+  "id": "KR_222800",
+  "analysisLevel": 1,
+  "meta": {
+    "market": "KR",
+    "code": "222800",
+    "extId": "01095722",
+    "name": "심텍",
+    "currency": "KRW",
+    "unitLabel": "억 원",
+    "unitMultiplier": 100000000,
+    "basis": "CFS",
+    "latestPeriodType": "TTM",
+    "latestPeriodLabel": "26.3Q TTM",
+    "asOfDate": "2026-09-30",
+    "currentPrice": 101100,
+    "sharesOutstanding": 38484526,
+    "treasuryShares": 66958,
+    "sharesSource": "OUTSTANDING",
+    "updatedAt": "2026-12-24"
+  },
+  "financials": [
+    {
+      "period": "2023",
+      "isTTM": false,
+      "asOfDate": "2023-12-31",
+      "revenue": 10419,
+      "operatingIncome": -881.2,
+      "netIncome": -1151.4,
+      "totalAssets": 11760.6,
+      "currentAssets": 2802.2,
+      "totalLiabilities": 7056.2,
+      "currentLiabilities": 4884.5,
+      "totalEquity": 4704.4,
+      "cash": 99.8,
+      "ocf": -934,
+      "capex": 1392.8,
+      "fcf": -2326.8,
+      "netDebt": 1968.2
+    },
+    {
+      "period": "2024",
+      "isTTM": false,
+      "asOfDate": "2024-12-31",
+      "revenue": 12314.2,
+      "operatingIncome": -469.7,
+      "netIncome": -310.4,
+      "totalAssets": 14432.8,
+      "currentAssets": 5097.3,
+      "totalLiabilities": 9948,
+      "currentLiabilities": 7801.6,
+      "totalEquity": 4484.8,
+      "cash": 1277.7,
+      "ocf": -1612.6,
+      "capex": 1033.3,
+      "fcf": -2645.9,
+      "netDebt": 3514
+    },
+    {
+      "period": "2025",
+      "isTTM": false,
+      "asOfDate": "2025-12-31",
+      "revenue": 14105.6,
+      "operatingIncome": 118.7,
+      "netIncome": -1645.8,
+      "totalAssets": 16203.3,
+      "currentAssets": 7256.4,
+      "totalLiabilities": 10439.6,
+      "currentLiabilities": 7944.7,
+      "totalEquity": 5763.7,
+      "cash": 539.8,
+      "ocf": -1986.1,
+      "capex": 558.6,
+      "fcf": -2544.7,
+      "netDebt": 4175.5
+    },
+    {
+      "period": "26.3Q TTM",
+      "isTTM": true,
+      "asOfDate": "2026-09-30",
+      "revenue": 18662.3,
+      "operatingIncome": 1886.5,
+      "netIncome": -318.9,
+      "totalAssets": 18821.6,
+      "currentAssets": 10907.6,
+      "totalLiabilities": 12261,
+      "currentLiabilities": 9288.9,
+      "totalEquity": 6560.5,
+      "cash": 652.8,
+      "ocf": -791.9,
+      "capex": 1114.9,
+      "fcf": -1906.8,
+      "netDebt": 4982.9
+    }
+  ],
+  "aiAnalysis": {
+    "sectorTag": "SOXX",
+    "headline": "외형 급성장과 영업이익 턴어라운드에도 순이익 적자·현금흐름 악화·고PBR(5.9배) 부담이 상존하는 시클리컬 기판주",
+    "verdict": [
+      "경쟁력: 26.3Q TTM 매출 18,662억원(+32.3% vs 2025)과 영업이익률 10.1%로 메모리·반도체 기판 업황 회복의 수혜를 입증",
+      "병목: 영업이익 1,887억원에도 순이익 -319억원·OCF -792억원·FCF -1,907억원 괴리와 순차입금 4,983억원 누적 등 재무·현금창출력 병목 심화",
+      "판단조건: 순차입금 축소 및 영업현금흐름 흑자 전환, 영업외손실 축소를 통한 순이익 정상화 확인 전까지 보수적 접근 필요"
+    ],
+    "swot": {
+      "S": [
+        "2023년 10,419억원에서 26.3Q TTM 18,662억원으로 꾸준한 매출 확대 및 과거 3년 연평균 16.4% 성장세",
+        "26.3Q TTM 영업이익 1,887억원(영업이익률 10.1%)으로 2023~2024년 영업적자 구간 탈출"
+      ],
+      "W": [
+        "연속된 마이너스 OCF(-934억→-1,613억→-1,986억→-792억)와 FCF(-1,907억)로 현금창출력 취약",
+        "부채비율 186.9%, 순차입금 4,983억원(2023년 대비 +153%) 및 TTM 순이익 적자(-319억)로 재무부담 가중"
+      ],
+      "O": [
+        "메모리 모듈·패키지기판 업황 회복세와 고부가 기판 수요 확대에 따른 가동률 상승 여력",
+        "2025년 559억원까지 축소했던 CAPEX를 TTM 기준 1,115억원으로 재확대하며 중장기 수요 대응"
+      ],
+      "T": [
+        "역사적 평균 영업이익률(-3.8%) 대비 +13.9%p 높은 피크 마진 구간으로 업황 둔화 시 이익 급감 위험",
+        "PBR 5.93배, 시총 3.89조원의 높은 밸류에이션으로 실적·현금흐름 기대 하회 시 주가 변동성 확대"
+      ]
+    },
+    "kpiNotes": {
+      "growth": "매출은 2023년 10,419억원에서 26.3Q TTM 18,662억원으로 성장했고(연평균 16.4%) 영업이익도 1,887억원으로 반등했으나 순이익은 -319억원 적자가 지속됨.",
+      "liquidity": "유동비율은 2023년 57.4%에서 26.3Q TTM 117.4%로 개선됐으나 현금은 653억원으로 유동부채(9,289억)의 7.0%에 불과하며 비현금 유동자산이 10,255억원으로 급증함.",
+      "cashflow": "TTM 영업이익 1,887억원 대비 영업현금흐름은 -792억원으로 2,678억원 괴리가 발생했고 CAPEX 1,115억원 반영 시 FCF는 -1,907억원 적자임.",
+      "debt": "부채비율은 186.9%, 순차입금은 4,983억원으로 2023년(1,968억) 이후 매년 가파르게 증가했으며 자본(6,561억) 대비 순차입금 비중은 76.0%에 달함."
+    },
+    "riskScanner": [
+      {
+        "item": "1. 실적 지속성",
+        "status": "WARN",
+        "note": "26.3Q TTM 영업이익률 10.1%는 과거 3년 평균(-3.8%) 대비 +13.9%p 높은 피크 수준이며 영업이익(1,887억)과 순이익(-319억) 간 2,205억원 괴리가 존재함"
+      },
+      {
+        "item": "2. 단기 유동성 및 부채",
+        "status": "RISK",
+        "note": "유동비율은 117.4%이나 현금비율이 7.0%에 불과하고 부채비율 186.9%, 순차입금 4,983억원(매년 증가)으로 차입금 상환 및 이자 부담이 큼"
+      },
+      {
+        "item": "3. 영업현금흐름 괴리",
+        "status": "RISK",
+        "note": "4개 기간 연속 OCF 적자(-792억)이며 TTM 영업이익(1,887억) 대비 2,678억원 괴리가 발생해 운전자본(매출채권·재고) 급증 여부에 대한 점검이 필요함"
+      },
+      {
+        "item": "4. CAPEX 및 FCF 부담",
+        "status": "RISK",
+        "note": "2023~2025년 누적 FCF -7,517억원에 이어 TTM에도 CAPEX 1,115억원 집행으로 FCF -1,907억원 적자가 지속되어 외부자금 조달 압박이 높음"
+      },
+      {
+        "item": "5. 자산 사용제한·특수관계자",
+        "status": "WARN",
+        "note": "API 1차 분석(주석 PDF 확인 필요)"
+      },
+      {
+        "item": "6. 감사의견·우발부채·소송",
+        "status": "WARN",
+        "note": "API 1차 분석(주석 PDF 확인 필요)"
+      }
+    ],
+    "defaultMode": "CONSERVATIVE",
+    "scenarios": {
+      "bear": {
+        "revGrowth": -0.05,
+        "opMargin": -0.02,
+        "targetPer": 7,
+        "discountRate": 0.125
+      },
+      "base": {
+        "revGrowth": 0.08,
+        "opMargin": 0.03,
+        "targetPer": 10,
+        "discountRate": 0.105
+      },
+      "bull": {
+        "revGrowth": 0.2,
+        "opMargin": 0.1,
+        "targetPer": 15,
+        "discountRate": 0.09
+      }
+    },
+    "assumptionNotes": {
+      "revGrowth": "TTM 매출 32% 급증 기저 부담과 업종 변동성을 반영해 과거 연평균 성장률(16.4%)의 절반 수준인 8%로 보수적 설정.",
+      "opMargin": "26.3Q TTM 영업이익률(10.1%)은 피크 구간이므로 3년 평균(-3.8%)과 중간값(3.2%) 이하인 3%로 평균회귀 가정.",
+      "targetPer": "메모리 업황 민감도가 높은 시클리컬 기판 업종 특성과 적자·고PBR(5.9배) 부담을 반영해 피크 멀티플 범위 내 10배 적용.",
+      "discountRate": "순차입금 증가(4,983억원), 부채비율 186.9%, 연속 마이너스 현금흐름 등 재무 리스크를 반영해 10.5% 할인율 적용."
+    }
+  }
+}
