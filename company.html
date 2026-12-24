@@ -588,7 +588,7 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     state.netConvCapped = rawConv > 85;
     var conv = Math.max(50, Math.min(85, rawConv));
 
-    state.simMode = (ai.defaultMode === 'CONSERVATIVE') ? 'CONSERVATIVE' : 'GROWTH';
+    state.simMode = 'GROWTH';
     state.preset = 'base';
     state.sim = {
       revGrowth: Math.round(((sc.revGrowth != null ? sc.revGrowth : 0.08) * 100) * 10) / 10,
