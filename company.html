@@ -68,11 +68,31 @@ button, input, select { font: inherit; color: inherit; }
 
 /* Topbar */
 .topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 9px 16px; border-bottom: 1px solid var(--border); background: var(--bg); }
-.top-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.back-link { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--panel); color: var(--fg); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.top-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 0 1 auto; }
+.back-link { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--panel); color: var(--fg); font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
 .back-link:hover { background: var(--hover); }
-.brand-title { margin: 0; font-size: 15.5px; font-weight: 700; white-space: nowrap; }
-.actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.brand-title { margin: 0; font-size: 15.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 240px; }
+.brand-title.is-company { cursor: pointer; }
+.brand-title.is-company:hover { color: var(--primary); }
+.brand-code { margin-left: 5px; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; flex-shrink: 0; }
+
+/* Scroll-linked Mini Summary Bar (Option 3) */
+.sticky-co-bar { display: none; align-items: center; gap: 6px; flex: 1 1 280px; max-width: 480px; min-width: 190px; height: 32px; }
+.topbar.is-scrolled:not(.search-forced) .co-search-wrap { display: none; }
+.topbar.is-scrolled:not(.search-forced) .sticky-co-bar { display: flex; }
+.sticky-co-main { flex: 1 1 auto; min-width: 0; height: 32px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--panel); cursor: pointer; text-align: left; }
+.sticky-co-main:hover { border-color: var(--primary); background: var(--primary-weak); }
+.sticky-co-id { display: flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; }
+.sticky-co-flag { flex-shrink: 0; font-size: 12px; line-height: 1; }
+.sticky-co-name { font-size: 12.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sticky-co-nums { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; white-space: nowrap; font-size: 12px; font-variant-numeric: tabular-nums; }
+.sticky-arrow { color: var(--muted); font-size: 11px; }
+.sticky-gap { font-weight: 700; padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
+.sticky-gap.up { background: var(--hi-bg); color: var(--hi-fg); }
+.sticky-gap.down { background: var(--primary-weak); color: var(--down); }
+.sticky-search-btn { flex: 0 0 32px; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg); cursor: pointer; font-size: 13px; padding: 0; }
+.sticky-search-btn:hover { background: var(--hover); border-color: var(--primary); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 30px; padding: 0 11px; border: 1px solid var(--border-strong); border-radius: 6px; background: var(--bg); font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; text-decoration: none; color: inherit; }
 .btn:hover { background: var(--hover); }
 .btn.primary { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 600; }
@@ -268,9 +288,13 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
 .toast.show { display: block; }
 
 @media (max-width: 860px) {
-  .topbar { padding: 8px 12px; gap: 8px; }
-  .brand-title { font-size: 14.5px; }
-  .co-search-wrap { order: 10; flex: 1 0 100%; max-width: none; }
+  .topbar { padding: 8px 12px; gap: 7px 8px; }
+  .top-left { flex: 1 1 0; gap: 6px; }
+  .back-link { padding: 0 8px; font-size: 12px; }
+  .brand-title { font-size: 14px; max-width: none; flex: 1 1 auto; }
+  .actions { gap: 4px; }
+  .actions .btn { padding: 0 8px; font-size: 12px; }
+  .co-search-wrap, .sticky-co-bar { order: 10; flex: 1 0 100%; max-width: none; }
   .container { padding: 14px 14px 48px; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi-card.accent { grid-column: 1 / -1; }
@@ -278,21 +302,37 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
   .swot-grid, .note-grid { grid-template-columns: 1fr; }
   .co-price-box { text-align: left; }
 }
+@media (max-width: 480px) {
+  .brand-code { display: none; }
+  .sticky-co-main { padding: 0 8px; gap: 6px; }
+  .sticky-co-nums { font-size: 11.5px; }
+  .sticky-gap { font-size: 11px; padding: 1px 4px; }
+}
 @media (max-width: 440px) {
   .implied-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
-<header class="topbar">
+<header class="topbar" id="topbar">
   <div class="top-left">
     <a class="back-link" href="./index.html">← 시황</a>
-    <h1 class="brand-title">기업분석 &amp; 시뮬레이터</h1>
+    <h1 class="brand-title" id="brandTitle">기업분석 &amp; 시뮬레이터</h1>
   </div>
   <div class="co-search-wrap" id="coSearchWrap">
     <input id="coSearchInput" class="co-search-input" type="search" placeholder="기업명·티커 검색 (삼성전자, NVDA, 005930...)" autocomplete="off">
     <span class="co-search-icon">🔍</span>
     <div id="coSearchDrop" class="co-search-drop" role="listbox"></div>
+  </div>
+  <div class="sticky-co-bar" id="stickyCoBar" aria-live="polite">
+    <button type="button" class="sticky-co-main" id="btnStickyTop" title="맨 위로 이동">
+      <span class="sticky-co-id">
+        <span class="sticky-co-flag" id="stickyFlag"></span>
+        <span class="sticky-co-name" id="stickyName"></span>
+      </span>
+      <span class="sticky-co-nums" id="stickyNums"></span>
+    </button>
+    <button type="button" class="sticky-search-btn" id="btnStickySearch" aria-label="종목 검색" title="종목 검색">🔍</button>
   </div>
   <div class="actions">
     <label class="btn" title="SKILL 1·2 주석 정밀분석 JSON 파일을 불러와 바로 미리보기">📂 정밀JSON<input type="file" id="level2Input" accept=".json,application/json" hidden></label>
@@ -328,7 +368,7 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
   'use strict';
 
   /* [선택 사항] 모든 기기에서 기본값으로 쓰려면 아래에 Apps Script 웹 앱 URL을 직접 넣어도 됩니다. */
-  var DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz_2UvK4r10mdUA1MiWQNkyhWNgLR7uAlJhA6iBaCSO2UWpbvWJ1MsMnPJTg1cVtgjh/exec';
+  var DEFAULT_WEB_APP_URL = '';
 
   var KEY_URL = 'marketHub.v1.webAppUrl';
   var KEY_PIN = 'marketHub.v1.accessPin';
@@ -741,7 +781,61 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
   /* =========================================================================
    * 3. 화면 렌더링 (홈 / 미등록 / 로딩 / 3단 압축 분석 뷰어)
    * ========================================================================= */
+  function updateTopbarBrand(meta) {
+    var titleEl = byId('brandTitle');
+    var flagEl = byId('stickyFlag');
+    var nameEl = byId('stickyName');
+    if (meta && (meta.name || meta.code)) {
+      var dispName = meta.name || meta.code;
+      if (titleEl) {
+        titleEl.innerHTML = esc(dispName) + (meta.code ? '<span class="brand-code">' + esc(meta.code) + '</span>' : '');
+        titleEl.classList.add('is-company');
+        titleEl.title = dispName + ' · 맨 위로 이동';
+      }
+      if (flagEl) flagEl.textContent = meta.market === 'KR' ? '🇰🇷' : '🇺🇸';
+      if (nameEl) nameEl.textContent = dispName;
+    } else {
+      if (titleEl) {
+        titleEl.textContent = '기업분석 & 시뮬레이터';
+        titleEl.classList.remove('is-company');
+        titleEl.removeAttribute('title');
+      }
+      if (flagEl) flagEl.textContent = '';
+      if (nameEl) nameEl.textContent = '';
+      var tb = byId('topbar');
+      if (tb) {
+        tb.classList.remove('is-scrolled');
+        tb.classList.remove('search-forced');
+      }
+    }
+  }
+
+  function updateStickyBarState() {
+    var tb = byId('topbar');
+    if (!tb) return;
+    if (!state.report) {
+      tb.classList.remove('is-scrolled');
+      tb.classList.remove('search-forced');
+      return;
+    }
+    var headEl = document.querySelector('.co-head');
+    if (!headEl) {
+      tb.classList.remove('is-scrolled');
+      return;
+    }
+    var rect = headEl.getBoundingClientRect();
+    var tbH = tb.offsetHeight || 88;
+    var currentlyScrolled = tb.classList.contains('is-scrolled');
+    if (!currentlyScrolled && rect.bottom < tbH + 4 && window.scrollY > 40) {
+      tb.classList.add('is-scrolled');
+    } else if (currentlyScrolled && (rect.bottom > tbH + 24 || window.scrollY <= 30)) {
+      tb.classList.remove('is-scrolled');
+      tb.classList.remove('search-forced');
+    }
+  }
+
   function renderLanding() {
+    updateTopbarBrand(null);
     var recent = getLS(KEY_RECENT, []);
     var hasConfig = !!(getWebAppUrl() && getAccessPin());
     var h = '<div class="hero-box">'
@@ -777,6 +871,9 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
   }
 
   function renderNotCached(target, errMsg) {
+    state.report = null;
+    updateTopbarBrand(target ? { market: target.m, code: target.c, name: target.n } : null);
+    updateStickyBarState();
     var hasConfig = !!(getWebAppUrl() && getAccessPin());
     var h = '<div class="hero-box">'
       + '<div style="margin-bottom:8px"><span class="co-mkt ' + (target.m === 'KR' ? 'kr' : 'us') + '">' + (target.m === 'KR' ? '🇰🇷 한국 상장사' : '🇺🇸 미국 상장사') + '</span></div>'
@@ -986,6 +1083,22 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
       kpiSub.innerHTML = (v.upsidePct != null)
         ? ('<span class="' + (v.upsidePct >= 0 ? 'up' : 'down') + '" style="font-weight:700">' + esc(fmtSignedPct(v.upsidePct, 1)) + (v.upsidePct >= 0 ? ' 저평가' : ' 고평가') + '</span>')
         : '현재가 입력 필요';
+    }
+
+    // 1-2) 스크롤 미니 요약바 실시간 동기화
+    var sNums = byId('stickyNums');
+    if (sNums) {
+      var curTxt = fmtPrice(v.price, cur);
+      var tgtTxt = fmtPrice(v.activeTarget, cur);
+      var sGapCls = (v.upsidePct != null && v.upsidePct >= 0) ? 'up' : 'down';
+      var sHtml = '<span>' + esc(curTxt) + '</span>';
+      if (v.activeTarget > 0) {
+        sHtml += '<span class="sticky-arrow">→</span><strong>' + esc(tgtTxt) + '</strong>';
+        if (v.upsidePct != null) {
+          sHtml += '<span class="sticky-gap ' + sGapCls + '">' + esc(fmtSignedPct(v.upsidePct, 1)) + '</span>';
+        }
+      }
+      sNums.innerHTML = sHtml;
     }
 
     // 2) 시뮬레이터 우측 결과 패널 업데이트
@@ -1285,8 +1398,10 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
       + '<div class="detail-panel" id="detailPanel">' + renderDetailTab(rep) + '</div>';
 
     byId('app').innerHTML = h;
+    updateTopbarBrand(meta);
     bindReportEvents();
     updateSimulatorOutputs();
+    updateStickyBarState();
   }
 
   function sliderRow(key, label, val, min, max, step, unit) {
@@ -1537,12 +1652,58 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
     fr.readAsText(f, 'utf-8');
   });
 
+  // 상단 기업명 클릭 & 스크롤 미니 요약바 이벤트
+  function scrollToTopSmooth() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  byId('brandTitle').addEventListener('click', function () {
+    if (state.report) scrollToTopSmooth();
+  });
+  byId('btnStickyTop').addEventListener('click', scrollToTopSmooth);
+  byId('btnStickySearch').addEventListener('click', function () {
+    var tb = byId('topbar');
+    if (tb) tb.classList.add('search-forced');
+    setTimeout(function () {
+      coInput.focus();
+      if (coInput.value) coInput.select();
+    }, 20);
+  });
+
+  var scrollTick = false;
+  function onScrollOrResize() {
+    if (scrollTick) return;
+    scrollTick = true;
+    window.requestAnimationFrame(function () {
+      scrollTick = false;
+      updateStickyBarState();
+    });
+  }
+  window.addEventListener('scroll', onScrollOrResize, { passive: true });
+  window.addEventListener('resize', onScrollOrResize);
+
   // 검색창 이벤트
   var coInput = byId('coSearchInput');
   var coDrop = byId('coSearchDrop');
   coInput.addEventListener('input', function (e) { renderDrop(e.target.value); });
   coInput.addEventListener('focus', function (e) { if (str(e.target.value).trim()) renderDrop(e.target.value); });
+  coInput.addEventListener('blur', function () {
+    setTimeout(function () {
+      var tb = byId('topbar');
+      if (!tb || !tb.classList.contains('search-forced')) return;
+      if (document.activeElement === coInput) return;
+      if (!coDrop.classList.contains('open') || !str(coInput.value).trim()) {
+        tb.classList.remove('search-forced');
+      }
+    }, 180);
+  });
   coInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      coDrop.classList.remove('open');
+      var tb = byId('topbar');
+      if (tb) tb.classList.remove('search-forced');
+      coInput.blur();
+      return;
+    }
     if (!state.dropItems.length) return;
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -1556,8 +1717,6 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
       e.preventDefault();
       var chosen = state.dropItems[state.dropIndex >= 0 ? state.dropIndex : 0];
       if (chosen) window.location.href = companyHref(chosen);
-    } else if (e.key === 'Escape') {
-      coDrop.classList.remove('open');
     }
   });
   coDrop.addEventListener('click', function (e) {
@@ -1568,7 +1727,13 @@ th { border-top: 1px solid var(--border); background: var(--panel); color: var(-
   });
 
   document.addEventListener('click', function (e) {
-    if (!byId('coSearchWrap').contains(e.target)) coDrop.classList.remove('open');
+    if (!byId('coSearchWrap').contains(e.target)) {
+      coDrop.classList.remove('open');
+      if (!byId('btnStickySearch').contains(e.target)) {
+        var tbOut = byId('topbar');
+        if (tbOut) tbOut.classList.remove('search-forced');
+      }
+    }
     var t = e.target && e.target.closest ? e.target.closest('[data-sim-mode],[data-preset],[data-apply-opm],[data-tab],[data-jump-risk],[data-open-settings]') : null;
     if (!t) return;
 
