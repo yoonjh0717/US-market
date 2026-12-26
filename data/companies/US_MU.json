@@ -1,0 +1,189 @@
+{
+  "id": "US_MU",
+  "analysisLevel": 1,
+  "meta": {
+    "market": "US",
+    "code": "MU",
+    "extId": "0000723125",
+    "name": "MICRON TECHNOLOGY INC",
+    "currency": "USD",
+    "unitLabel": "백만 달러",
+    "unitMultiplier": 1000000,
+    "basis": "US-GAAP",
+    "latestPeriodType": "TTM",
+    "latestPeriodLabel": "26.1Q TTM",
+    "asOfDate": "2026-12-03",
+    "currentPrice": 760.19,
+    "sharesOutstanding": 1130655076,
+    "treasuryShares": 0,
+    "sharesSource": "OUTSTANDING",
+    "sharesAsOf": "2026-12-10",
+    "updatedAt": "2026-12-26"
+  },
+  "financials": [
+    {
+      "period": "2024",
+      "isTTM": false,
+      "asOfDate": "2024-08-29",
+      "revenue": 25111,
+      "operatingIncome": 1304,
+      "netIncome": 778,
+      "totalAssets": 69416,
+      "currentAssets": 24372,
+      "totalLiabilities": 24285,
+      "currentLiabilities": 9248,
+      "totalEquity": 45131,
+      "cash": 7052,
+      "ocf": 8507,
+      "capex": 8386,
+      "fcf": 121,
+      "netDebt": 5914
+    },
+    {
+      "period": "2025",
+      "isTTM": false,
+      "asOfDate": "2025-08-28",
+      "revenue": 37378,
+      "operatingIncome": 9770,
+      "netIncome": 8539,
+      "totalAssets": 82798,
+      "currentAssets": 28841,
+      "totalLiabilities": 28633,
+      "currentLiabilities": 11454,
+      "totalEquity": 54165,
+      "cash": 9642,
+      "ocf": 17525,
+      "capex": 15857,
+      "fcf": 1668,
+      "netDebt": 4375
+    },
+    {
+      "period": "2026",
+      "isTTM": false,
+      "asOfDate": "2026-09-03",
+      "revenue": 133188,
+      "operatingIncome": 99340,
+      "netIncome": 84969,
+      "totalAssets": 195888,
+      "currentAssets": 91070,
+      "totalLiabilities": 57510,
+      "currentLiabilities": 27482,
+      "totalEquity": 138378,
+      "cash": 38364,
+      "ocf": 89675,
+      "capex": 30712,
+      "fcf": 58963,
+      "netDebt": -35572
+    },
+    {
+      "period": "26.1Q TTM",
+      "isTTM": true,
+      "asOfDate": "2026-12-03",
+      "revenue": 183158,
+      "operatingIncome": 145967,
+      "netIncome": 126940,
+      "totalAssets": 265285,
+      "currentAssets": 131143,
+      "totalLiabilities": 81088,
+      "currentLiabilities": 31923,
+      "totalEquity": 184197,
+      "cash": 62493,
+      "ocf": 129512,
+      "capex": 38533,
+      "fcf": 90979,
+      "netDebt": -58105
+    }
+  ],
+  "aiAnalysis": {
+    "sectorTag": "SOXX",
+    "headline": "AI 메모리 초호황으로 사상 최대 실적과 순현금 체력을 확보했으나, 영업이익률 79.7%의 피크 마진 평균회귀 리스크를 경계해야 하는 국면",
+    "verdict": [
+      "경쟁력: HBM 등 고부가 메모리 수혜로 26.1Q TTM 매출 1,831.6억 달러, 영업이익률 79.7%, 순현금 581.1억 달러의 압도적 재무 체력을 구축했습니다.",
+      "병목: 최근 영업이익률이 3년 평균(35.3%)을 44.4%p 상회하는 극단적 피크 구간이며, 연간 385.3억 달러로 급증한 CAPEX의 고정비 부담이 잠재 리스크입니다.",
+      "판단조건: 현재 PER 6.8배의 낮은 멀티플에도 피크 실적 기준임을 감안해, 향후 분기별 매출 성장 둔화 폭과 ASP 및 영업이익률 50%대 방어 여부를 확인해야 합니다."
+    ],
+    "swot": {
+      "S": [
+        "26.1Q TTM 기준 매출 1,831.6억 달러, FCF 909.8억 달러 창출로 현금 창출력 극대화",
+        "유동비율 410.8%, 부채비율 44.0%, 순현금 581.1억 달러(순차입금 -581.1억 달러)의 최상위 재무건전성"
+      ],
+      "W": [
+        "최근 영업이익률 79.7%는 과거 3년 평균(35.3%) 대비 +44.4%p 괴리로 정상화 시 이익 급감 위험",
+        "2024년 83.9억 달러에서 26.1Q TTM 385.3억 달러로 4.6배 급증한 CAPEX에 따른 향후 감가상각 부담"
+      ],
+      "O": [
+        "AI 서버 및 고대역폭 메모리 수요 확산에 따른 장기 공급계약 기반 실적 하방 지지",
+        "막대한 순현금 여력을 활용한 선단 공정 투자 지속 및 주주환원 확대 가능성"
+      ],
+      "T": [
+        "메모리 산업 특유의 공급 과잉 전환 시 단가(ASP) 급락 및 시클리컬 다운사이클 도래 가능성",
+        "미중 기술 규제, 관세 변수 및 주요 경쟁사 증설 경쟁에 따른 수익성 훼손 우려"
+      ]
+    },
+    "kpiNotes": {
+      "growth": "2024~2026년 연간 매출 CAGR이 130.3%에 달했고 26.1Q TTM 매출은 1,831.6억 달러(2026년 연간 대비 +37.5%)로 폭발적 성장세를 시현했습니다. 다만 기저가 극도로 높아 향후 12개월 선행 성장률은 급격한 정상화 국면에 진입할 가능성이 큽니다.",
+      "liquidity": "26.1Q TTM 유동자산 1,311.4억 달러, 유동부채 319.2억 달러로 유동비율이 410.8%에 달해 단기 지급능력은 매우 우수합니다. 현금성 자산도 624.9억 달러로 2024년(70.5억 달러) 대비 약 8.9배 증가했습니다.",
+      "cashflow": "26.1Q TTM 영업현금흐름(OCF)은 1,295.1억 달러로 순이익(1,269.4억 달러) 대비 102.0%, 영업이익 대비 88.7% 수준의 양호한 현금 전환율을 보였습니다. CAPEX 385.3억 달러 지출 후에도 잉여현금흐름(FCF) 909.8억 달러를 창출했습니다.",
+      "debt": "총부채 810.9억 달러, 자기자본 1,842.0억 달러로 부채비율은 44.0% 수준에 불과합니다. 순차입금이 -581.1억 달러로 대규모 순현금 상태를 유지하고 있어 재무 레버리지 리스크는 극히 낮습니다."
+    },
+    "riskScanner": [
+      {
+        "item": "실적 지속성",
+        "status": "RISK",
+        "note": "최근 영업이익률 79.7%가 3년 평균(35.3%)을 44.4%p 상회하는 극단적 피크 구간으로 사이클 둔화 시 마진 급락 위험이 큽니다."
+      },
+      {
+        "item": "단기 유동성 및 부채",
+        "status": "OK",
+        "note": "유동비율 410.8%, 부채비율 44.0%, 순현금 581.1억 달러로 단기 유동성 및 차입금 상환 리스크는 매우 낮습니다."
+      },
+      {
+        "item": "영업현금흐름 괴리",
+        "status": "OK",
+        "note": "26.1Q TTM 영업현금흐름이 순이익의 102.0%(1,295.1억 달러)를 기록해 이익의 현금 뒷받침이 견고합니다."
+      },
+      {
+        "item": "CAPEX 및 FCF 부담",
+        "status": "WARN",
+        "note": "현재 FCF는 909.8억 달러로 넉넉하나 CAPEX가 385.3억 달러까지 급증해 업황 반전 시 현금 유출 및 감가상각 부담이 확대됩니다."
+      },
+      {
+        "item": "자산 사용제한·특수관계자",
+        "status": "WARN",
+        "note": "API 1차 분석(주석 PDF 확인 필요)"
+      },
+      {
+        "item": "감사의견·우발부채·소송",
+        "status": "WARN",
+        "note": "API 1차 분석(주석 PDF 확인 필요)"
+      }
+    ],
+    "defaultMode": "CONSERVATIVE",
+    "scenarios": {
+      "bear": {
+        "revGrowth": -0.15,
+        "opMargin": 0.28,
+        "targetPer": 6,
+        "discountRate": 0.095
+      },
+      "base": {
+        "revGrowth": 0.05,
+        "opMargin": 0.45,
+        "targetPer": 7.5,
+        "discountRate": 0.105
+      },
+      "bull": {
+        "revGrowth": 0.2,
+        "opMargin": 0.59,
+        "targetPer": 9.5,
+        "discountRate": 0.115
+      }
+    },
+    "assumptionNotes": {
+      "revGrowth": "역대급 TTM 매출 기저와 메모리 업황 고점 부담을 반영해 향후 1년 매출 성장률을 5%로 보수적 가정했습니다.",
+      "opMargin": "최근 79.7%의 피크 마진 지속 가능성을 배제하고 정상화 마진(57.5%)을 밑도는 45%로 평균회귀시켰습니다.",
+      "targetPer": "시클리컬 메모리 업종의 피크 실적 구간 특성을 반영해 보수적 멀티플 범위 내 7.5배를 적용했습니다.",
+      "discountRate": "미국 무위험금리와 메모리 산업의 높은 이익 변동성 및 자본비용을 고려해 10.5%를 적용했습니다."
+    }
+  }
+}
