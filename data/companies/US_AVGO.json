@@ -1,0 +1,171 @@
+{
+  "id": "US_AVGO",
+  "analysisLevel": 1,
+  "meta": {
+    "market": "US",
+    "code": "AVGO",
+    "extId": "0001730168",
+    "name": "Broadcom Inc.",
+    "currency": "USD",
+    "unitLabel": "백만 달러",
+    "unitMultiplier": 1000000,
+    "basis": "US-GAAP",
+    "latestPeriodType": "ANNUAL",
+    "latestPeriodLabel": "2026",
+    "asOfDate": "2026-11-01",
+    "currentPrice": 404.12,
+    "sharesOutstanding": 4783976303,
+    "treasuryShares": 0,
+    "sharesSource": "OUTSTANDING",
+    "sharesAsOf": "2026-11-27",
+    "updatedAt": "2026-12-29"
+  },
+  "financials": [
+    {
+      "period": "2024",
+      "isTTM": false,
+      "asOfDate": "2024-11-03",
+      "revenue": 51574,
+      "operatingIncome": 13463,
+      "netIncome": 5895,
+      "totalAssets": 165645,
+      "currentAssets": 19595,
+      "totalLiabilities": 97967,
+      "currentLiabilities": 16697,
+      "totalEquity": 67678,
+      "cash": 9348,
+      "ocf": 19962,
+      "capex": 548,
+      "fcf": 19414,
+      "netDebt": 58192
+    },
+    {
+      "period": "2025",
+      "isTTM": false,
+      "asOfDate": "2025-11-02",
+      "revenue": 63887,
+      "operatingIncome": 25484,
+      "netIncome": 23126,
+      "totalAssets": 171092,
+      "currentAssets": 31573,
+      "totalLiabilities": 89800,
+      "currentLiabilities": 18514,
+      "totalEquity": 81292,
+      "cash": 16178,
+      "ocf": 27537,
+      "capex": 623,
+      "fcf": 26914,
+      "netDebt": 48958
+    },
+    {
+      "period": "2026",
+      "isTTM": false,
+      "asOfDate": "2026-11-01",
+      "revenue": 106531,
+      "operatingIncome": 54742,
+      "netIncome": 45466,
+      "totalAssets": 203203,
+      "currentAssets": 67048,
+      "totalLiabilities": 90715,
+      "currentLiabilities": 22832,
+      "totalEquity": 112488,
+      "cash": 28624,
+      "ocf": 47239,
+      "capex": 1958,
+      "fcf": 45281,
+      "netDebt": 28599
+    }
+  ],
+  "aiAnalysis": {
+    "sectorTag": "SOXX",
+    "headline": "AI 인프라·소프트웨어 쌍끌이 고성장과 현금창출력, 다만 51.4% 피크 마진 및 42.5배 PER 부담은 경계 필요",
+    "verdict": [
+      "경쟁력: FY2024~2026 매출 CAGR 43.7%, FCF 마진 42.5%, 순부채 절반 축소 등 압도적 수익성과 재무 개선 속도를 입증했습니다.",
+      "병목: FY2026 영업이익률 51.4%가 3개년 평균(39.1%) 대비 +12.3%p 급등해 피크 마진 정상화 및 역기저 구간 진입 부담이 큽니다.",
+      "판단조건: 매출 성장률이 20% 이상 유지되면서 영업이익률 44~45%선을 방어하는지, 그리고 급증한 CAPEX의 투자수익성 확인이 핵심입니다."
+    ],
+    "swot": {
+      "S": [
+        "FY2026 영업현금흐름 47,239백만 달러(순이익 대비 103.9%) 및 FCF 마진 42.5%의 탁월한 현금창출력 보유",
+        "유동비율 293.7%, 부채비율 80.6%, 순부채 28,599백만 달러(2년간 -50.9%)로 재무구조가 빠르게 건전화"
+      ],
+      "W": [
+        "FY2026 영업이익률이 3년 평균을 +12.3%p 상회하는 피크 수준으로 향후 평균회귀 압력 존재",
+        "현재 PER 42.5배·PBR 17.19배의 높은 밸류에이션 부담과 FY2026 CAPEX 전년 대비 214.3% 급증"
+      ],
+      "O": [
+        "현금성 자산 28,624백만 달러를 바탕으로 AI 인프라 투자 확대 및 추가 주주환원·디레버리징 여력 확보",
+        "비메모리 AI 맞춤형 반도체와 고마진 인프라 소프트웨어 생태계 결합에 따른 구조적 성장 지속 가능성"
+      ],
+      "T": [
+        "빅테크 AI 설비투자 둔화 시 고성장 기대치 훼손 및 멀티플 급격한 디레이팅 위험",
+        "대규모 비유동자산(총자산 대비 67.0%) 관련 손상차손 가능성 및 지정학·공급망 규제 리스크"
+      ]
+    },
+    "kpiNotes": {
+      "growth": "FY2026 매출 106,531백만 달러(+66.8% YoY), 영업이익 54,742백만 달러(+114.8% YoY)로 2년 매출 CAGR 43.7%의 폭발적 성장 달성",
+      "liquidity": "FY2026 유동자산 67,048백만 달러, 유동부채 22,832백만 달러로 유동비율 293.7% 기록하며 전년(170.5%) 대비 크게 개선",
+      "cashflow": "FY2026 영업현금흐름 47,239백만 달러로 순이익(45,466백만 달러)을 상회하며, CAPEX 확대에도 FCF 45,281백만 달러 창출",
+      "debt": "총부채비율 80.6%(FY2024 144.8%), 순부채 28,599백만 달러(영업현금흐름의 0.61배)로 차입 부담이 매우 낮은 수준으로 축소"
+    },
+    "riskScanner": [
+      {
+        "item": "1. 실적 지속성",
+        "status": "WARN",
+        "note": "매출 +66.8% 급증 및 영업이익률 51.4%가 3개년 평균(39.1%)을 +12.3%p 상회해 피크 마진 회귀와 역기저 부담이 존재합니다."
+      },
+      {
+        "item": "2. 단기 유동성 및 부채",
+        "status": "OK",
+        "note": "유동비율 293.7%, 현금 28,624백만 달러, 순부채 28,599백만 달러(OCF 대비 0.61배)로 유동성 및 상환 능력이 매우 우수합니다."
+      },
+      {
+        "item": "3. 영업현금흐름 괴리",
+        "status": "OK",
+        "note": "FY2026 OCF/순이익 비율이 103.9%(47,239/45,466백만 달러)로 회계이익과 현금흐름 간 괴리가 거의 없고 이익의 질이 양호합니다."
+      },
+      {
+        "item": "4. CAPEX 및 FCF 부담",
+        "status": "OK",
+        "note": "CAPEX가 전년 623백만 달러에서 1,958백만 달러로 급증(+214.3%)했으나 매출의 1.8%에 불과해 FCF 45,281백만 달러 창출에 무리가 없습니다."
+      },
+      {
+        "item": "5. 자산 사용제한·특수관계자",
+        "status": "WARN",
+        "note": "API 1차 분석(주석 PDF 확인 필요)"
+      },
+      {
+        "item": "6. 감사의견·우발부채·소송",
+        "status": "WARN",
+        "note": "API 1차 분석(주석 PDF 확인 필요)"
+      }
+    ],
+    "defaultMode": "GROWTH",
+    "scenarios": {
+      "bear": {
+        "revGrowth": 0.08,
+        "opMargin": 0.38,
+        "targetPer": 21,
+        "discountRate": 0.09
+      },
+      "base": {
+        "revGrowth": 0.2,
+        "opMargin": 0.44,
+        "targetPer": 28,
+        "discountRate": 0.1
+      },
+      "bull": {
+        "revGrowth": 0.32,
+        "opMargin": 0.5,
+        "targetPer": 35,
+        "discountRate": 0.11
+      }
+    },
+    "assumptionNotes": {
+      "revGrowth": "최근 2년 CAGR 43.7% 고성장을 반영하되 역기저 효과를 감안해 20%로 보수적 하향했습니다.",
+      "opMargin": "피크 마진(51.4%) 지속을 배제하고 정상화 마진(45.3%) 하회 수준인 44%를 적용했습니다.",
+      "targetPer": "AI 비메모리·소프트웨어 고성장 구간을 반영하되 현 PER 42.5배 대비 보수적 28배로 설정했습니다.",
+      "discountRate": "우량 대형주의 재무안정성과 고성장 변동성 및 현재 금리 환경을 종합 고려해 10%를 적용했습니다."
+    }
+  }
+}
